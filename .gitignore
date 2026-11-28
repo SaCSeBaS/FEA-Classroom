@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dev-dist/
+*.local
+
+# Generated review aid (npm run diagrams)
+diagram-sheet.html
+
+# Secrets — the Gemini key lives here locally and in Render's dashboard in
+# production. It must never reach the repo or the client bundle.
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <g transform="translate(256 262) scale(1.08) translate(-256 -256)">
+    <!-- Outer element -->
+    <path d="M256 92 L74 432 L438 432 Z" fill="none" stroke="#22d3ee" stroke-width="18"
+          stroke-linejoin="round"/>
+    <!-- Subdivision into four finite elements -->
+    <path d="M165 262 L347 262 M165 262 L256 432 M347 262 L256 432" fill="none"
+          stroke="#22d3ee" stroke-width="12" stroke-linejoin="round" opacity="0.75"/>
+    <path d="M165 262 L347 262 L256 432 Z" fill="#22d3ee" opacity="0.16"/>
+    <!-- Nodes -->
+    <g fill="#67e8f9">
+      <circle cx="256" cy="92" r="22"/>
+      <circle cx="74" cy="432" r="22"/>
+      <circle cx="438" cy="432" r="22"/>
+      <circle cx="165" cy="262" r="17"/>
+      <circle cx="347" cy="262" r="17"/>
+      <circle cx="256" cy="432" r="17"/>
+    </g>
+  </g>
+</svg>

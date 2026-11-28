@@ -1,0 +1,254 @@
+import { useState, type ReactNode } from 'react'
+import Icon from '@/components/ui/Icon'
+import PageHeader from '@/components/ui/PageHeader'
+import { useI18n, langLabel } from '@/features/i18n'
+import { useTheme, type ThemePref } from '@/features/theme'
+import { useProgress } from '@/features/progress'
+import { readOwnKey, writeOwnKey } from '@/features/tutor/api'
+import { usePwaInstall } from '@/lib/usePwaInstall'
+import { exercises, totalLessons } from '@/content'
+import type { Lang } from '@/content/types'
+
+export default function SettingsPage() {
+  const { t, lang, setLang } = useI18n()
+
+  return (
+    <>
+      <PageHeader title={t('set.title')} />
+
+      <div className="mx-auto max-w-2xl space-y-5 px-4 py-8 sm:px-6 lg:px-8">
+        {/* ----------------------------------------------------- language */}
+        <Section title={t('set.language')} description={t('set.languageDesc')} icon="languages">
+          <div className="flex gap-2">
+            {(['es', 'en'] as Lang[]).map((l) => (
+              <button
+                key={l}
+                type="button"
+                onClick={() => setLang(l)}
+                aria-pressed={l === lang}
+                className={[
+                  'flex-1 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors',
+                  l === lang
+                    ? 'border-accent-500 bg-accent-50 text-accent-800 dark:bg-accent-950/50 dark:text-accent-300'
+                    : 'border-ink-300 text-ink-700 hover:bg-ink-50 dark:border-ink-700 dark:text-ink-300 dark:hover:bg-ink-800',
+                ].join(' ')}
+              >
+                {langLabel[l]}
+              </button>
+            ))}
+          </div>
+        </Section>
+
+        <ThemeSection />
+        <ApiKeySection />
+        <InstallSection />
+        <ProgressSection />
+      </div>
+    </>
+  )
+}
+
+// ---------------------------------------------------------------------------
+
+function Section({
+  title,
+  description,
+  icon,
+  children,
+}: {
+  title: string
+  description?: string
+  icon: 'languages' | 'sun' | 'key' | 'download' | 'target'
+  children: ReactNode
+}) {
+  return (
+    <section className="card p-5">
+      <h2 className="flex items-center gap-2 font-semibold">
+        <Icon name={icon} size={18} className="text-accent-600 dark:text-accent-400" />
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-1.5 text-sm text-ink-600 dark:text-ink-400">{description}</p>
+      )}
+      <div className="mt-4">{children}</div>
+    </section>
+  )
+}
+
+function ThemeSection() {
+  const { t } = useI18n()
+  const { pref, setPref } = useTheme()
+
+  const options: { value: ThemePref; label: string; icon: 'sun' | 'moon' | 'monitor' }[] = [
+    { value: 'light', label: t('set.themeLight'), icon: 'sun' },
+    { value: 'dark', label: t('set.themeDark'), icon: 'moon' },
+    { value: 'system', label: t('set.themeSystem'), icon: 'monitor' },
+  ]
+
+  return (
+    <Section title={t('set.theme')} icon="sun">
+      <div className="flex gap-2">
+        {options.map((o) => (
+          <button
+            key={o.value}
+            type="button"
+            onClick={() => setPref(o.value)}
+            aria-pressed={pref === o.value}
+            className={[
+              'flex flex-1 flex-col items-center gap-1.5 rounded-lg border px-3 py-3 text-xs font-medium transition-colors',
+              pref === o.value
+                ? 'border-accent-500 bg-accent-50 text-accent-800 dark:bg-accent-950/50 dark:text-accent-300'
+                : 'border-ink-300 text-ink-700 hover:bg-ink-50 dark:border-ink-700 dark:text-ink-300 dark:hover:bg-ink-800',
+            ].join(' ')}
+          >
+            <Icon name={o.icon} size={18} />
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function ApiKeySection() {
+  const { t } = useI18n()
+  const [value, setValue] = useState(() => readOwnKey() ?? '')
+  const [saved, setSaved] = useState(() => Boolean(readOwnKey()))
+
+  const save = () => {
+    writeOwnKey(value.trim() || null)
+    setSaved(Boolean(value.trim()))
+  }
+
+  const remove = () => {
+    writeOwnKey(null)
+    setValue('')
+    setSaved(false)
+  }
+
+  return (
+    <Section title={t('set.apiKey')} description={t('set.apiKeyDesc')} icon="key">
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <input
+          type="password"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder={t('set.apiKeyPlaceholder')}
+          aria-label={t('set.apiKey')}
+          className="input flex-1 font-mono"
+          autoComplete="off"
+          spellCheck={false}
+        />
+        <button type="button" onClick={save} className="btn-primary shrink-0">
+          {t('action.save')}
+        </button>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        {saved && (
+          <>
+            <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+              <Icon name="check-circle" size={15} />
+              {t('set.apiKeySaved')}
+            </span>
+            <button type="button" onClick={remove} className="btn-ghost px-2 py-1 text-xs">
+              <Icon name="trash" size={13} />
+              {t('set.apiKeyRemove')}
+            </button>
+          </>
+        )}
+        <a
+          href="https://aistudio.google.com/app/apikey"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-auto inline-flex items-center gap-1.5 text-accent-700 transition-colors hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300"
+        >
+          {t('set.apiKeyGet')}
+          <Icon name="external" size={13} />
+        </a>
+      </div>
+    </Section>
+  )
+}
+
+function InstallSection() {
+  const { t } = useI18n()
+  const { canInstall, install, installed, isIos } = usePwaInstall()
+
+  return (
+    <Section title={t('set.install')} description={t('set.installDesc')} icon="download">
+      {installed ? (
+        <p className="flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-400">
+          <Icon name="check-circle" size={16} />
+          {t('set.installed')}
+        </p>
+      ) : isIos ? (
+        <p className="rounded-lg border border-ink-200 bg-ink-50 p-3 text-sm text-ink-700 dark:border-ink-700 dark:bg-ink-800/60 dark:text-ink-300">
+          {t('set.installIos')}
+        </p>
+      ) : (
+        <button
+          type="button"
+          onClick={() => void install()}
+          disabled={!canInstall}
+          className="btn-primary w-full py-2.5 sm:w-auto"
+        >
+          <Icon name="download" size={16} />
+          {t('action.install')}
+        </button>
+      )}
+    </Section>
+  )
+}
+
+function ProgressSection() {
+  const { t } = useI18n()
+  const { doneLessonCount, doneExerciseCount, reset } = useProgress()
+  const [confirming, setConfirming] = useState(false)
+
+  return (
+    <Section title={t('set.progress')} description={t('set.progressDesc')} icon="target">
+      <p className="text-sm text-ink-700 dark:text-ink-300">
+        {t('home.lessonsDone', { done: doneLessonCount, total: totalLessons })}
+        {' · '}
+        {t('home.exercisesDone', { done: doneExerciseCount, total: exercises.length })}
+      </p>
+
+      <div className="mt-4">
+        {confirming ? (
+          <div className="rounded-lg border border-rose-300 bg-rose-50 p-3 dark:border-rose-800 dark:bg-rose-950/30">
+            <p className="text-sm text-ink-700 dark:text-ink-300">{t('set.resetConfirm')}</p>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  reset()
+                  setConfirming(false)
+                }}
+                className="btn bg-rose-600 px-3 py-1.5 text-white hover:bg-rose-700"
+              >
+                {t('action.reset')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirming(false)}
+                className="btn-ghost px-3 py-1.5"
+              >
+                {t('action.dismiss')}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            className="btn-secondary text-rose-700 dark:text-rose-400"
+          >
+            <Icon name="trash" size={15} />
+            {t('set.resetProgress')}
+          </button>
+        )}
+      </div>
+    </Section>
+  )
+}

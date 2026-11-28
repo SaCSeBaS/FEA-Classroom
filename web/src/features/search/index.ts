@@ -1,0 +1,241 @@
+import MiniSearch from 'minisearch'
+import type { Lang, SearchDoc } from '@/content/types'
+import {
+  analysisTypes,
+  equations,
+  exercises,
+  glossary,
+  lessonHref,
+  modules,
+  resources,
+} from '@/content'
+import { stripInline } from '@/components/content/InlineText'
+
+/**
+ * Flattens the whole course into retrievable documents for one language.
+ *
+ * The same documents serve two consumers: the ⌘K palette, and the AI tutor's
+ * retrieval step. Keeping them identical means the tutor can only ever cite
+ * something a student could also have found by searching.
+ */
+export function buildSearchDocs(lang: Lang): SearchDoc[] {
+  const docs: SearchDoc[] = []
+
+  // --- lessons -------------------------------------------------------------
+  for (const module of modules) {
+    const moduleLabel = `${lang === 'es' ? 'Módulo' : 'Module'} ${module.number} · ${module.title[lang]}`
+    for (const lesson of module.lessons) {
+      const parts: string[] = [lesson.title[lang], lesson.summary[lang]]
+      for (const o of lesson.objectives) parts.push(o[lang])
+
+      for (const block of lesson.blocks) {
+        switch (block.kind) {
+          case 'p':
+          case 'h':
+            parts.push(block.text[lang])
+            break
+          case 'list':
+            for (const item of block.items) parts.push(item[lang])
+            break
+          case 'callout':
+            if (block.title) parts.push(block.title[lang])
+            parts.push(block.text[lang])
+            break
+          case 'math':
+            if (block.name) parts.push(block.name[lang])
+            if (block.caption) parts.push(block.caption[lang])
+            if (block.vars) for (const v of block.vars) parts.push(v.desc[lang])
+            break
+          case 'table':
+            for (const h of block.head) parts.push(h[lang])
+            for (const row of block.rows) for (const cell of row) parts.push(cell[lang])
+            if (block.caption) parts.push(block.caption[lang])
+            break
+          case 'steps':
+            for (const s of block.steps) {
+              parts.push(s.title[lang])
+              parts.push(s.text[lang])
+            }
+            break
+          case 'figure':
+            if (block.caption) parts.push(block.caption[lang])
+            break
+          case 'code':
+            if (block.caption) parts.push(block.caption[lang])
+            break
+        }
+      }
+
+      docs.push({
+        id: `lesson:${module.id}/${lesson.id}`,
+        type: 'lesson',
+        title: lesson.title[lang],
+        context: moduleLabel,
+        body: stripInline(parts.join(' ')),
+        href: lessonHref(module.id, lesson.id),
+        lang,
+        moduleId: module.id,
+      })
+    }
+  }
+
+  // --- exercises -----------------------------------------------------------
+  for (const ex of exercises) {
+    const parts: string[] = [ex.title[lang], ex.find[lang]]
+    for (const block of ex.statement) {
+      if (block.kind === 'p') parts.push(block.text[lang])
+      if (block.kind === 'callout') parts.push(block.text[lang])
+      if (block.kind === 'list') for (const i of block.items) parts.push(i[lang])
+    }
+    for (const s of ex.steps ?? []) {
+      parts.push(s.title[lang])
+      parts.push(s.text[lang])
+    }
+    for (const h of ex.hints ?? []) parts.push(h[lang])
+    if (ex.answer) parts.push(ex.answer[lang])
+
+    docs.push({
+      id: `exercise:${ex.id}`,
+      type: 'exercise',
+      title: ex.title[lang],
+      context:
+        lang === 'es'
+          ? ex.kind === 'solved'
+            ? 'Ejercicio resuelto'
+            : 'Ejercicio propuesto'
+          : ex.kind === 'solved'
+            ? 'Solved exercise'
+            : 'Proposed exercise',
+      body: stripInline(parts.join(' ')),
+      href: `/exercises/${ex.id}`,
+      lang,
+      moduleId: ex.moduleId,
+    })
+  }
+
+  // --- equations -----------------------------------------------------------
+  for (const eq of equations) {
+    const parts = [eq.name[lang], eq.tex, ...(eq.caption ? [eq.caption[lang]] : []), ...eq.tags]
+    for (const v of eq.vars ?? []) parts.push(`${v.sym} ${v.desc[lang]}`)
+    docs.push({
+      id: `equation:${eq.id}`,
+      type: 'equation',
+      // Titles are shown raw in the palette and sent to the tutor as context,
+      // so strip any inline markup rather than showing `$\sigma$` literally.
+      title: stripInline(eq.name[lang]),
+      context: `${lang === 'es' ? 'Fórmula' : 'Formula'} · ${eq.lessonTitle[lang]}`,
+      body: stripInline(parts.join(' ')),
+      href: eq.href,
+      lang,
+      moduleId: eq.moduleId,
+    })
+  }
+
+  // --- glossary ------------------------------------------------------------
+  for (const g of glossary) {
+    docs.push({
+      id: `glossary:${g.id}`,
+      type: 'glossary',
+      // Both languages in the body: a student searching the English term should
+      // find the Spanish entry and vice versa.
+      title: stripInline(g.term[lang]),
+      context: lang === 'es' ? 'Glosario' : 'Glossary',
+      body: stripInline(`${g.term.es} ${g.term.en} ${g.definition[lang]}`),
+      href: `/glossary#${g.id}`,
+      lang,
+      moduleId: g.moduleId,
+    })
+  }
+
+  // --- library -------------------------------------------------------------
+  for (const r of resources) {
+    docs.push({
+      id: `resource:${r.id}`,
+      type: 'resource',
+      title: r.title,
+      context: r.authors.join(', '),
+      body: `${r.title} ${r.authors.join(' ')} ${r.description[lang]} ${r.publisher ?? ''}`,
+      href: `/library#${r.id}`,
+      lang,
+    })
+  }
+
+  // --- analysis types ------------------------------------------------------
+  for (const a of analysisTypes) {
+    const parts = [
+      a.name[lang],
+      a.question[lang],
+      ...a.inputs.map((i) => i[lang]),
+      ...a.outputs.map((o) => o[lang]),
+      ...a.whenToUse.map((w) => w[lang]),
+      ...a.pitfalls.map((p) => p[lang]),
+    ]
+    docs.push({
+      id: `analysis:${a.id}`,
+      type: 'analysis',
+      title: a.name[lang],
+      context: lang === 'es' ? 'Tipo de análisis' : 'Analysis type',
+      body: stripInline(parts.join(' ')),
+      href: `/analysis-types#${a.id}`,
+      lang,
+      moduleId: a.moduleId,
+    })
+  }
+
+  return docs
+}
+
+// ---------------------------------------------------------------------------
+
+function createIndex(docs: SearchDoc[]): MiniSearch<SearchDoc> {
+  const index = new MiniSearch<SearchDoc>({
+    fields: ['title', 'body', 'context'],
+    storeFields: ['title', 'context', 'href', 'type', 'moduleId'],
+    searchOptions: {
+      // Titles carry far more signal than a term buried in body prose.
+      boost: { title: 4, context: 1.5 },
+      prefix: true,
+      fuzzy: 0.2,
+      combineWith: 'AND',
+    },
+  })
+  index.addAll(docs)
+  return index
+}
+
+// Building the index walks all course text, so do it once per language and
+// only on first use — a student who never searches never pays for it.
+const cache = new Map<Lang, { docs: SearchDoc[]; index: MiniSearch<SearchDoc> }>()
+
+export function getSearchIndex(lang: Lang) {
+  let entry = cache.get(lang)
+  if (!entry) {
+    const docs = buildSearchDocs(lang)
+    entry = { docs, index: createIndex(docs) }
+    cache.set(lang, entry)
+  }
+  return entry
+}
+
+export interface SearchHit extends SearchDoc {
+  score: number
+}
+
+export function search(lang: Lang, query: string, limit = 20): SearchHit[] {
+  const q = query.trim()
+  if (!q) return []
+  const { index, docs } = getSearchIndex(lang)
+  const byId = new Map(docs.map((d) => [d.id, d]))
+
+  let results = index.search(q)
+  // A multi-word query that matches nothing with AND is usually a user typing
+  // a phrase loosely — fall back to OR before declaring no results.
+  if (results.length === 0) {
+    results = index.search(q, { combineWith: 'OR' })
+  }
+
+  return results.slice(0, limit).flatMap((r) => {
+    const doc = byId.get(String(r.id))
+    return doc ? [{ ...doc, score: r.score }] : []
+  })
+}

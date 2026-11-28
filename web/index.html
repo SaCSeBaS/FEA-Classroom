@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Aula FEA" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="description"
+      content="Aula virtual del curso de Simulación y Análisis de Elementos Finitos: sesiones, ejercicios resueltos, formulario completo, biblioteca y tutor con IA."
+    />
+    <title>Aula Virtual — Simulación y Análisis de Elementos Finitos</title>
+    <!--
+      Applied before first paint so the page never flashes the wrong theme or
+      language. Mirrors the logic in src/features/theme and src/features/i18n.
+    -->
+    <script>
+      ;(function () {
+        try {
+          var t = localStorage.getItem('aula-fea:theme')
+          var dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+
+          var l = localStorage.getItem('aula-fea:lang')
+          if (l !== 'en' && l !== 'es') {
+            l = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es'
+          }
+          document.documentElement.lang = l
+        } catch (e) {
+          /* private mode — fall through to the markup defaults */
+        }
+      })()
+    </script>
+  </head>
+  <body class="h-full bg-white text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100">
+    <div id="root" class="h-full"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
