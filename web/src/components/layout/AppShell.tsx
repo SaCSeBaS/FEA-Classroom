@@ -6,6 +6,7 @@ import MobileNav from './MobileNav'
 import CommandPalette from '@/features/search/CommandPalette'
 import TutorPanel from '@/features/tutor/TutorPanel'
 import TutorFab from '@/features/tutor/TutorFab'
+import InstallBanner from '@/features/install/InstallBanner'
 import UpdatePrompt from './UpdatePrompt'
 import { useGlobalHotkeys } from '@/lib/useGlobalHotkeys'
 
@@ -40,6 +41,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
       <TutorFab />
       <TutorPanel />
+      <InstallBanner />
       <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
       <UpdatePrompt />
     </div>

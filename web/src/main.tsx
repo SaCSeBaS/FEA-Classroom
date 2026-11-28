@@ -5,6 +5,7 @@ import App from './App'
 import { I18nProvider } from '@/features/i18n'
 import { ThemeProvider } from '@/features/theme'
 import { ProgressProvider } from '@/features/progress'
+import { InstallProvider } from '@/features/install'
 import { TutorProvider } from '@/features/tutor/TutorProvider'
 import './index.css'
 
@@ -17,9 +18,13 @@ createRoot(root).render(
       <ThemeProvider>
         <I18nProvider>
           <ProgressProvider>
-            <TutorProvider>
-              <App />
-            </TutorProvider>
+            {/* Mounted at the root: `beforeinstallprompt` fires once during
+                page load, so the listener must exist before any route does. */}
+            <InstallProvider>
+              <TutorProvider>
+                <App />
+              </TutorProvider>
+            </InstallProvider>
           </ProgressProvider>
         </I18nProvider>
       </ThemeProvider>

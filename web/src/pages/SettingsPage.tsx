@@ -5,7 +5,7 @@ import { useI18n, langLabel } from '@/features/i18n'
 import { useTheme, type ThemePref } from '@/features/theme'
 import { useProgress } from '@/features/progress'
 import { readOwnKey, writeOwnKey } from '@/features/tutor/api'
-import { usePwaInstall } from '@/lib/usePwaInstall'
+import { useInstall } from '@/features/install'
 import { exercises, totalLessons } from '@/content'
 import type { Lang } from '@/content/types'
 
@@ -172,8 +172,8 @@ function ApiKeySection() {
 }
 
 function InstallSection() {
-  const { t } = useI18n()
-  const { canInstall, install, installed, isIos } = usePwaInstall()
+  const { t, lang } = useI18n()
+  const { canInstall, install, installed, isIos } = useInstall()
 
   return (
     <Section title={t('set.install')} description={t('set.installDesc')} icon="download">
@@ -186,16 +186,23 @@ function InstallSection() {
         <p className="rounded-lg border border-ink-200 bg-ink-50 p-3 text-sm text-ink-700 dark:border-ink-700 dark:bg-ink-800/60 dark:text-ink-300">
           {t('set.installIos')}
         </p>
-      ) : (
+      ) : canInstall ? (
         <button
           type="button"
           onClick={() => void install()}
-          disabled={!canInstall}
           className="btn-primary w-full py-2.5 sm:w-auto"
         >
           <Icon name="download" size={16} />
           {t('action.install')}
         </button>
+      ) : (
+        // A disabled button with no explanation reads as a broken app. The
+        // browser decides when installation is offered, so say so.
+        <p className="rounded-lg border border-ink-200 bg-ink-50 p-3 text-sm text-ink-700 dark:border-ink-700 dark:bg-ink-800/60 dark:text-ink-300">
+          {lang === 'es'
+            ? 'Tu navegador aún no ofrece la instalación. En Chrome puedes instalarla desde el menú ⋮ → «Añadir a pantalla principal». Requiere una conexión https.'
+            : 'Your browser isn’t offering installation yet. In Chrome you can install from the ⋮ menu → “Add to Home screen”. An https connection is required.'}
+        </p>
       )}
     </Section>
   )

@@ -1,15 +1,19 @@
 import { useLocation } from 'react-router-dom'
 import Icon from '@/components/ui/Icon'
 import { useI18n } from '@/features/i18n'
+import { useInstall } from '@/features/install'
 import { useTutor } from './TutorProvider'
 
 /** Floating button that opens the tutor from anywhere in the classroom. */
 export default function TutorFab() {
   const { t } = useI18n()
   const { open, setOpen } = useTutor()
+  const { showBanner } = useInstall()
   const { pathname } = useLocation()
 
-  if (open || pathname === '/tutor') return null
+  // Both live in the bottom-right on a phone. The install offer is transient
+  // and dismissible, so it wins while it's up.
+  if (open || showBanner || pathname === '/tutor') return null
 
   return (
     <button
