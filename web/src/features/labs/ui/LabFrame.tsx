@@ -26,9 +26,9 @@ export function KindBadge({ kind, short }: { kind: LabKind; short?: boolean }) {
   return (
     <span
       className={[
-        'chip border',
+        'chip shrink-0 whitespace-nowrap border',
         fem
-          ? 'border-accent-300 bg-accent-50 text-accent-800 dark:border-accent-700 dark:bg-accent-950/40 dark:text-accent-300'
+          ? 'border-accent-300 bg-accent-50 text-accent-800 dark:border-accent-700 dark:bg-accent-900/40 dark:text-accent-300'
           : 'border-ink-300 bg-ink-50 text-ink-700 dark:border-ink-600 dark:bg-ink-800 dark:text-ink-300',
       ].join(' ')}
     >
@@ -184,7 +184,7 @@ export default function LabFrame(p: LabFrameProps) {
             <h2 id={`${headingId}-fig`} className="mb-3 font-semibold">
               {t('labs.figure')}
             </h2>
-            <figure className="text-ink-800 dark:text-ink-200">{p.figure}</figure>
+            <figure className="mx-auto max-w-2xl text-ink-800 dark:text-ink-200">{p.figure}</figure>
           </section>
           <section aria-labelledby={`${headingId}-res`} className="card p-5">
             <h2 id={`${headingId}-res`} className="mb-3 font-semibold">

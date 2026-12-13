@@ -146,7 +146,7 @@ export interface MeshConvergenceResult {
   current: MeshSolution
   exact: { tipDisp: number; rootStress: number }
   /** The sweep n = 1, 2, 4, … 64 for the chosen order, plus the current n. */
-  sweep: { n: number; dofs: number; tipError: number; rootStressError: number }[]
+  sweep: { n: number; dofs: number; tipDisp: number; rootStress: number; tipError: number; rootStressError: number }[]
   /** Observed orders of convergence from the last two sweep points (error ∝ hᵖ). */
   rateDisp: number
   rateStress: number
@@ -169,7 +169,7 @@ export function meshConvergence(inp: { n: number; order: number }): Outcome<Mesh
     const ns = [1, 2, 4, 8, 16, 32, 64]
     const sweep = ns.map((n) => {
       const s = n === inp.n ? current : solveMesh(n, order)
-      return { n, dofs: s.dofs, tipError: s.tipError, rootStressError: s.rootStressError }
+      return { n, dofs: s.dofs, tipDisp: s.tipDisp, rootStress: s.rootStress, tipError: s.tipError, rootStressError: s.rootStressError }
     })
     const a = sweep[sweep.length - 2]
     const b = sweep[sweep.length - 1]

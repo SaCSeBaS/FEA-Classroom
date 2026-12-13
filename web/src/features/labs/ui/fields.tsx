@@ -131,7 +131,7 @@ export function Choice<V extends string>({
                 'relative cursor-pointer rounded-lg border text-sm transition-colors focus-within:ring-2 focus-within:ring-accent-500 focus-within:ring-offset-1 dark:focus-within:ring-offset-ink-900',
                 compact ? 'px-2.5 py-1' : 'px-3 py-1.5',
                 checked
-                  ? 'border-accent-600 bg-accent-50 font-semibold text-accent-900 dark:border-accent-400 dark:bg-accent-950/50 dark:text-accent-200'
+                  ? 'border-accent-600 bg-accent-50 font-semibold text-accent-900 dark:border-accent-400 dark:bg-accent-900/50 dark:text-accent-200'
                   : 'border-ink-300 bg-white text-ink-700 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-300 dark:hover:bg-ink-800',
               ].join(' ')}
             >

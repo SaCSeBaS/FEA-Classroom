@@ -5,7 +5,7 @@ import { useI18n } from '@/features/i18n'
 import { axialBar } from '../compute/axialBar'
 import LabFrame, { MoreCard, type LabProps } from '../ui/LabFrame'
 import { NumberField, fieldError } from '../ui/fields'
-import { fmt, texNum } from '../ui/format'
+import { fmtTrim, texNum } from '../ui/format'
 import { ResultTable, toCsvRows, type ResultRow } from '../ui/results'
 import { Arrow, DEFORMED, Dim, FigLegend, LOAD, Wall, niceScale } from '../ui/svg'
 import { parseInput, useLabInputs } from '../ui/useLabInputs'
@@ -65,8 +65,8 @@ export default function AxialBarLab({ mode, preset, caption }: LabProps) {
   const figure = (
     <>
       <svg viewBox={`0 0 ${W} 140`} className="h-auto w-full" role="img" aria-label={Lz({
-        es: `Barra empotrada a la izquierda, con fuerza axial ${Fsign > 0 ? 'de tracción' : 'de compresión'} en el extremo derecho; en línea discontinua, la barra deformada amplificada ×${fmt(scale)}.`,
-        en: `Bar fixed on the left with an axial ${Fsign > 0 ? 'tensile' : 'compressive'} force on the right end; dashed, the deformed bar magnified ×${fmt(scale)}.`,
+        es: `Barra empotrada a la izquierda, con fuerza axial ${Fsign > 0 ? 'de tracción' : 'de compresión'} en el extremo derecho; en línea discontinua, la barra deformada amplificada ×${fmtTrim(scale)}.`,
+        en: `Bar fixed on the left with an axial ${Fsign > 0 ? 'tensile' : 'compressive'} force on the right end; dashed, the deformed bar magnified ×${fmtTrim(scale)}.`,
       })}>
         <Wall x={x0} y={y} h={70} side="right" />
         <rect x={x0} y={y - hBar / 2} width={len} height={hBar} fill="currentColor" fillOpacity={0.08} stroke="currentColor" strokeWidth={1.5} />
@@ -85,7 +85,7 @@ export default function AxialBarLab({ mode, preset, caption }: LabProps) {
         <text x={x0 + len + 40} y={y - 12} textAnchor="middle" className={`fill-current text-[12px] font-semibold ${LOAD}`}>
           F
         </text>
-        <Dim x1={x0} x2={x0 + len} y={y + hBar / 2 + 22} label={`L = ${fmt(inp.num.L)} mm`} />
+        <Dim x1={x0} x2={x0 + len} y={y + hBar / 2 + 22} label={`L = ${fmtTrim(inp.num.L)} mm`} />
         <text x={x0 + len / 2} y={y + 4} textAnchor="middle" className="fill-current text-[11px]">
           E, A
         </text>
@@ -93,7 +93,7 @@ export default function AxialBarLab({ mode, preset, caption }: LabProps) {
       <FigLegend
         items={[
           { label: Lz({ es: 'Barra sin deformar', en: 'Undeformed bar' }) },
-          { label: t('labs.scale', { s: fmt(scale) }), dashed: true, className: DEFORMED },
+          { label: t('labs.scale', { s: fmtTrim(scale) }), dashed: true, className: DEFORMED },
           { label: Lz({ es: 'Fuerza aplicada', en: 'Applied force' }), className: LOAD },
         ]}
       />
@@ -123,8 +123,8 @@ export default function AxialBarLab({ mode, preset, caption }: LabProps) {
           error={err('E')}
           unitSlot={unitSelect}
           hint={Lz({
-            es: `El cálculo usa $E = ${fmt(E_MPa)}$ MPa $= ${fmt(E_MPa / 1000)}$ GPa.`,
-            en: `The calculation uses $E = ${fmt(E_MPa)}$ MPa $= ${fmt(E_MPa / 1000)}$ GPa.`,
+            es: `El cálculo usa $E = ${texNum(E_MPa)}$ MPa $= ${texNum(E_MPa / 1000)}$ GPa.`,
+            en: `The calculation uses $E = ${texNum(E_MPa)}$ MPa $= ${texNum(E_MPa / 1000)}$ GPa.`,
           })}
         />
       </div>
@@ -149,8 +149,8 @@ export default function AxialBarLab({ mode, preset, caption }: LabProps) {
     <div className="mt-3 rounded-lg border border-dashed border-ink-300 p-3 text-sm leading-6 text-ink-700 dark:border-ink-700 dark:text-ink-300">
       <InlineText
         text={Lz({
-          es: `**La trampa de las unidades.** $${fmt(E_MPa)}$ MPa $= ${fmt(E_MPa / 1000)}$ GPa. Si el programa espera MPa y escribes $${fmt(E_MPa / 1000)}$ pensando en GPa, la barra queda mil veces más flexible: $\\delta = ${fmt(r.deltaIfGpaTypedAsMpa)}$ mm en vez de $${fmt(r.delta)}$ mm. Anota siempre la unidad y la fuente de cada propiedad.`,
-          en: `**The unit trap.** $${fmt(E_MPa)}$ MPa $= ${fmt(E_MPa / 1000)}$ GPa. If the software expects MPa and you type $${fmt(E_MPa / 1000)}$ thinking in GPa, the bar becomes a thousand times too flexible: $\\delta = ${fmt(r.deltaIfGpaTypedAsMpa)}$ mm instead of $${fmt(r.delta)}$ mm. Always record the unit and source of every property.`,
+          es: `**La trampa de las unidades.** $${texNum(E_MPa)}$ MPa $= ${texNum(E_MPa / 1000)}$ GPa. Si el programa espera MPa y escribes $${texNum(E_MPa / 1000)}$ pensando en GPa, la barra queda mil veces más flexible: $\\delta = ${texNum(r.deltaIfGpaTypedAsMpa)}$ mm en vez de $${texNum(r.delta)}$ mm. Anota siempre la unidad y la fuente de cada propiedad.`,
+          en: `**The unit trap.** $${texNum(E_MPa)}$ MPa $= ${texNum(E_MPa / 1000)}$ GPa. If the software expects MPa and you type $${texNum(E_MPa / 1000)}$ thinking in GPa, the bar becomes a thousand times too flexible: $\\delta = ${texNum(r.deltaIfGpaTypedAsMpa)}$ mm instead of $${texNum(r.delta)}$ mm. Always record the unit and source of every property.`,
         })}
       />
     </div>

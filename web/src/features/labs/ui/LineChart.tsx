@@ -1,5 +1,5 @@
 import { useI18n } from '@/features/i18n'
-import { fmt } from './format'
+import { fmt, fmtTrim } from './format'
 
 /**
  * Small theme-aware SVG line chart. Series are told apart by colour **and**
@@ -130,10 +130,10 @@ export default function LineChart(p: LineChartProps) {
     H - M.b - ((p.logY ? Math.log10(y) - Math.log10(Y.lo) : y - Y.lo) / (p.logY ? Math.log10(Y.hi) - Math.log10(Y.lo) : Y.hi - Y.lo)) * (H - M.t - M.b)
   const valid = ([x, y]: [number, number]) =>
     Number.isFinite(x) && Number.isFinite(y) && (!p.logX || x > 0) && (!p.logY || y > 0)
-  const tickLabel = (v: number, log?: boolean) => (log ? pow10Label(v) : fmt(v, 3))
+  const tickLabel = (v: number, log?: boolean) => (log ? pow10Label(v) : fmtTrim(v, 3))
 
   return (
-    <div>
+    <div className="mx-auto max-w-2xl">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full [--chart-surface:white] dark:[--chart-surface:#0f172a]"

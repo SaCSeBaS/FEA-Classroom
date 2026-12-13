@@ -21,7 +21,7 @@ function group(intPart: string): string {
   return intPart.length > 3 ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, GROUP) : intPart
 }
 
-export function fmt(x: number, sig = 4): string {
+export function fmt(x: number, sig = 4, trim = false): string {
   if (Number.isNaN(x)) return '—'
   if (!Number.isFinite(x)) return x > 0 ? '∞' : '−∞'
   if (x === 0) return '0'
@@ -29,16 +29,23 @@ export function fmt(x: number, sig = 4): string {
   const a = Math.abs(x)
   let out: string
   if (a >= 1e9 || a < 1e-3) {
-    const [m, e] = a.toExponential(sig - 1).split('e')
+    const [m0, e] = a.toExponential(sig - 1).split('e')
+    const m = trim && m0.includes('.') ? m0.replace(/\.?0+$/, '') : m0
     out = `${m} × 10${String(Number(e)).split('').map((c) => SUP[c] ?? c).join('')}`
   } else if (a >= 10 ** sig) {
     out = group(String(Math.round(a)))
   } else {
     const s = a.toPrecision(sig)
-    const [i, d] = s.split('.')
+    const [i, d0] = s.split('.')
+    const d = trim && d0 ? d0.replace(/0+$/, '') : d0
     out = d ? `${group(i)}.${d}` : group(i)
   }
   return neg ? `−${out}` : out
+}
+
+/** Like `fmt`, without trailing zeros: for echoing inputs and labels (200 mm, not 200.0 mm). */
+export function fmtTrim(x: number, sig = 4): string {
+  return fmt(x, sig, true)
 }
 
 /** Integer formatting with grouping. */
@@ -53,7 +60,7 @@ export function fmtPct(fraction: number, sig = 3): string {
 
 /** `fmt` for use inside KaTeX: thin spaces, ASCII minus, ×10^{n}. */
 export function texNum(x: number, sig = 4): string {
-  const s = fmt(x, sig)
+  const s = fmt(x, sig, true)
   const m = s.match(/^(−?[\d. ]+) × 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/)
   const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹'
   const plain = (v: string) => v.replace(/ /g, '\\,').replace('−', '-')

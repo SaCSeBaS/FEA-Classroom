@@ -139,7 +139,7 @@ function LabsIndex() {
     [
       'chip border transition-colors',
       active
-        ? 'border-accent-500 bg-accent-50 text-accent-800 dark:bg-accent-950/50 dark:text-accent-300'
+        ? 'border-accent-500 bg-accent-50 text-accent-800 dark:bg-accent-900/50 dark:text-accent-300'
         : 'border-ink-200 text-ink-600 hover:border-ink-300 dark:border-ink-700 dark:text-ink-400',
     ].join(' ')
   return (
