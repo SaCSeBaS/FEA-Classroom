@@ -1050,26 +1050,26 @@ export const bar1d: Module = {
             {
               title: { es: 'Fija una cara extrema', en: 'Fix one end face' },
               text: {
-                es: 'Selecciona la cara de un extremo. Geometría fija bloquea las tres traslaciones de esa cara.',
-                en: 'Select one end face. Fixed Geometry blocks all three translations of that face.',
+                es: 'Clic derecho en **Sujeciones** del árbol del estudio. Selecciona la cara de un extremo. Geometría fija bloquea las tres traslaciones de esa cara.',
+                en: 'Right-click **Fixtures** in the study tree. Select one end face. Fixed Geometry blocks all three translations of that face.',
               },
-              path: { es: ['Simulation', 'Asesor de sujeciones', 'Geometría fija'], en: ['Simulation', 'Fixtures Advisor', 'Fixed Geometry'] },
+              path: { es: ['Sujeciones', 'Geometría fija'], en: ['Fixtures', 'Fixed Geometry'] },
             },
             {
               title: { es: 'Aplica la fuerza en la cara opuesta', en: 'Apply the force on the opposite face' },
               text: {
-                es: 'Selecciona la otra cara extrema, dirección normal, 20 000 N. Comprueba en la vista previa que las flechas **salen** de la cara (tracción); si entran, invierte la dirección.',
-                en: 'Select the other end face, normal direction, 20 000 N. Check in the preview that the arrows point **out of** the face (tension); if they point in, reverse the direction.',
+                es: 'Clic derecho en **Cargas externas** del árbol del estudio. Selecciona la otra cara extrema, dirección normal, 20 000 N. Comprueba en la vista previa que las flechas **salen** de la cara (tracción); si entran, invierte la dirección.',
+                en: 'Right-click **External Loads** in the study tree. Select the other end face, normal direction, 20 000 N. Check in the preview that the arrows point **out of** the face (tension); if they point in, reverse the direction.',
               },
-              path: { es: ['Simulation', 'Asesor de cargas externas', 'Fuerza'], en: ['Simulation', 'External Loads Advisor', 'Force'] },
+              path: { es: ['Cargas externas', 'Fuerza'], en: ['External Loads', 'Force'] },
             },
             {
               title: { es: 'Malla y ejecuta', en: 'Mesh and run' },
               text: {
-                es: 'Si no creaste una malla, el estudio la genera con el tamaño por defecto al ejecutar. Para este caso basta; en el módulo de mallado verás cómo controlar su tamaño.',
-                en: 'If you didn’t create a mesh, the study generates one with the default size when it runs. That is enough for this case; in the meshing module you will see how to control its size.',
+                es: 'Clic derecho en el nombre del estudio, arriba del árbol. Si no creaste una malla, el estudio la genera con el tamaño por defecto al ejecutar. Para este caso basta; en el módulo de mallado verás cómo controlar su tamaño.',
+                en: 'Right-click the study name at the top of the tree. If you didn’t create a mesh, the study generates one with the default size when it runs. That is enough for this case; in the meshing module you will see how to control its size.',
               },
-              path: { es: ['Simulation', 'Ejecutar este estudio'], en: ['Simulation', 'Run This Study'] },
+              path: { es: ['Ejecutar'], en: ['Run'] },
             },
             {
               title: { es: 'Lee el desplazamiento axial', en: 'Read the axial displacement' },

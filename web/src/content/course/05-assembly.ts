@@ -858,26 +858,26 @@ export const assembly: Module = {
             {
               title: { es: 'Restringe los nudos del techo', en: 'Restrain the ceiling joints' },
               text: {
-                es: 'Selecciona los nudos 1 y 2 e impide sus traslaciones.',
-                en: 'Select joints 1 and 2 and prevent their translations.',
+                es: 'Clic derecho en **Sujeciones** del árbol del estudio. Selecciona los nudos 1 y 2 e impide sus traslaciones.',
+                en: 'Right-click **Fixtures** in the study tree. Select joints 1 and 2 and prevent their translations.',
               },
-              path: { es: ['Simulation', 'Asesor de sujeciones', 'Geometría fija'], en: ['Simulation', 'Fixtures Advisor', 'Fixed Geometry'] },
+              path: { es: ['Sujeciones', 'Geometría fija'], en: ['Fixtures', 'Fixed Geometry'] },
             },
             {
               title: { es: 'Carga el nudo 3', en: 'Load joint 3' },
               text: {
-                es: 'Selecciona el nudo 3 y aplica 10 000 N en dirección vertical, hacia abajo (usa un plano o arista de referencia para fijar la dirección).',
-                en: 'Select joint 3 and apply 10 000 N in the vertical direction, downwards (use a reference plane or edge to set the direction).',
+                es: 'Clic derecho en **Cargas externas** del árbol del estudio. Selecciona el nudo 3 y aplica 10 000 N en dirección vertical, hacia abajo (usa un plano o arista de referencia para fijar la dirección).',
+                en: 'Right-click **External Loads** in the study tree. Select joint 3 and apply 10 000 N in the vertical direction, downwards (use a reference plane or edge to set the direction).',
               },
-              path: { es: ['Simulation', 'Asesor de cargas externas', 'Fuerza'], en: ['Simulation', 'External Loads Advisor', 'Force'] },
+              path: { es: ['Cargas externas', 'Fuerza'], en: ['External Loads', 'Force'] },
             },
             {
               title: { es: 'Ejecuta y compara', en: 'Run and compare' },
               text: {
-                es: 'Lista las fuerzas axiales de las barras y las reacciones en los nudos. Compara con 6000 N y 8000 N a tracción, y con las reacciones $(-4800, 3600)$ y $(4800, 6400)$ N. Si usaste otra área, recalcula los desplazamientos; las fuerzas no deberían cambiar.',
-                en: 'List the bar axial forces and the joint reactions. Compare with 6000 N and 8000 N in tension, and with the reactions $(-4800, 3600)$ and $(4800, 6400)$ N. If you used a different area, recompute the displacements; the forces should not change.',
+                es: 'Clic derecho en el nombre del estudio, arriba del árbol. Lista las fuerzas axiales de las barras y las reacciones en los nudos. Compara con 6000 N y 8000 N a tracción, y con las reacciones $(-4800, 3600)$ y $(4800, 6400)$ N. Si usaste otra área, recalcula los desplazamientos; las fuerzas no deberían cambiar.',
+                en: 'Right-click the study name at the top of the tree. List the bar axial forces and the joint reactions. Compare with 6000 N and 8000 N in tension, and with the reactions $(-4800, 3600)$ and $(4800, 6400)$ N. If you used a different area, recompute the displacements; the forces should not change.',
               },
-              path: { es: ['Simulation', 'Ejecutar este estudio'], en: ['Simulation', 'Run This Study'] },
+              path: { es: ['Ejecutar'], en: ['Run'] },
             },
           ],
         },
