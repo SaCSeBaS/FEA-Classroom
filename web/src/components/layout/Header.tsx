@@ -1,8 +1,9 @@
+import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Icon from '@/components/ui/Icon'
 import { useI18n, langShort, otherLang } from '@/features/i18n'
 import { useTheme } from '@/features/theme'
-import { navItems } from './navItems'
+import { isSectionActive, mainNavItems, moreNavItems } from './navItems'
 
 interface Props {
   onOpenNav: () => void
@@ -40,24 +41,18 @@ export default function Header({ onOpenNav, onOpenSearch }: Props) {
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label={t('nav.sections')}>
-          {navItems.map((item) => (
+        {/* Desktop nav: the main route stays visible, look-up pages go under "Más". */}
+        <nav className="ml-2 hidden min-w-0 items-center gap-0.5 lg:flex xl:ml-4 xl:gap-1" aria-label={t('nav.sections')}>
+          {mainNavItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
-              className={({ isActive }) =>
-                [
-                  'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                  isActive || pathname.startsWith(item.to)
-                    ? 'bg-ink-100 text-ink-900 dark:bg-ink-800 dark:text-white'
-                    : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900 dark:text-ink-400 dark:hover:bg-ink-800/60 dark:hover:text-ink-100',
-                ].join(' ')
-              }
+              className={({ isActive }) => navLinkClass(isActive || isSectionActive(pathname, item.to))}
             >
               {t(item.labelKey)}
             </NavLink>
           ))}
+          <MoreMenu />
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
@@ -100,5 +95,125 @@ export default function Header({ onOpenNav, onOpenSearch }: Props) {
         </div>
       </div>
     </header>
+  )
+}
+
+function navLinkClass(active: boolean) {
+  return [
+    'whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors xl:px-3',
+    active
+      ? 'bg-ink-100 text-ink-900 dark:bg-ink-800 dark:text-white'
+      : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900 dark:text-ink-400 dark:hover:bg-ink-800/60 dark:hover:text-ink-100',
+  ].join(' ')
+}
+
+/**
+ * "Más / More" disclosure: a button that shows a list of links (the WAI-ARIA
+ * disclosure pattern, not an application menu, so links behave like links).
+ * Escape closes it and returns focus to the button; so does clicking outside
+ * or tabbing away. Arrow keys move between the links for convenience.
+ */
+function MoreMenu() {
+  const { t } = useI18n()
+  const { pathname } = useLocation()
+  const [open, setOpen] = useState(false)
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const listId = useId()
+  const active = moreNavItems.some((i) => isSectionActive(pathname, i.to))
+
+  // Close on navigation.
+  useEffect(() => setOpen(false), [pathname])
+
+  // Close on outside click.
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', onDown)
+    return () => document.removeEventListener('pointerdown', onDown)
+  }, [open])
+
+  const links = () => Array.from(wrapRef.current?.querySelectorAll<HTMLAnchorElement>('[data-more-link]') ?? [])
+
+  const onKeyDown = (e: ReactKeyboardEvent) => {
+    if (e.key === 'Escape' && open) {
+      e.preventDefault()
+      setOpen(false)
+      buttonRef.current?.focus()
+      return
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const items = links()
+      if (!open) {
+        if (e.key === 'ArrowDown' && e.target === buttonRef.current) {
+          e.preventDefault()
+          setOpen(true)
+          requestAnimationFrame(() => links()[0]?.focus())
+        }
+        return
+      }
+      e.preventDefault()
+      const i = items.indexOf(document.activeElement as HTMLAnchorElement)
+      const next = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length
+      items[i === -1 ? 0 : next]?.focus()
+    }
+  }
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative"
+      onKeyDown={onKeyDown}
+      onBlur={(e) => {
+        if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false)
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((o) => !o)}
+        className={[navLinkClass(active), 'inline-flex items-center gap-1'].join(' ')}
+      >
+        {t('course.nav.more')}
+        <span className="sr-only"> — {t('course.nav.moreLabel')}</span>
+        <Icon
+          name="chevron-down"
+          size={15}
+          className={['transition-transform', open ? 'rotate-180' : ''].join(' ')}
+        />
+      </button>
+
+      <ul
+        id={listId}
+        hidden={!open}
+        className="absolute right-0 top-full z-40 mt-2 w-60 rounded-xl border border-ink-200 bg-white p-1.5 shadow-lg dark:border-ink-800 dark:bg-ink-900"
+      >
+        {moreNavItems.map((item) => {
+          const current = isSectionActive(pathname, item.to)
+          return (
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                data-more-link=""
+                aria-current={current ? 'page' : undefined}
+                className={[
+                  'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                  current
+                    ? 'bg-accent-50 text-accent-800 dark:bg-accent-900/30 dark:text-accent-300'
+                    : 'text-ink-700 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800',
+                ].join(' ')}
+              >
+                <Icon name={item.icon} size={17} className="shrink-0 text-ink-400 dark:text-ink-500" />
+                {t(item.labelKey)}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }

@@ -8,7 +8,7 @@ import StepList from '@/components/content/StepList'
 import { useI18n } from '@/features/i18n'
 import { useProgress } from '@/features/progress'
 import { useTutor, useTutorPageContext } from '@/features/tutor/TutorProvider'
-import { getExercise, getLesson, lessonHref, modules } from '@/content'
+import { getExercise, getLesson, getModule, lessonHref, moduleLabel } from '@/content'
 import { difficultyChip } from './ExercisesPage'
 
 const difficultyKey = {
@@ -38,7 +38,7 @@ export default function ExerciseDetailPage() {
 
   if (!exercise) return <Navigate to="/exercises" replace />
 
-  const module = modules.find((m) => m.id === exercise.moduleId)
+  const module = getModule(exercise.moduleId)
   const lesson = exercise.lessonId ? getLesson(exercise.moduleId, exercise.lessonId) : undefined
   const done = isExerciseDone(exercise.id)
   const steps = exercise.steps ?? []
@@ -47,7 +47,10 @@ export default function ExerciseDetailPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
       {/* breadcrumb */}
-      <nav className="flex flex-wrap items-center gap-1.5 text-xs text-ink-500 dark:text-ink-400">
+      <nav
+        className="flex flex-wrap items-center gap-1.5 text-xs text-ink-500 dark:text-ink-400"
+        aria-label={t('course.lesson.breadcrumb')}
+      >
         <Link to="/exercises" className="transition-colors hover:text-accent-700 dark:hover:text-accent-400">
           {t('nav.exercises')}
         </Link>
@@ -55,10 +58,10 @@ export default function ExerciseDetailPage() {
           <>
             <Icon name="chevron-right" size={12} />
             <Link
-              to={`/learn/${module.id}`}
+              to={`/exercises?module=${module.id}`}
               className="transition-colors hover:text-accent-700 dark:hover:text-accent-400"
             >
-              {L(module.title)}
+              {moduleLabel(module, lang)} · {L(module.title)}
             </Link>
           </>
         )}

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Icon from '@/components/ui/Icon'
 import PageHeader from '@/components/ui/PageHeader'
 import { useI18n } from '@/features/i18n'
 import { useProgress } from '@/features/progress'
-import { exercises, modules } from '@/content'
+import { exercises, getModule, moduleLabel } from '@/content'
+import ModuleOptions from '@/features/course/ModuleOptions'
 import type { Difficulty } from '@/content/types'
 
 const difficultyKey = {
@@ -20,10 +21,25 @@ export const difficultyChip: Record<Difficulty, string> = {
 }
 
 export default function ExercisesPage() {
-  const { t, L } = useI18n()
+  const { t, L, lang } = useI18n()
   const { isExerciseDone } = useProgress()
 
-  const [moduleId, setModuleId] = useState('')
+  // The module filter lives in the URL (`/exercises?module=bar-1d`) so module
+  // pages can deep-link to their exercises and the filter survives a reload.
+  const [params, setParams] = useSearchParams()
+  const moduleParam = params.get('module') ?? ''
+  const moduleId = getModule(moduleParam) ? moduleParam : ''
+  const filterModule = getModule(moduleId)
+  const setModuleId = (id: string) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        if (id) next.set('module', id)
+        else next.delete('module')
+        return next
+      },
+      { replace: true },
+    )
   const [difficulty, setDifficulty] = useState('')
   const [kind, setKind] = useState('')
 
@@ -64,14 +80,10 @@ export default function ExercisesPage() {
             value={moduleId}
             onChange={(e) => setModuleId(e.target.value)}
             className="select"
-            aria-label={t('ex.allModules')}
+            aria-label={t('course.filter.module')}
           >
             <option value="">{t('ex.allModules')}</option>
-            {modules.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.number}. {L(m.title)}
-              </option>
-            ))}
+            <ModuleOptions />
           </select>
 
           <select
@@ -100,12 +112,25 @@ export default function ExercisesPage() {
           </select>
         </div>
 
+        {filterModule && (
+          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-600 dark:text-ink-400" role="status">
+            <span>
+              {t('course.filter.moduleQuery', {
+                module: `${moduleLabel(filterModule, lang)} · ${L(filterModule.title)}`,
+              })}
+            </span>
+            <button type="button" onClick={() => setModuleId('')} className="link">
+              {t('course.filter.clear')}
+            </button>
+          </p>
+        )}
+
         {filtered.length === 0 ? (
           <p className="py-16 text-center text-sm text-ink-500 dark:text-ink-400">{t('ex.none')}</p>
         ) : (
           <ul className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {filtered.map((ex) => {
-              const module = modules.find((m) => m.id === ex.moduleId)
+              const module = getModule(ex.moduleId)
               const done = isExerciseDone(ex.id)
               return (
                 <li key={ex.id}>
@@ -126,7 +151,7 @@ export default function ExercisesPage() {
 
                     {module && (
                       <p className="mt-2 pl-6 text-xs text-ink-500 dark:text-ink-400">
-                        {t('learn.module')} {module.number} · {L(module.title)}
+                        {moduleLabel(module, lang)} · {L(module.title)}
                       </p>
                     )}
 

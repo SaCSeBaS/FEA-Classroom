@@ -5,11 +5,12 @@ import PageHeader from '@/components/ui/PageHeader'
 import InlineText from '@/components/content/InlineText'
 import { DisplayMath, InlineMath } from '@/components/content/Math'
 import { useI18n } from '@/features/i18n'
-import { equations, equationTags, modules } from '@/content'
+import { equations, equationTags, moduleLabel, modules } from '@/content'
+import ModuleOptions from '@/features/course/ModuleOptions'
 import type { EquationEntry } from '@/content/types'
 
 export default function EquationsPage() {
-  const { t, L } = useI18n()
+  const { t, L, lang } = useI18n()
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState('')
   const [moduleId, setModuleId] = useState('')
@@ -71,14 +72,10 @@ export default function EquationsPage() {
             value={moduleId}
             onChange={(e) => setModuleId(e.target.value)}
             className="select"
-            aria-label={t('ex.allModules')}
+            aria-label={t('course.filter.module')}
           >
             <option value="">{t('ex.allModules')}</option>
-            {modules.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.number}. {L(m.title)}
-              </option>
-            ))}
+            <ModuleOptions />
           </select>
           <select
             value={tag}
@@ -103,7 +100,7 @@ export default function EquationsPage() {
               <section key={module.id}>
                 <h2 className="flex items-center gap-2 border-b border-ink-200 pb-2 text-sm font-semibold uppercase tracking-wider text-ink-500 dark:border-ink-800 dark:text-ink-400">
                   <Icon name={module.icon} size={16} />
-                  {t('learn.module')} {module.number} · {L(module.title)}
+                  {moduleLabel(module, lang)} · {L(module.title)}
                 </h2>
                 <ul className="mt-4 space-y-4">
                   {items.map((eq) => (

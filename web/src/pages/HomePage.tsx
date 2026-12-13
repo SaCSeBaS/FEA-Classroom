@@ -1,18 +1,49 @@
 import { Link } from 'react-router-dom'
-import Icon from '@/components/ui/Icon'
+import Icon, { type IconName } from '@/components/ui/Icon'
 import ProgressBar from '@/components/ui/ProgressBar'
 import { useI18n } from '@/features/i18n'
 import { useProgress } from '@/features/progress'
 import { useTutor } from '@/features/tutor/TutorProvider'
-import { allLessons, equations, exercises, glossary, lessonHref, modules, totalLessons } from '@/content'
+import {
+  allLessons,
+  courseLessons,
+  courseModules,
+  equations,
+  exercises,
+  glossary,
+  lessonHref,
+  moduleLabel,
+  referenceModules,
+  totalCourseLessons,
+} from '@/content'
+import type { UiKey } from '@/features/i18n/strings'
+import CompetencyChips from '@/features/course/CompetencyChips'
+import { moduleMinutes } from '@/features/course/helpers'
+
+/** Compact entry points to the other routes (report §14: practice, verification, assessment, look-up). */
+const entryPoints: { to: string; icon: IconName; label: UiKey; desc: UiKey }[] = [
+  { to: '/labs', icon: 'flask', label: 'nav.labs', desc: 'course.home.entry.labs' },
+  { to: '/verification', icon: 'shield-check', label: 'nav.verification', desc: 'course.home.entry.verification' },
+  { to: '/evaluation', icon: 'clipboard-check', label: 'nav.evaluation', desc: 'course.home.entry.evaluation' },
+  { to: '/learn#reference', icon: 'library', label: 'course.reference.title', desc: 'course.home.entry.reference' },
+]
 
 export default function HomePage() {
   const { t, L, lang } = useI18n()
-  const { doneLessonCount, doneExerciseCount, last, moduleDoneCount } = useProgress()
+  const { doneExerciseCount, isLessonDone, last, moduleDoneCount } = useProgress()
   const { setOpen } = useTutor()
 
   const resume = last ? allLessons.find((f) => f.module.id === last.moduleId && f.lesson.id === last.lessonId) : undefined
-  const firstLesson = allLessons[0]
+  const firstLesson = courseLessons[0]
+  // Where the guided course picks up: the first course lesson not yet done.
+  const nextCourse = courseLessons.find((f) => !isLessonDone(f.module.id, f.lesson.id)) ?? firstLesson
+  // Progress on the home page is progress through the guided course; reference
+  // lessons are counted separately so they don't inflate it.
+  const doneCourse = courseLessons.filter((f) => isLessonDone(f.module.id, f.lesson.id)).length
+  const doneReference = allLessons.filter(
+    (f) => f.module.track === 'reference' && isLessonDone(f.module.id, f.lesson.id),
+  ).length
+  const courseMinutes = courseModules.reduce((sum, m) => sum + moduleMinutes(m), 0)
 
   return (
     <>
@@ -71,7 +102,16 @@ export default function HomePage() {
 
             {resume && (
               <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">
-                {t('learn.module')} {resume.module.number} · {L(resume.lesson.title)}
+                <span className="sr-only">{t('course.home.resumeLabel')}: </span>
+                {moduleLabel(resume.module, lang)} · {L(resume.lesson.title)}
+                {resume.module.track === 'reference' && nextCourse && (
+                  <>
+                    {' · '}
+                    <Link to={lessonHref(nextCourse.module.id, nextCourse.lesson.id)} className="link">
+                      {t('course.index.continue')}
+                    </Link>
+                  </>
+                )}
               </p>
             )}
           </div>
@@ -79,16 +119,154 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* ------------------------------------------------------- what's inside */}
+        {/* ------------------------------------------------------------ progress */}
+        <section className="pt-12">
+          <div className="card p-5 sm:p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-lg font-semibold tracking-tight">{t('home.progressTitle')}</h2>
+              <span className="text-sm text-ink-500 dark:text-ink-400">
+                {t('home.lessonsDone', { done: doneCourse, total: totalCourseLessons })}
+                {exercises.length > 0 && (
+                  <>
+                    {' · '}
+                    {t('home.exercisesDone', { done: doneExerciseCount, total: exercises.length })}
+                  </>
+                )}
+              </span>
+            </div>
+
+            <ProgressBar
+              value={doneCourse}
+              max={totalCourseLessons}
+              className="mt-4"
+              label={t('home.progressTitle')}
+            />
+
+            {doneCourse === 0 && doneReference === 0 && (
+              <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">{t('home.noProgress')}</p>
+            )}
+            {doneReference > 0 && (
+              <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">
+                {t('course.home.referenceDone', { n: doneReference })}
+              </p>
+            )}
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------- modules */}
         <section className="py-12">
+          <div className="flex items-baseline justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-semibold tracking-tight">{t('home.modulesTitle')}</h2>
+              <p className="mt-1 max-w-2xl text-pretty text-sm text-ink-600 dark:text-ink-400">
+                {t('course.home.modulesHint')}
+              </p>
+            </div>
+            <Link
+              to="/learn"
+              className="text-sm text-accent-700 transition-colors hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300"
+            >
+              {t('action.showAll')}
+            </Link>
+          </div>
+
+          <ol className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {courseModules.map((module) => {
+              const done = moduleDoneCount(
+                module.id,
+                module.lessons.map((l) => l.id),
+              )
+              return (
+                <li key={module.id}>
+                  <Link
+                    to={`/learn/${module.id}`}
+                    className="card card-hover flex h-full flex-col p-5"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-300">
+                        <Icon name={module.icon} size={20} />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                          {moduleLabel(module, lang)}
+                        </p>
+                        <h3 className="text-pretty font-semibold leading-snug text-ink-900 dark:text-ink-50">
+                          {L(module.title)}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <p className="mt-3 flex-1 text-pretty text-sm text-ink-600 dark:text-ink-400">
+                      {L(module.summary)}
+                    </p>
+
+                    <CompetencyChips competencies={module.competencies} className="mt-3" />
+
+                    <div className="mt-4">
+                      <ProgressBar value={done} max={module.lessons.length} />
+                      <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-500 dark:text-ink-400">
+                        <span>
+                          {done}/{module.lessons.length} {t('learn.lessons')}
+                        </span>
+                        {module.video && (
+                          <span className="inline-flex items-center gap-1">
+                            <Icon name="video" size={12} />
+                            {t('course.module.hasVideo')}
+                          </span>
+                        )}
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              )
+            })}
+          </ol>
+          <p className="mt-5 text-sm text-ink-600 dark:text-ink-400">
+            <Link to="/learn#reference" className="link">
+              {t('course.reference.title')}
+            </Link>{' '}
+            · {t('course.reference.count', { n: referenceModules.length })}
+          </p>
+        </section>
+
+        {/* -------------------------------------------------------- entry points */}
+        <section className="pb-12" aria-labelledby="home-entry">
+          <h2 id="home-entry" className="text-lg font-semibold tracking-tight">
+            {t('course.home.entryTitle')}
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {entryPoints.map((e) => (
+              <li key={e.to}>
+                <Link to={e.to} className="card card-hover flex h-full items-start gap-3 p-4">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-300">
+                    <Icon name={e.icon} size={18} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold">{t(e.label)}</span>
+                    <span className="mt-0.5 block text-pretty text-xs text-ink-500 dark:text-ink-400">
+                      {t(e.desc)}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ------------------------------------------------------- what's inside */}
+        <section className="pb-12">
           <h2 className="text-lg font-semibold tracking-tight">{t('home.whatsInside')}</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard
               to="/learn"
               icon="book"
-              value={totalLessons}
-              label={t('nav.learn')}
-              hint={lang === 'es' ? `${modules.length} módulos` : `${modules.length} modules`}
+              value={courseModules.length}
+              label={t('course.index.courseHeading')}
+              hint={
+                lang === 'es'
+                  ? `${totalCourseLessons} sesiones · ${courseMinutes} min`
+                  : `${totalCourseLessons} lessons · ${courseMinutes} min`
+              }
             />
             <StatCard
               to="/exercises"
@@ -116,90 +294,6 @@ export default function HomePage() {
               hint={lang === 'es' ? 'bilingüe ES · EN' : 'bilingual ES · EN'}
             />
           </div>
-        </section>
-
-        {/* ------------------------------------------------------------ progress */}
-        <section className="pb-12">
-          <div className="card p-5 sm:p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-lg font-semibold tracking-tight">{t('home.progressTitle')}</h2>
-              <span className="text-sm text-ink-500 dark:text-ink-400">
-                {t('home.lessonsDone', { done: doneLessonCount, total: totalLessons })}
-                {exercises.length > 0 && (
-                  <>
-                    {' · '}
-                    {t('home.exercisesDone', { done: doneExerciseCount, total: exercises.length })}
-                  </>
-                )}
-              </span>
-            </div>
-
-            <ProgressBar
-              value={doneLessonCount}
-              max={totalLessons}
-              className="mt-4"
-              label={t('home.progressTitle')}
-            />
-
-            {doneLessonCount === 0 && (
-              <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">{t('home.noProgress')}</p>
-            )}
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------- modules */}
-        <section className="pb-14">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-lg font-semibold tracking-tight">{t('home.modulesTitle')}</h2>
-            <Link
-              to="/learn"
-              className="text-sm text-accent-700 transition-colors hover:text-accent-800 dark:text-accent-400 dark:hover:text-accent-300"
-            >
-              {t('action.showAll')}
-            </Link>
-          </div>
-
-          <ol className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {modules.map((module) => {
-              const done = moduleDoneCount(
-                module.id,
-                module.lessons.map((l) => l.id),
-              )
-              return (
-                <li key={module.id}>
-                  <Link
-                    to={`/learn/${module.id}`}
-                    className="card card-hover flex h-full flex-col p-5"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-300">
-                        <Icon name={module.icon} size={20} />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-medium uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                          {t('learn.module')} {module.number}
-                        </p>
-                        <h3 className="truncate font-semibold text-ink-900 dark:text-ink-50">
-                          {L(module.title)}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <p className="mt-3 flex-1 text-pretty text-sm text-ink-600 dark:text-ink-400">
-                      {L(module.summary)}
-                    </p>
-
-                    <div className="mt-4">
-                      <ProgressBar value={done} max={module.lessons.length} />
-                      <p className="mt-2 text-xs text-ink-500 dark:text-ink-400">
-                        {done}/{module.lessons.length} {t('learn.lessons')}
-                      </p>
-                    </div>
-                  </Link>
-                </li>
-              )
-            })}
-          </ol>
         </section>
 
         {/* -------------------------------------------------------------- offline */}

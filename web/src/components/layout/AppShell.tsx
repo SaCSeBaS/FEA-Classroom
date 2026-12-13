@@ -9,11 +9,13 @@ import TutorFab from '@/features/tutor/TutorFab'
 import InstallBanner from '@/features/install/InstallBanner'
 import UpdatePrompt from './UpdatePrompt'
 import { useGlobalHotkeys } from '@/lib/useGlobalHotkeys'
+import { useI18n } from '@/features/i18n'
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const [navOpen, setNavOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const { pathname } = useLocation()
+  const { t } = useI18n()
 
   useGlobalHotkeys({ onSearch: () => setSearchOpen(true) })
 
@@ -27,7 +29,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-600 focus:px-4 focus:py-2 focus:text-white"
       >
-        Skip to content
+        {t('course.nav.skip')}
       </a>
 
       <Header onOpenNav={() => setNavOpen(true)} onOpenSearch={() => setSearchOpen(true)} />

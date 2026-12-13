@@ -23,13 +23,13 @@ export const ui = {
     es: 'Simulación y Análisis de Elementos Finitos',
   },
   'app.tagline': {
-    en: 'The complete course — lessons, worked exercises, formulary and an AI tutor that knows all of it.',
-    es: 'El curso completo — sesiones, ejercicios resueltos, formulario y un tutor con IA que lo domina todo.',
+    en: 'A guided 8-module course for your first finite element class with SOLIDWORKS Simulation — plus labs, verification, worked exercises, a formulary and an AI tutor.',
+    es: 'Un curso guiado de 8 módulos para tu primer curso de elementos finitos con SOLIDWORKS Simulation — con laboratorio, verificación, ejercicios resueltos, formulario y un tutor con IA.',
   },
 
   // --- navigation --------------------------------------------------------
   'nav.home': { en: 'Home', es: 'Inicio' },
-  'nav.learn': { en: 'Lessons', es: 'Sesiones' },
+  'nav.learn': { en: 'Course', es: 'Curso' },
   'nav.analysis': { en: 'Analysis types', es: 'Tipos de análisis' },
   'nav.exercises': { en: 'Exercises', es: 'Ejercicios' },
   'nav.equations': { en: 'Formulary', es: 'Formulario' },
@@ -86,18 +86,18 @@ export const ui = {
     es: 'Aún no has comenzado. El Módulo 1 es un buen punto de partida.',
   },
   'home.whatsInside': { en: 'What’s inside', es: 'Qué incluye' },
-  'home.modulesTitle': { en: 'Course modules', es: 'Módulos del curso' },
+  'home.modulesTitle': { en: 'The 8 course modules', es: 'Los 8 módulos del curso' },
   'home.offlineReady': { en: 'Works offline', es: 'Funciona sin conexión' },
   'home.offlineReadyDesc': {
-    en: 'Install it once and the whole course travels with you — no signal required.',
-    es: 'Instálala una vez y el curso completo viaja contigo — sin necesidad de señal.',
+    en: 'Install it once and the whole course travels with you — no signal required (the YouTube videos are the only part that needs a connection).',
+    es: 'Instálala una vez y el curso completo viaja contigo — sin necesidad de señal (solo los videos de YouTube necesitan conexión).',
   },
 
   // --- learn -------------------------------------------------------------
-  'learn.title': { en: 'Learning sessions', es: 'Sesiones de aprendizaje' },
+  'learn.title': { en: 'The course', es: 'El curso' },
   'learn.subtitle': {
-    en: 'Thirteen modules that take you from “what is simulation?” to validating a nonlinear model.',
-    es: 'Trece módulos que te llevan desde “¿qué es la simulación?” hasta validar un modelo no lineal.',
+    en: 'Eight guided modules that take you from “what is the finite element method?” to a first SOLIDWORKS simulation you can defend — with an advanced reference for when you want to go further.',
+    es: 'Ocho módulos guiados que te llevan desde “¿qué es el método de elementos finitos?” hasta una primera simulación en SOLIDWORKS que puedas defender, con una referencia avanzada para cuando quieras ir más allá.',
   },
   'learn.module': { en: 'Module', es: 'Módulo' },
   'learn.lesson': { en: 'Lesson', es: 'Sesión' },
