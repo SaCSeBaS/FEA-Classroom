@@ -35,9 +35,14 @@ export default defineConfig({
         // student has offline access to what they've actually read.
         navigateFallbackDenylist: [/^\/books\//],
         cleanupOutdatedCaches: true,
+        // Third-party video is never cached: the YouTube facade
+        // (components/content/VideoEmbed) loads its thumbnail from i.ytimg.com
+        // and the player from youtube-nocookie.com only on demand. No route
+        // here may match those origins (the `/books/` rule is same-origin
+        // only), so the service worker leaves them to the network.
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.pathname.startsWith('/books/'),
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/books/'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'course-books',
@@ -52,7 +57,7 @@ export default defineConfig({
         name: 'Aula Virtual — Simulación y Análisis de Elementos Finitos',
         short_name: 'Aula FEA',
         description:
-          'Curso completo de simulación y análisis por elementos finitos: sesiones, ejercicios, formulario, biblioteca y tutor con IA.',
+          'Curso guiado de 8 módulos de simulación y análisis por elementos finitos con SOLIDWORKS Simulation: laboratorio, verificación, evaluación, ejercicios, formulario, biblioteca y tutor con IA.',
         theme_color: '#0f172a',
         background_color: '#0f172a',
         display: 'standalone',
@@ -75,9 +80,9 @@ export default defineConfig({
     }),
   ],
   build: {
-    // The course *is* the payload: 69 lessons, 280 equations and 64 exercises
-    // are bundled as data so the whole classroom works offline, which is a
-    // core requirement. Splitting it per-module wouldn't help much either —
+    // The course *is* the payload: every lesson (course and reference tracks),
+    // equation and exercise is bundled as data so the whole classroom works
+    // offline, which is a core requirement. Splitting it per-module wouldn't help much either —
     // search and the AI tutor both index the entire corpus. So rather than
     // chase a smaller first load, we make the big chunks cache well.
     chunkSizeWarningLimit: 2500,

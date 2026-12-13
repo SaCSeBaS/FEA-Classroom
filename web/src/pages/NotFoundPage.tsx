@@ -11,10 +11,16 @@ export default function NotFoundPage() {
       </span>
       <h1 className="mt-5 text-xl font-semibold tracking-tight">{t('misc.notFound')}</h1>
       <p className="mt-2 text-sm text-ink-600 dark:text-ink-400">{t('misc.notFoundDesc')}</p>
-      <Link to="/" className="btn-primary mt-6">
-        <Icon name="home" size={16} />
-        {t('misc.goHome')}
-      </Link>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <Link to="/" className="btn-primary">
+          <Icon name="home" size={16} />
+          {t('misc.goHome')}
+        </Link>
+        <Link to="/learn" className="btn-secondary">
+          <Icon name="book" size={16} />
+          {t('nav.learn')}
+        </Link>
+      </div>
     </div>
   )
 }

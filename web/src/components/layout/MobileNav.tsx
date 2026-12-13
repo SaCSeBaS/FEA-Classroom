@@ -1,8 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import Icon from '@/components/ui/Icon'
 import { useI18n } from '@/features/i18n'
-import { navItems } from './navItems'
+import { isSectionActive, mainNavItems, moreNavItems, type NavItem } from './navItems'
 
 interface Props {
   open: boolean
@@ -12,6 +12,7 @@ interface Props {
 export default function MobileNav({ open, onClose }: Props) {
   const { t } = useI18n()
   const { pathname } = useLocation()
+  const closeRef = useRef<HTMLButtonElement>(null)
 
   // Close on navigation.
   useEffect(() => {
@@ -19,18 +20,25 @@ export default function MobileNav({ open, onClose }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
-  // Lock body scroll and wire Escape while the drawer is open.
+  // Lock body scroll, wire Escape, move focus into the drawer while it is
+  // open and hand it back to whatever opened it (the menu button) on close.
   useEffect(() => {
     if (!open) return
+    const opener = document.activeElement as HTMLElement | null
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = prev
       window.removeEventListener('keydown', onKey)
+      opener?.focus?.()
     }
-  }, [open, onClose])
+    // `onClose` is a fresh closure on every parent render; keying on it would
+    // re-run this (and steal focus) on each render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
 
   if (!open) return null
 
@@ -54,7 +62,13 @@ export default function MobileNav({ open, onClose }: Props) {
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink-200 px-4 dark:border-ink-800">
           <span className="text-sm font-semibold">{t('nav.menu')}</span>
-          <button type="button" onClick={onClose} className="btn-ghost px-2" aria-label={t('nav.close')}>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            className="btn-ghost px-2"
+            aria-label={t('nav.close')}
+          >
             <Icon name="close" size={20} />
           </button>
         </div>
@@ -69,12 +83,8 @@ export default function MobileNav({ open, onClose }: Props) {
             {t('nav.home')}
           </NavLink>
 
-          {navItems.map((item) => (
-            <NavLink key={item.to} to={item.to} className={({ isActive }) => itemClass(isActive)}>
-              <Icon name={item.icon} size={18} />
-              {t(item.labelKey)}
-            </NavLink>
-          ))}
+          <NavGroup title={t('course.nav.mainGroup')} items={mainNavItems} pathname={pathname} />
+          <NavGroup title={t('course.nav.consultGroup')} items={moreNavItems} pathname={pathname} />
 
           <div className="my-3 border-t border-ink-200 dark:border-ink-800" />
 
@@ -87,6 +97,30 @@ export default function MobileNav({ open, onClose }: Props) {
         </nav>
       </div>
     </div>
+  )
+}
+
+function NavGroup({ title, items, pathname }: { title: string; items: NavItem[]; pathname: string }) {
+  const { t } = useI18n()
+  return (
+    <>
+      <p className="mb-1 mt-4 px-3 text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+        {title}
+      </p>
+      <ul>
+        {items.map((item) => (
+          <li key={item.to}>
+            <NavLink
+              to={item.to}
+              className={({ isActive }) => itemClass(isActive || isSectionActive(pathname, item.to))}
+            >
+              <Icon name={item.icon} size={18} />
+              {t(item.labelKey)}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }
 

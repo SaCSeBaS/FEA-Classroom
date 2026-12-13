@@ -3,7 +3,8 @@ import Icon, { type IconName } from '@/components/ui/Icon'
 import InlineText from '@/components/content/InlineText'
 import PageHeader from '@/components/ui/PageHeader'
 import { useI18n } from '@/features/i18n'
-import { modules, resources } from '@/content'
+import { resources } from '@/content'
+import ModuleOptions from '@/features/course/ModuleOptions'
 import type { Resource, ResourceAccess, ResourceKind } from '@/content/types'
 
 const kindIcon: Record<ResourceKind, IconName> = {
@@ -39,7 +40,7 @@ const accessChip: Record<ResourceAccess, string> = {
 }
 
 export default function LibraryPage() {
-  const { t, L } = useI18n()
+  const { t } = useI18n()
   const [moduleId, setModuleId] = useState('')
   const [kind, setKind] = useState('')
   const [access, setAccess] = useState('')
@@ -68,14 +69,10 @@ export default function LibraryPage() {
             value={moduleId}
             onChange={(e) => setModuleId(e.target.value)}
             className="select"
-            aria-label={t('ex.allModules')}
+            aria-label={t('course.filter.module')}
           >
             <option value="">{t('ex.allModules')}</option>
-            {modules.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.number}. {L(m.title)}
-              </option>
-            ))}
+            <ModuleOptions />
           </select>
           <select
             value={kind}

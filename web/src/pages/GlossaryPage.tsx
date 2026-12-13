@@ -3,44 +3,59 @@ import { Link } from 'react-router-dom'
 import PageHeader from '@/components/ui/PageHeader'
 import InlineText from '@/components/content/InlineText'
 import { useI18n, otherLang } from '@/features/i18n'
-import { getGlossaryEntry, glossary, modules } from '@/content'
+import { getGlossaryEntry, getModule, glossary, moduleLabel } from '@/content'
+import ModuleOptions from '@/features/course/ModuleOptions'
 
 export default function GlossaryPage() {
   const { t, L, lang } = useI18n()
   const [query, setQuery] = useState('')
+  const [moduleId, setModuleId] = useState('')
 
   const other = otherLang(lang)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    const list = [...glossary].sort((a, b) => a.term[lang].localeCompare(b.term[lang], lang))
+    const list = [...glossary]
+      .filter((g) => !moduleId || g.moduleId === moduleId)
+      .sort((a, b) => a.term[lang].localeCompare(b.term[lang], lang))
     if (!q) return list
     return list.filter((g) =>
       // Match either language: students look terms up in whichever one they met it in.
       `${g.term.es} ${g.term.en} ${g.definition[lang]}`.toLowerCase().includes(q),
     )
-  }, [query, lang])
+  }, [query, lang, moduleId])
 
   return (
     <>
       <PageHeader title={t('glo.title')} subtitle={t('glo.subtitle')} />
 
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t('glo.filterPlaceholder')}
-          aria-label={t('glo.filterPlaceholder')}
-          className="input"
-        />
+        <div className="grid gap-3 sm:grid-cols-2">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('glo.filterPlaceholder')}
+            aria-label={t('glo.filterPlaceholder')}
+            className="input"
+          />
+          <select
+            value={moduleId}
+            onChange={(e) => setModuleId(e.target.value)}
+            className="select"
+            aria-label={t('course.filter.module')}
+          >
+            <option value="">{t('ex.allModules')}</option>
+            <ModuleOptions />
+          </select>
+        </div>
 
         {filtered.length === 0 ? (
           <p className="py-16 text-center text-sm text-ink-500 dark:text-ink-400">{t('glo.none')}</p>
         ) : (
           <dl className="mt-6 space-y-3">
             {filtered.map((g) => {
-              const module = modules.find((m) => m.id === g.moduleId)
+              const module = getModule(g.moduleId)
               return (
                 <div key={g.id} id={g.id} className="card scroll-mt-24 p-4">
                   <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -53,9 +68,11 @@ export default function GlossaryPage() {
                     {module && (
                       <Link
                         to={`/learn/${module.id}`}
-                        className="ml-auto text-xs text-ink-400 transition-colors hover:text-accent-700 dark:text-ink-500 dark:hover:text-accent-400"
+                        className="ml-auto text-xs text-ink-500 transition-colors hover:text-accent-700 dark:text-ink-400 dark:hover:text-accent-400"
+                        title={L(module.title)}
                       >
-                        {t('learn.module')} {module.number}
+                        {moduleLabel(module, lang)}
+                        <span className="sr-only"> · {L(module.title)}</span>
                       </Link>
                     )}
                   </dt>
