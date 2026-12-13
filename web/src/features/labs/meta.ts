@@ -1,5 +1,5 @@
 /**
- * Lab metadata — pure data, no React, so search and the tutor can index it
+ * Lab metadata - pure data, no React, so search and the tutor can index it
  * without pulling in lab code. `registry.ts` adds the components.
  */
 import type { LabId, Localized } from '@/content/types'

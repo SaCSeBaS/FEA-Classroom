@@ -139,8 +139,8 @@ export const statics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Hay dos efectos que el análisis lineal pierde por completo. El primero es la **rigidización por esfuerzos**: una membrana o un cable tensado se vuelve más rígido a flexión conforme se carga, porque la tracción interna contribuye a la rigidez transversal. El análisis lineal predice deflexiones muy superiores a las reales. El segundo es el contrario: en compresión, la geometría deformada **reduce** la rigidez hasta anularla — eso es el pandeo, y el análisis estático lineal es ciego a él ([Módulo 9](/learn/buckling/linear-buckling)).',
-            en: 'Two effects are lost entirely by linear analysis. The first is **stress stiffening**: a tensioned membrane or cable becomes stiffer in bending as it is loaded, because internal tension contributes to transverse stiffness. Linear analysis predicts deflections far larger than real. The second is the opposite: in compression the deformed geometry **reduces** stiffness until it vanishes — that is buckling, and linear static analysis is blind to it ([Module 9](/learn/buckling/linear-buckling)).',
+            es: 'Hay dos efectos que el análisis lineal pierde por completo. El primero es la **rigidización por esfuerzos**: una membrana o un cable tensado se vuelve más rígido a flexión conforme se carga, porque la tracción interna contribuye a la rigidez transversal. El análisis lineal predice deflexiones muy superiores a las reales. El segundo es el contrario: en compresión, la geometría deformada **reduce** la rigidez hasta anularla - eso es el pandeo, y el análisis estático lineal es ciego a él ([Módulo 9](/learn/buckling/linear-buckling)).',
+            en: 'Two effects are lost entirely by linear analysis. The first is **stress stiffening**: a tensioned membrane or cable becomes stiffer in bending as it is loaded, because internal tension contributes to transverse stiffness. Linear analysis predicts deflections far larger than real. The second is the opposite: in compression the deformed geometry **reduces** stiffness until it vanishes - that is buckling, and linear static analysis is blind to it ([Module 9](/learn/buckling/linear-buckling)).',
           },
         },
         {
@@ -177,8 +177,8 @@ export const statics: Module = {
           tex: '\\{u\\}\\!\\left(\\alpha \\{F\\}_1 + \\beta \\{F\\}_2\\right) \\;=\\; \\alpha\\, \\{u\\}_1 \\;+\\; \\beta\\, \\{u\\}_2',
           tags: ['linear-static', 'superposition', 'statics'],
           caption: {
-            es: 'Vale para desplazamientos, esfuerzos, deformaciones y reacciones — cualquier cantidad lineal en $\\{u\\}$. **No** vale para el factor de seguridad, ni para el esfuerzo de von Mises, que no son lineales.',
-            en: 'It holds for displacements, stresses, strains and reactions — any quantity linear in $\\{u\\}$. It does **not** hold for the safety factor, nor for von Mises stress, which are not linear.',
+            es: 'Vale para desplazamientos, esfuerzos, deformaciones y reacciones - cualquier cantidad lineal en $\\{u\\}$. **No** vale para el factor de seguridad, ni para el esfuerzo de von Mises, que no son lineales.',
+            en: 'It holds for displacements, stresses, strains and reactions - any quantity linear in $\\{u\\}$. It does **not** hold for the safety factor, nor for von Mises stress, which are not linear.',
           },
           vars: [
             { sym: '\\alpha, \\beta', desc: { es: 'Factores de escala arbitrarios de cada caso de carga', en: 'Arbitrary scale factors for each load case' }, unit: '-' },
@@ -188,8 +188,8 @@ export const statics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Esta propiedad es la razón por la que el análisis lineal sigue dominando la industria pese a sus limitaciones. Factoriza $[K]$ una sola vez —que es el 95 % del costo— y después resuelve decenas de casos de carga casi gratis. Las normas de diseño están construidas sobre esta idea: cargas unitarias, factores de combinación, envolventes. Sin superposición, cada combinación de carga sería un análisis completo.',
-            en: 'This property is why linear analysis still dominates industry despite its limitations. Factorise $[K]$ once — which is 95 % of the cost — and then solve dozens of load cases almost for free. Design codes are built on this idea: unit loads, combination factors, envelopes. Without superposition, every load combination would be a full analysis.',
+            es: 'Esta propiedad es la razón por la que el análisis lineal sigue dominando la industria pese a sus limitaciones. Factoriza $[K]$ una sola vez -que es el 95 % del costo- y después resuelve decenas de casos de carga casi gratis. Las normas de diseño están construidas sobre esta idea: cargas unitarias, factores de combinación, envolventes. Sin superposición, cada combinación de carga sería un análisis completo.',
+            en: 'This property is why linear analysis still dominates industry despite its limitations. Factorise $[K]$ once - which is 95 % of the cost - and then solve dozens of load cases almost for free. Design codes are built on this idea: unit loads, combination factors, envelopes. Without superposition, every load combination would be a full analysis.',
           },
         },
         {
@@ -240,8 +240,8 @@ export const statics: Module = {
           kind: 'callout',
           tone: 'key',
           text: {
-            es: 'El análisis estático lineal no es un análisis «simplificado»: es un análisis **con hipótesis declaradas**. La diferencia entre un buen analista y uno malo no es que el bueno use modelos más complicados — es que el bueno sabe, antes de pulsar calcular, cuál de sus tres hipótesis está más cerca de romperse.',
-            en: 'Linear static analysis is not a “simplified” analysis: it is an analysis **with declared assumptions**. The difference between a good analyst and a bad one is not that the good one uses more complicated models — it is that the good one knows, before pressing solve, which of the three assumptions is closest to breaking.',
+            es: 'El análisis estático lineal no es un análisis «simplificado»: es un análisis **con hipótesis declaradas**. La diferencia entre un buen analista y uno malo no es que el bueno use modelos más complicados - es que el bueno sabe, antes de pulsar calcular, cuál de sus tres hipótesis está más cerca de romperse.',
+            en: 'Linear static analysis is not a “simplified” analysis: it is an analysis **with declared assumptions**. The difference between a good analyst and a bad one is not that the good one uses more complicated models - it is that the good one knows, before pressing solve, which of the three assumptions is closest to breaking.',
           },
         },
       ],
@@ -465,8 +465,8 @@ export const statics: Module = {
           tex: 'n_{\\text{GDL restringidos, independientes}} \\;=\\; n_{\\mathrm{MCR}} \\;=\\; \\begin{cases} 6 & \\text{en 3D} \\\\ 3 & \\text{en 2D} \\end{cases}',
           tags: ['statics', 'constraints', 'boundary-conditions'],
           caption: {
-            es: 'Ni uno menos —matriz singular— ni uno más —esfuerzos artificiales y reacciones repartidas de forma arbitraria. El exceso de restricción no da ningún error: da un resultado equivocado.',
-            en: 'No fewer — singular matrix — and no more — artificial stresses and arbitrarily split reactions. Over-constraint produces no error message: it produces a wrong result.',
+            es: 'Ni uno menos -matriz singular- ni uno más -esfuerzos artificiales y reacciones repartidas de forma arbitraria. El exceso de restricción no da ningún error: da un resultado equivocado.',
+            en: 'No fewer - singular matrix - and no more - artificial stresses and arbitrarily split reactions. Over-constraint produces no error message: it produces a wrong result.',
           },
           vars: [
             { sym: 'n_{\\mathrm{MCR}}', desc: { es: 'Movimientos de cuerpo rígido a eliminar', en: 'Rigid body motions to be removed' }, unit: '-' },
@@ -1112,8 +1112,8 @@ export const statics: Module = {
           kind: 'figure',
           diagram: 'contact-types',
           caption: {
-            es: 'Arriba: el par de contacto y el resorte de penalización que impide la penetración. Abajo: lo que cada tipo permite — separar (↕) y deslizar (↔).',
-            en: 'Top: the contact pair and the penalty spring that prevents penetration. Bottom: what each type allows — separating (↕) and sliding (↔).',
+            es: 'Arriba: el par de contacto y el resorte de penalización que impide la penetración. Abajo: lo que cada tipo permite - separar (↕) y deslizar (↔).',
+            en: 'Top: the contact pair and the penalty spring that prevents penetration. Bottom: what each type allows - separating (↕) and sliding (↔).',
           },
         },
 

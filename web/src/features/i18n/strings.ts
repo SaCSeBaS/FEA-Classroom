@@ -6,7 +6,7 @@ import { verificationUi } from '@/features/verification/strings'
 import { swUi } from '@/components/content/swStrings'
 
 /**
- * UI chrome strings. Course *content* is not here — it lives beside the content
+ * UI chrome strings. Course *content* is not here - it lives beside the content
  * itself as `Localized` fields, so a lesson and its translation never drift apart.
  */
 export const ui = {
@@ -23,8 +23,8 @@ export const ui = {
     es: 'Simulación y Análisis de Elementos Finitos',
   },
   'app.tagline': {
-    en: 'A guided 8-module course for your first finite element class with SOLIDWORKS Simulation — plus labs, verification, worked exercises, a formulary and an AI tutor.',
-    es: 'Un curso guiado de 8 módulos para tu primer curso de elementos finitos con SOLIDWORKS Simulation — con laboratorio, verificación, ejercicios resueltos, formulario y un tutor con IA.',
+    en: 'A guided 8-module course for your first finite element class with SOLIDWORKS Simulation - plus labs, verification, worked exercises, a formulary and an AI tutor.',
+    es: 'Un curso guiado de 8 módulos para tu primer curso de elementos finitos con SOLIDWORKS Simulation - con laboratorio, verificación, ejercicios resueltos, formulario y un tutor con IA.',
   },
 
   // --- navigation --------------------------------------------------------
@@ -89,14 +89,14 @@ export const ui = {
   'home.modulesTitle': { en: 'The 8 course modules', es: 'Los 8 módulos del curso' },
   'home.offlineReady': { en: 'Works offline', es: 'Funciona sin conexión' },
   'home.offlineReadyDesc': {
-    en: 'Install it once and the whole course travels with you — no signal required (the YouTube videos are the only part that needs a connection).',
-    es: 'Instálala una vez y el curso completo viaja contigo — sin necesidad de señal (solo los videos de YouTube necesitan conexión).',
+    en: 'Install it once and the whole course travels with you - no signal required (the YouTube videos are the only part that needs a connection).',
+    es: 'Instálala una vez y el curso completo viaja contigo - sin necesidad de señal (solo los videos de YouTube necesitan conexión).',
   },
 
   // --- learn -------------------------------------------------------------
   'learn.title': { en: 'The course', es: 'El curso' },
   'learn.subtitle': {
-    en: 'Eight guided modules that take you from “what is the finite element method?” to a first SOLIDWORKS simulation you can defend — with an advanced reference for when you want to go further.',
+    en: 'Eight guided modules that take you from “what is the finite element method?” to a first SOLIDWORKS simulation you can defend - with an advanced reference for when you want to go further.',
     es: 'Ocho módulos guiados que te llevan desde “¿qué es el método de elementos finitos?” hasta una primera simulación en SOLIDWORKS que puedas defender, con una referencia avanzada para cuando quieras ir más allá.',
   },
   'learn.module': { en: 'Module', es: 'Módulo' },
@@ -157,8 +157,8 @@ export const ui = {
   'ex.showAllSteps': { en: 'Show the full solution', es: 'Mostrar la solución completa' },
   'ex.hideSteps': { en: 'Hide the solution', es: 'Ocultar la solución' },
   'ex.tryFirst': {
-    en: 'Try it yourself before revealing the steps — that’s where the learning happens.',
-    es: 'Inténtalo antes de revelar los pasos — ahí es donde se aprende.',
+    en: 'Try it yourself before revealing the steps - that’s where the learning happens.',
+    es: 'Inténtalo antes de revelar los pasos - ahí es donde se aprende.',
   },
   'ex.hint': { en: 'Hint', es: 'Pista' },
   'ex.showHint': { en: 'Show a hint', es: 'Mostrar una pista' },
@@ -210,8 +210,8 @@ export const ui = {
   'lib.access.reference': { en: 'Reference only', es: 'Solo referencia' },
   'lib.access.local': { en: 'In this classroom', es: 'En esta aula' },
   'lib.referenceNote': {
-    en: 'Commercial title — catalogued for citation. Check your university library.',
-    es: 'Título comercial — catalogado para citarlo. Consúltalo en tu biblioteca universitaria.',
+    en: 'Commercial title - catalogued for citation. Check your university library.',
+    es: 'Título comercial - catalogado para citarlo. Consúltalo en tu biblioteca universitaria.',
   },
   'lib.allKinds': { en: 'All types', es: 'Todos los tipos' },
   'lib.allAccess': { en: 'Any access', es: 'Cualquier acceso' },
@@ -221,8 +221,8 @@ export const ui = {
   // --- glossary ----------------------------------------------------------
   'glo.title': { en: 'Glossary', es: 'Glosario' },
   'glo.subtitle': {
-    en: 'The vocabulary of simulation, in both languages — useful when your software is in English and your class isn’t.',
-    es: 'El vocabulario de la simulación, en ambos idiomas — útil cuando tu software está en inglés y tu clase no.',
+    en: 'The vocabulary of simulation, in both languages - useful when your software is in English and your class isn’t.',
+    es: 'El vocabulario de la simulación, en ambos idiomas - útil cuando tu software está en inglés y tu clase no.',
   },
   'glo.seeAlso': { en: 'See also', es: 'Véase también' },
   'glo.filterPlaceholder': { en: 'Filter terms…', es: 'Filtrar términos…' },
@@ -239,12 +239,12 @@ export const ui = {
   'tutor.stop': { en: 'Stop', es: 'Detener' },
   'tutor.thinking': { en: 'Thinking…', es: 'Pensando…' },
   'tutor.waking': {
-    en: 'Waking the tutor — the free server sleeps when idle. This first message can take up to a minute.',
-    es: 'Despertando al tutor — el servidor gratuito se duerme cuando no se usa. Este primer mensaje puede tardar hasta un minuto.',
+    en: 'Waking the tutor - the free server sleeps when idle. This first message can take up to a minute.',
+    es: 'Despertando al tutor - el servidor gratuito se duerme cuando no se usa. Este primer mensaje puede tardar hasta un minuto.',
   },
   'tutor.greeting': {
-    en: 'Hi! I’m your tutor for Simulation & Finite Element Analysis. Ask me about any concept, equation or exercise — I’ll point you to the lesson it comes from.',
-    es: '¡Hola! Soy tu tutor de Simulación y Análisis de Elementos Finitos. Pregúntame por cualquier concepto, ecuación o ejercicio — te señalaré la sesión de la que proviene.',
+    en: 'Hi! I’m your tutor for Simulation & Finite Element Analysis. Ask me about any concept, equation or exercise - I’ll point you to the lesson it comes from.',
+    es: '¡Hola! Soy tu tutor de Simulación y Análisis de Elementos Finitos. Pregúntame por cualquier concepto, ecuación o ejercicio - te señalaré la sesión de la que proviene.',
   },
   'tutor.sources': { en: 'Based on', es: 'Basado en' },
   'tutor.context': { en: 'Context', es: 'Contexto' },
@@ -283,8 +283,8 @@ export const ui = {
   'set.themeSystem': { en: 'System', es: 'Sistema' },
   'set.apiKey': { en: 'Your Gemini API key', es: 'Tu clave API de Gemini' },
   'set.apiKeyDesc': {
-    en: 'Optional. By default the tutor uses the classroom’s shared key. Add your own — free from Google AI Studio — to skip the shared rate limit and the server wake-up delay. It is stored only in this browser and sent only to Google.',
-    es: 'Opcional. Por defecto el tutor usa la clave compartida del aula. Añade la tuya — gratuita en Google AI Studio — para evitar el límite compartido y la espera de arranque del servidor. Se guarda solo en este navegador y se envía solo a Google.',
+    en: 'Optional. By default the tutor uses the classroom’s shared key. Add your own - free from Google AI Studio - to skip the shared rate limit and the server wake-up delay. It is stored only in this browser and sent only to Google.',
+    es: 'Opcional. Por defecto el tutor usa la clave compartida del aula. Añade la tuya - gratuita en Google AI Studio - para evitar el límite compartido y la espera de arranque del servidor. Se guarda solo en este navegador y se envía solo a Google.',
   },
   'set.apiKeyPlaceholder': { en: 'AIza…', es: 'AIza…' },
   'set.apiKeyGet': { en: 'Get a free key', es: 'Obtener una clave gratis' },

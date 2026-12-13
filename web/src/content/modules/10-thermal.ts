@@ -17,8 +17,8 @@ export const thermal: Module = {
       minutes: 16,
       title: { es: 'Modos de transferencia de calor', en: 'Modes of heat transfer' },
       summary: {
-        es: 'Conducción, convección y radiación: las tres leyes, sus coeficientes, y cuál de ellos vas a tener que inventarte — porque siempre hay uno.',
-        en: 'Conduction, convection and radiation: the three laws, their coefficients, and which of them you will end up guessing — because there is always one.',
+        es: 'Conducción, convección y radiación: las tres leyes, sus coeficientes, y cuál de ellos vas a tener que inventarte - porque siempre hay uno.',
+        en: 'Conduction, convection and radiation: the three laws, their coefficients, and which of them you will end up guessing - because there is always one.',
       },
       objectives: [
         { es: 'Escribir y aplicar las tres leyes constitutivas del calor.', en: 'Write and apply the three constitutive laws of heat transfer.' },
@@ -80,14 +80,14 @@ export const thermal: Module = {
             [{ es: 'Cobre', en: 'Copper' }, { es: '400', en: '400' }, { es: 'Disipadores, barras colectoras', en: 'Heat sinks, bus bars' }],
             [{ es: 'Aluminio', en: 'Aluminium' }, { es: '200', en: '200' }, { es: 'Casi isotermo en piezas pequeñas', en: 'Nearly isothermal in small parts' }],
             [{ es: 'Acero al carbono', en: 'Carbon steel' }, { es: '50', en: '50' }, { es: 'Gradientes apreciables en espesores gruesos', en: 'Appreciable gradients in thick sections' }],
-            [{ es: 'Acero inoxidable', en: 'Stainless steel' }, { es: '15', en: '15' }, { es: 'Ocho veces peor que el aluminio — no es intuitivo', en: 'Eight times worse than aluminium — not intuitive' }],
+            [{ es: 'Acero inoxidable', en: 'Stainless steel' }, { es: '15', en: '15' }, { es: 'Ocho veces peor que el aluminio - no es intuitivo', en: 'Eight times worse than aluminium - not intuitive' }],
             [{ es: 'Vidrio, hormigón', en: 'Glass, concrete' }, { es: '1 – 1.5', en: '1 – 1.5' }, { es: 'Aislantes estructurales de facto', en: 'De facto structural insulators' }],
             [{ es: 'Polímeros', en: 'Polymers' }, { es: '0.2 – 0.4', en: '0.2 – 0.4' }, { es: 'Toda la caída de temperatura ocurre ahí', en: 'The entire temperature drop happens there' }],
             [{ es: 'Lana mineral, aire quieto', en: 'Mineral wool, still air' }, { es: '0.03 – 0.04', en: '0.03 – 0.04' }, { es: 'Diez mil veces menos que el cobre', en: 'Ten thousand times less than copper' }],
           ],
           caption: {
-            es: 'Cinco órdenes de magnitud entre el mejor y el peor conductor. En un ensamblaje, la temperatura cae casi íntegramente en el componente peor conductor — y muy a menudo ése es una capa de aire que no modelaste.',
-            en: 'Five orders of magnitude between the best and worst conductor. In an assembly the temperature drops almost entirely across the worst conductor — and very often that is a layer of air you never modelled.',
+            es: 'Cinco órdenes de magnitud entre el mejor y el peor conductor. En un ensamblaje, la temperatura cae casi íntegramente en el componente peor conductor - y muy a menudo ése es una capa de aire que no modelaste.',
+            en: 'Five orders of magnitude between the best and worst conductor. In an assembly the temperature drops almost entirely across the worst conductor - and very often that is a layer of air you never modelled.',
           },
         },
 
@@ -95,8 +95,8 @@ export const thermal: Module = {
         {
           kind: 'p',
           text: {
-            es: 'En la superficie en contacto con un fluido, el calor pasa al fluido. La física real de eso — una capa límite, un perfil de velocidades, quizá turbulencia — es un problema de mecánica de fluidos completo. La ingeniería térmica hace algo descarado: mete toda esa complejidad dentro de un solo número.',
-            en: 'At a surface in contact with a fluid, heat passes into the fluid. The real physics of that — a boundary layer, a velocity profile, maybe turbulence — is a complete fluid mechanics problem. Thermal engineering does something brazen: it buries all that complexity inside a single number.',
+            es: 'En la superficie en contacto con un fluido, el calor pasa al fluido. La física real de eso - una capa límite, un perfil de velocidades, quizá turbulencia - es un problema de mecánica de fluidos completo. La ingeniería térmica hace algo descarado: mete toda esa complejidad dentro de un solo número.',
+            en: 'At a surface in contact with a fluid, heat passes into the fluid. The real physics of that - a boundary layer, a velocity profile, maybe turbulence - is a complete fluid mechanics problem. Thermal engineering does something brazen: it buries all that complexity inside a single number.',
           },
         },
         {
@@ -138,8 +138,8 @@ export const thermal: Module = {
           tone: 'warning',
           title: { es: 'El coeficiente que te vas a inventar', en: 'The coefficient you are going to invent' },
           text: {
-            es: 'Sé honesto sobre esto desde el primer día: en el 90 % de los análisis térmicos industriales, $h$ es la entrada **menos fiable** de todo el modelo, con una incertidumbre fácilmente del $\\pm 50$ %. Puedes tener una malla impecable, propiedades de material medidas en laboratorio y un solver perfecto, y seguir teniendo un resultado con un 50 % de error porque escribiste 10 donde había 20. Haz siempre un análisis de sensibilidad con $h/2$ y $2h$ — y si la temperatura cambia mucho, dilo en el informe en lugar de dar una cifra con tres decimales.',
-            en: 'Be honest about this from day one: in 90 % of industrial thermal analyses, $h$ is the **least reliable** input in the whole model, with an uncertainty easily of $\\pm 50$ %. You can have an impeccable mesh, lab-measured material properties and a perfect solver, and still be 50 % wrong because you typed 10 where it was 20. Always run a sensitivity study at $h/2$ and $2h$ — and if the temperature moves a lot, say so in the report instead of quoting a figure to three decimals.',
+            es: 'Sé honesto sobre esto desde el primer día: en el 90 % de los análisis térmicos industriales, $h$ es la entrada **menos fiable** de todo el modelo, con una incertidumbre fácilmente del $\\pm 50$ %. Puedes tener una malla impecable, propiedades de material medidas en laboratorio y un solver perfecto, y seguir teniendo un resultado con un 50 % de error porque escribiste 10 donde había 20. Haz siempre un análisis de sensibilidad con $h/2$ y $2h$ - y si la temperatura cambia mucho, dilo en el informe en lugar de dar una cifra con tres decimales.',
+            en: 'Be honest about this from day one: in 90 % of industrial thermal analyses, $h$ is the **least reliable** input in the whole model, with an uncertainty easily of $\\pm 50$ %. You can have an impeccable mesh, lab-measured material properties and a perfect solver, and still be 50 % wrong because you typed 10 where it was 20. Always run a sensitivity study at $h/2$ and $2h$ - and if the temperature moves a lot, say so in the report instead of quoting a figure to three decimals.',
           },
         },
         {
@@ -147,8 +147,8 @@ export const thermal: Module = {
           tone: 'tip',
           title: { es: 'De dónde sacar un $h$ defendible', en: 'Where to get a defensible $h$' },
           text: {
-            es: 'Por orden de credibilidad: (1) una medición en un prototipo instrumentado; (2) una correlación de Nusselt adecuada a tu geometría y régimen — Churchill–Chu para placas verticales, Dittus–Boelter para flujo interno turbulento; (3) un CFD conjugado, que calcula $h$ en lugar de pedírtelo ([Módulo 12](/learn/fluid)); (4) una tabla. Si usas la opción 4, dilo claramente.',
-            en: 'In order of credibility: (1) a measurement on an instrumented prototype; (2) a Nusselt correlation suited to your geometry and regime — Churchill–Chu for vertical plates, Dittus–Boelter for turbulent internal flow; (3) a conjugate CFD run, which computes $h$ instead of asking you for it ([Module 12](/learn/fluid)); (4) a table. If you use option 4, say so plainly.',
+            es: 'Por orden de credibilidad: (1) una medición en un prototipo instrumentado; (2) una correlación de Nusselt adecuada a tu geometría y régimen - Churchill–Chu para placas verticales, Dittus–Boelter para flujo interno turbulento; (3) un CFD conjugado, que calcula $h$ en lugar de pedírtelo ([Módulo 12](/learn/fluid)); (4) una tabla. Si usas la opción 4, dilo claramente.',
+            en: 'In order of credibility: (1) a measurement on an instrumented prototype; (2) a Nusselt correlation suited to your geometry and regime - Churchill–Chu for vertical plates, Dittus–Boelter for turbulent internal flow; (3) a conjugate CFD run, which computes $h$ instead of asking you for it ([Module 12](/learn/fluid)); (4) a table. If you use option 4, say so plainly.',
           },
         },
 
@@ -189,7 +189,7 @@ export const thermal: Module = {
           tone: 'key',
           title: { es: 'La radiación hace el problema no lineal', en: 'Radiation makes the problem nonlinear' },
           text: {
-            es: 'La conducción y la convección dependen linealmente de $T$. La radiación depende de $T^4$. En cuanto activas una condición de radiación, tu análisis térmico — por lo demás lineal — pasa a necesitar iteraciones de Newton–Raphson, converge más despacio y puede no converger. Es exactamente la misma maquinaria que viste en el [Módulo 8](/learn/nonlinear), aplicada a la temperatura.',
+            es: 'La conducción y la convección dependen linealmente de $T$. La radiación depende de $T^4$. En cuanto activas una condición de radiación, tu análisis térmico - por lo demás lineal - pasa a necesitar iteraciones de Newton–Raphson, converge más despacio y puede no converger. Es exactamente la misma maquinaria que viste en el [Módulo 8](/learn/nonlinear), aplicada a la temperatura.',
             en: 'Conduction and convection depend linearly on $T$. Radiation depends on $T^4$. The moment you switch on a radiation condition, your otherwise linear thermal analysis starts needing Newton–Raphson iterations, converges more slowly, and may not converge at all. It is exactly the machinery you saw in [Module 8](/learn/nonlinear), applied to temperature.',
           },
         },
@@ -207,8 +207,8 @@ export const thermal: Module = {
           tex: 'h_r = \\varepsilon\\,\\sigma_{SB}\\left(T_s + T_{\\mathrm{sur}}\\right)\\left(T_s^2 + T_{\\mathrm{sur}}^2\\right) \\qquad h_{\\mathrm{tot}} = h_c + h_r',
           tags: ['thermal', 'radiation', 'linearisation'],
           caption: {
-            es: 'Para una superficie pintada ($\\varepsilon = 0.9$) a 80 °C radiando a 20 °C: $h_r \\approx 6.9$ W/(m²·K). Comparable a la convección natural en aire — es decir, **ignorar la radiación ahí dentro es un error del 50 %**.',
-            en: 'For a painted surface ($\\varepsilon = 0.9$) at 80 °C radiating to 20 °C: $h_r \\approx 6.9$ W/(m²·K). Comparable to natural convection in air — which means **ignoring radiation there is a 50 % error**.',
+            es: 'Para una superficie pintada ($\\varepsilon = 0.9$) a 80 °C radiando a 20 °C: $h_r \\approx 6.9$ W/(m²·K). Comparable a la convección natural en aire - es decir, **ignorar la radiación ahí dentro es un error del 50 %**.',
+            en: 'For a painted surface ($\\varepsilon = 0.9$) at 80 °C radiating to 20 °C: $h_r \\approx 6.9$ W/(m²·K). Comparable to natural convection in air - which means **ignoring radiation there is a 50 % error**.',
           },
           vars: [
             { sym: 'h_r', desc: { es: 'Coeficiente radiativo equivalente', en: 'Equivalent radiative coefficient' }, unit: '\\mathrm{W/(m^2\\,K)}' },
@@ -324,8 +324,8 @@ export const thermal: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Si esperas lo suficiente, el sistema deja de cambiar: $\\partial T/\\partial t = 0$. Es el **estado estacionario**, y con conductividad constante la ecuación se reduce a una Poisson — la misma que aparece en electrostática, en flujo potencial y en torsión de Saint-Venant.',
-            en: 'Wait long enough and the system stops changing: $\\partial T/\\partial t = 0$. That is the **steady state**, and with constant conductivity the equation collapses to a Poisson equation — the same one that appears in electrostatics, potential flow and Saint-Venant torsion.',
+            es: 'Si esperas lo suficiente, el sistema deja de cambiar: $\\partial T/\\partial t = 0$. Es el **estado estacionario**, y con conductividad constante la ecuación se reduce a una Poisson - la misma que aparece en electrostática, en flujo potencial y en torsión de Saint-Venant.',
+            en: 'Wait long enough and the system stops changing: $\\partial T/\\partial t = 0$. That is the **steady state**, and with constant conductivity the equation collapses to a Poisson equation - the same one that appears in electrostatics, potential flow and Saint-Venant torsion.',
           },
         },
         {
@@ -364,12 +364,12 @@ export const thermal: Module = {
           tex: '[K_t]\\,\\{T\\} = \\{Q\\}',
           tags: ['thermal', 'fem', 'steady-state'],
           caption: {
-            es: 'Conductancia por temperatura igual a flujo de calor. Idéntico en forma a $[K]\\{u\\}=\\{F\\}$, y resuelto por el mismo solver — de hecho, por el mismo código.',
-            en: 'Conductance times temperature equals heat flow. Identical in form to $[K]\\{u\\}=\\{F\\}$, and solved by the same solver — in fact by the same code.',
+            es: 'Conductancia por temperatura igual a flujo de calor. Idéntico en forma a $[K]\\{u\\}=\\{F\\}$, y resuelto por el mismo solver - de hecho, por el mismo código.',
+            en: 'Conductance times temperature equals heat flow. Identical in form to $[K]\\{u\\}=\\{F\\}$, and solved by the same solver - in fact by the same code.',
           },
           vars: [
             { sym: '[K_t]', desc: { es: 'Matriz de conductancia térmica global', en: 'Global thermal conductance matrix' }, unit: '\\mathrm{W/K}' },
-            { sym: '\\{T\\}', desc: { es: 'Vector de temperaturas nodales — las incógnitas', en: 'Vector of nodal temperatures — the unknowns' }, unit: '\\mathrm{K}' },
+            { sym: '\\{T\\}', desc: { es: 'Vector de temperaturas nodales - las incógnitas', en: 'Vector of nodal temperatures - the unknowns' }, unit: '\\mathrm{K}' },
             { sym: '\\{Q\\}', desc: { es: 'Vector de flujos de calor nodales equivalentes', en: 'Vector of equivalent nodal heat flows' }, unit: '\\mathrm{W}' },
           ],
         },
@@ -571,8 +571,8 @@ export const thermal: Module = {
             {
               title: { es: 'Comprobar el rango de temperaturas', en: 'Check the temperature range' },
               text: {
-                es: 'Sin generación interna, el principio del máximo garantiza que **ninguna temperatura del interior puede superar la máxima de la frontera ni bajar de la mínima**. Si tu contorno muestra un punto a 300 °C cuando la condición más caliente es de 200 °C, tienes un error — casi siempre una generación de calor con el signo cambiado.',
-                en: 'With no internal generation, the maximum principle guarantees that **no interior temperature can exceed the boundary maximum or fall below its minimum**. If your contour shows a 300 °C spot when the hottest condition is 200 °C, you have an error — nearly always a heat generation with the wrong sign.',
+                es: 'Sin generación interna, el principio del máximo garantiza que **ninguna temperatura del interior puede superar la máxima de la frontera ni bajar de la mínima**. Si tu contorno muestra un punto a 300 °C cuando la condición más caliente es de 200 °C, tienes un error - casi siempre una generación de calor con el signo cambiado.',
+                en: 'With no internal generation, the maximum principle guarantees that **no interior temperature can exceed the boundary maximum or fall below its minimum**. If your contour shows a 300 °C spot when the hottest condition is 200 °C, you have an error - nearly always a heat generation with the wrong sign.',
               },
             },
             {
@@ -585,8 +585,8 @@ export const thermal: Module = {
             {
               title: { es: 'Mirar el flujo, no solo la temperatura', en: 'Look at the flux, not just the temperature' },
               text: {
-                es: 'El contorno de temperatura siempre sale suave y bonito, porque la temperatura es la variable primaria — igual que el desplazamiento en el estructural. El **flujo de calor** es su derivada, y es mucho más exigente con la malla. Si el flujo tiene saltos entre elementos, la malla es gruesa aunque la temperatura se vea perfecta.',
-                en: 'The temperature contour always comes out smooth and pretty, because temperature is the primary variable — just like displacement in the structural problem. **Heat flux** is its derivative, and far more demanding of the mesh. If the flux jumps between elements the mesh is coarse, however perfect the temperature looks.',
+                es: 'El contorno de temperatura siempre sale suave y bonito, porque la temperatura es la variable primaria - igual que el desplazamiento en el estructural. El **flujo de calor** es su derivada, y es mucho más exigente con la malla. Si el flujo tiene saltos entre elementos, la malla es gruesa aunque la temperatura se vea perfecta.',
+                en: 'The temperature contour always comes out smooth and pretty, because temperature is the primary variable - just like displacement in the structural problem. **Heat flux** is its derivative, and far more demanding of the mesh. If the flux jumps between elements the mesh is coarse, however perfect the temperature looks.',
               },
             },
             {
@@ -615,8 +615,8 @@ export const thermal: Module = {
       minutes: 19,
       title: { es: 'Análisis térmico transitorio', en: 'Transient thermal analysis' },
       summary: {
-        es: 'Difusividad, constante de tiempo, números de Biot y Fourier, y la elección del paso de tiempo — donde un paso demasiado pequeño da peores resultados que uno grande.',
-        en: 'Diffusivity, time constant, the Biot and Fourier numbers, and time-step selection — where too small a step gives worse results than too large a one.',
+        es: 'Difusividad, constante de tiempo, números de Biot y Fourier, y la elección del paso de tiempo - donde un paso demasiado pequeño da peores resultados que uno grande.',
+        en: 'Diffusivity, time constant, the Biot and Fourier numbers, and time-step selection - where too small a step gives worse results than too large a one.',
       },
       objectives: [
         { es: 'Plantear el sistema transitorio y entender la matriz de capacitancia.', en: 'Set up the transient system and understand the capacitance matrix.' },
@@ -641,8 +641,8 @@ export const thermal: Module = {
           tex: '[C]\\,\\{\\dot T\\} + [K_t]\\,\\{T\\} = \\{Q(t)\\}, \\qquad [C^{(e)}] = \\int_{\\Omega_e} \\rho\\,c\\,[N]\\T[N]\\ \\dd\\Omega',
           tags: ['thermal', 'fem', 'transient'],
           caption: {
-            es: 'Compáralo con la dinámica estructural, $[M]\\{\\ddot u\\}+[C]\\{\\dot u\\}+[K]\\{u\\}=\\{F\\}$: aquí solo hay **primera** derivada temporal. Eso cambia la física por completo — no hay ondas térmicas ni frecuencias propias, solo difusión que se amortigua siempre.',
-            en: 'Compare it with structural dynamics, $[M]\\{\\ddot u\\}+[C]\\{\\dot u\\}+[K]\\{u\\}=\\{F\\}$: here there is only a **first** time derivative. That changes the physics entirely — no thermal waves, no natural frequencies, just diffusion that always damps out.',
+            es: 'Compáralo con la dinámica estructural, $[M]\\{\\ddot u\\}+[C]\\{\\dot u\\}+[K]\\{u\\}=\\{F\\}$: aquí solo hay **primera** derivada temporal. Eso cambia la física por completo - no hay ondas térmicas ni frecuencias propias, solo difusión que se amortigua siempre.',
+            en: 'Compare it with structural dynamics, $[M]\\{\\ddot u\\}+[C]\\{\\dot u\\}+[K]\\{u\\}=\\{F\\}$: here there is only a **first** time derivative. That changes the physics entirely - no thermal waves, no natural frequencies, just diffusion that always damps out.',
           },
           vars: [
             { sym: '[C]', desc: { es: 'Matriz de capacitancia térmica (análoga a la masa)', en: 'Thermal capacitance matrix (the mass analogue)' }, unit: '\\mathrm{J/K}' },
@@ -674,8 +674,8 @@ export const thermal: Module = {
           tex: '\\alpha = \\frac{k}{\\rho\\,c}',
           tags: ['thermal', 'transient', 'material'],
           caption: {
-            es: 'Relación entre lo bien que conduce un material y lo mucho que le cuesta calentarse. Unidades de m²/s — las mismas que una viscosidad cinemática o un coeficiente de difusión, porque son el mismo tipo de fenómeno.',
-            en: 'The ratio of how well a material conducts to how much energy it takes to warm it. Units of m²/s — the same as a kinematic viscosity or a diffusion coefficient, because they are the same kind of phenomenon.',
+            es: 'Relación entre lo bien que conduce un material y lo mucho que le cuesta calentarse. Unidades de m²/s - las mismas que una viscosidad cinemática o un coeficiente de difusión, porque son el mismo tipo de fenómeno.',
+            en: 'The ratio of how well a material conducts to how much energy it takes to warm it. Units of m²/s - the same as a kinematic viscosity or a diffusion coefficient, because they are the same kind of phenomenon.',
           },
           vars: [
             { sym: '\\alpha', desc: { es: 'Difusividad térmica', en: 'Thermal diffusivity' }, unit: '\\mathrm{m^2/s}' },
@@ -717,8 +717,8 @@ export const thermal: Module = {
           tex: '\\mathrm{Bi} = \\frac{h\\,L_c}{k} = \\frac{R_{\\mathrm{interna}}}{R_{\\mathrm{externa}}}, \\qquad L_c = \\frac{V}{A_s}',
           tags: ['thermal', 'transient', 'dimensionless'],
           caption: {
-            es: 'Si $\\mathrm{Bi} < 0.1$, el cuerpo está prácticamente isotermo en cada instante y basta un modelo de **capacitancia concentrada** — una sola ecuación, sin malla. Si $\\mathrm{Bi} > 1$, los gradientes internos mandan y el MEF es imprescindible.',
-            en: 'If $\\mathrm{Bi} < 0.1$ the body is practically isothermal at every instant and a **lumped capacitance** model suffices — one equation, no mesh. If $\\mathrm{Bi} > 1$, internal gradients govern and FEM is essential.',
+            es: 'Si $\\mathrm{Bi} < 0.1$, el cuerpo está prácticamente isotermo en cada instante y basta un modelo de **capacitancia concentrada** - una sola ecuación, sin malla. Si $\\mathrm{Bi} > 1$, los gradientes internos mandan y el MEF es imprescindible.',
+            en: 'If $\\mathrm{Bi} < 0.1$ the body is practically isothermal at every instant and a **lumped capacitance** model suffices - one equation, no mesh. If $\\mathrm{Bi} > 1$, internal gradients govern and FEM is essential.',
           },
           vars: [
             { sym: '\\mathrm{Bi}', desc: { es: 'Número de Biot', en: 'Biot number' }, unit: '-' },
@@ -826,8 +826,8 @@ export const thermal: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Aquí hay una trampa genuinamente contraintuitiva. En dinámica estructural explícita, el paso de tiempo tiene un **máximo** por estabilidad y reducirlo siempre mejora. En térmico transitorio implícito ocurre lo contrario: hay un paso **mínimo** por debajo del cual aparecen oscilaciones no físicas — temperaturas que suben y bajan alternando entre nodos vecinos.',
-            en: 'Here lies a genuinely counter-intuitive trap. In explicit structural dynamics the time step has a stability **maximum**, and cutting it always helps. In implicit transient thermal the opposite holds: there is a **minimum** step below which non-physical oscillations appear — temperatures alternating up and down between neighbouring nodes.',
+            es: 'Aquí hay una trampa genuinamente contraintuitiva. En dinámica estructural explícita, el paso de tiempo tiene un **máximo** por estabilidad y reducirlo siempre mejora. En térmico transitorio implícito ocurre lo contrario: hay un paso **mínimo** por debajo del cual aparecen oscilaciones no físicas - temperaturas que suben y bajan alternando entre nodos vecinos.',
+            en: 'Here lies a genuinely counter-intuitive trap. In explicit structural dynamics the time step has a stability **maximum**, and cutting it always helps. In implicit transient thermal the opposite holds: there is a **minimum** step below which non-physical oscillations appear - temperatures alternating up and down between neighbouring nodes.',
           },
         },
         {
@@ -875,8 +875,8 @@ export const thermal: Module = {
               en: 'Switch on automatic time stepping. A good solver shortens the step during the initial shock and lengthens it as things settle, which is exactly the right behaviour.',
             },
             {
-              es: 'Repite el análisis con la mitad de pasos. Si el resultado cambia, aún no has convergido en el tiempo — es el mismo estudio de convergencia de la malla, en otro eje.',
-              en: 'Repeat with half the steps. If the result changes you have not converged in time yet — it is the same mesh convergence study, on a different axis.',
+              es: 'Repite el análisis con la mitad de pasos. Si el resultado cambia, aún no has convergido en el tiempo - es el mismo estudio de convergencia de la malla, en otro eje.',
+              en: 'Repeat with half the steps. If the result changes you have not converged in time yet - it is the same mesh convergence study, on a different axis.',
             },
           ],
         },
@@ -1023,8 +1023,8 @@ export const thermal: Module = {
             ],
           ],
           caption: {
-            es: 'Un calentamiento de 100 °C — nada extraordinario en un escape, una soldadura o un proceso industrial — basta para plastificar el acero inoxidable y el cobre, y para romper el vidrio. Y todo con **desplazamiento cero**.',
-            en: 'A 100 °C rise — nothing exotic in an exhaust, a weld or an industrial process — is enough to yield stainless steel and copper, and to break glass. All with **zero displacement**.',
+            es: 'Un calentamiento de 100 °C - nada extraordinario en un escape, una soldadura o un proceso industrial - basta para plastificar el acero inoxidable y el cobre, y para romper el vidrio. Y todo con **desplazamiento cero**.',
+            en: 'A 100 °C rise - nothing exotic in an exhaust, a weld or an industrial process - is enough to yield stainless steel and copper, and to break glass. All with **zero displacement**.',
           },
         },
         {
@@ -1047,8 +1047,8 @@ export const thermal: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Cuando la restricción es biaxial — una capa adherida a un sustrato, una placa soldada en su contorno, un revestimiento — el efecto Poisson amplifica el esfuerzo:',
-            en: 'When the restraint is biaxial — a layer bonded to a substrate, a plate welded around its edge, a coating — the Poisson effect amplifies the stress:',
+            es: 'Cuando la restricción es biaxial - una capa adherida a un sustrato, una placa soldada en su contorno, un revestimiento - el efecto Poisson amplifica el esfuerzo:',
+            en: 'When the restraint is biaxial - a layer bonded to a substrate, a plate welded around its edge, a coating - the Poisson effect amplifies the stress:',
           },
         },
         {
@@ -1131,8 +1131,8 @@ export const thermal: Module = {
         {
           kind: 'p',
           text: {
-            es: 'El acoplamiento **en dos sentidos** — donde la deformación modifica el problema térmico — solo hace falta en situaciones concretas, y conviene reconocerlas porque multiplican por diez el costo:',
-            en: 'Two-way coupling — where the deformation feeds back into the thermal problem — is only needed in specific situations, and they are worth recognising because they multiply the cost by ten:',
+            es: 'El acoplamiento **en dos sentidos** - donde la deformación modifica el problema térmico - solo hace falta en situaciones concretas, y conviene reconocerlas porque multiplican por diez el costo:',
+            en: 'Two-way coupling - where the deformation feeds back into the thermal problem - is only needed in specific situations, and they are worth recognising because they multiply the cost by ten:',
           },
         },
         {

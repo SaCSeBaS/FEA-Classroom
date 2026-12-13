@@ -27,7 +27,7 @@ export interface SpringsResult {
   K: Matrix
   /**
    * For every cell of K, the 0-based indices of the elements that contribute to
-   * it — used to highlight each element's footprint.
+   * it - used to highlight each element's footprint.
    */
   contributions: number[][][]
   /** Global load vector (with the unknown reaction shown as 0). */
@@ -41,7 +41,7 @@ export interface SpringsResult {
   reaction: number
   /** Spring forces (tension +), N. */
   springForce: number[]
-  /** Sum of external forces including the reaction — should be 0. */
+  /** Sum of external forces including the reaction - should be 0. */
   balance: number
   /** Equivalent series stiffness 1/Σ(1/k_i), N/mm. */
   kEq: number

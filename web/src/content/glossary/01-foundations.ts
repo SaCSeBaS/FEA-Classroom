@@ -2,7 +2,7 @@ import type { GlossaryEntry } from '../types'
 
 /**
  * Bilingual technical vocabulary. Worth its own section because students almost
- * always run Spanish-language courses on English-language software — the term
+ * always run Spanish-language courses on English-language software - the term
  * in the lesson and the term in the menu need to connect.
  */
 export const foundationsGlossary: GlossaryEntry[] = [
@@ -81,8 +81,8 @@ export const foundationsGlossary: GlossaryEntry[] = [
     moduleId: 'foundations',
     term: { es: 'Grado de libertad (GDL)', en: 'Degree of freedom (DOF)' },
     definition: {
-      es: 'Componente independiente del movimiento de un nodo — una traslación o una rotación. Son las incógnitas del sistema $[K]\\{u\\}=\\{F\\}$.',
-      en: 'An independent component of a node’s motion — one translation or one rotation. These are the unknowns of the system $[K]\\{u\\}=\\{F\\}$.',
+      es: 'Componente independiente del movimiento de un nodo - una traslación o una rotación. Son las incógnitas del sistema $[K]\\{u\\}=\\{F\\}$.',
+      en: 'An independent component of a node’s motion - one translation or one rotation. These are the unknowns of the system $[K]\\{u\\}=\\{F\\}$.',
     },
     see: ['node', 'rigid-body-motion'],
   },

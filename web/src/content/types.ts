@@ -71,7 +71,7 @@ export interface MathBlock {
   tex: string
   /**
    * Stable id. Any `math` block with an id is pulled into the formulary at
-   * `/equations`, linked back to the lesson that derives it. Ids are global —
+   * `/equations`, linked back to the lesson that derives it. Ids are global -
    * keep them namespaced, e.g. `fem-stiffness-global`.
    */
   id?: string
@@ -142,7 +142,7 @@ export interface VideoRef {
   provider: 'youtube'
   /** The 11-character YouTube id. */
   id: string
-  /** The title exactly as published on YouTube — plain text, not translated. */
+  /** The title exactly as published on YouTube - plain text, not translated. */
   title: string
   /** Channel name, credited next to the player. */
   channel: string
@@ -231,7 +231,7 @@ export type Block =
 
 /**
  * Keys into the diagram registry in `src/components/diagrams`. Every diagram is
- * hand-authored theme-aware SVG — it inherits `currentColor`, so it inverts
+ * hand-authored theme-aware SVG - it inherits `currentColor`, so it inverts
  * correctly in dark mode and stays crisp at any width.
  */
 export type DiagramId = ReferenceDiagramId | CourseDiagramId
@@ -300,7 +300,7 @@ export type ReferenceDiagramId =
 export interface Lesson {
   /** Slug, unique within its module. Forms `/learn/:moduleId/:lessonId`. */
   id: string
-  /** Plain text only — also used as the tutor's page context and in search. */
+  /** Plain text only - also used as the tutor's page context and in search. */
   title: Localized
   summary: Localized<InlineString>
   /** Estimated reading time, minutes. */
@@ -340,7 +340,7 @@ export type ModuleIcon =
   | 'load'
 
 /**
- * `course`: the 8-module guided path — the course itself.
+ * `course`: the 8-module guided path - the course itself.
  * `reference`: the 13 in-depth topic modules, kept as advanced reference.
  */
 export type Track = 'course' | 'reference'
@@ -358,10 +358,10 @@ export interface Module {
   summary: Localized
   icon: ModuleIcon
   lessons: Lesson[]
-  /** Achievement criterion ("criterio de logro") — course track. */
+  /** Achievement criterion ("criterio de logro") - course track. */
   criterion?: Localized<InlineString>
   competencies?: Competency[]
-  /** The module's video — course track. */
+  /** The module's video - course track. */
   video?: VideoRef
 }
 
@@ -399,9 +399,9 @@ export interface Exercise {
   statement: Block[]
   given?: GivenValue[]
   find: Localized<InlineString>
-  /** Worked solution — `solved` exercises. */
+  /** Worked solution - `solved` exercises. */
   steps?: SolutionStep[]
-  /** Graduated hints — `proposed` exercises. */
+  /** Graduated hints - `proposed` exercises. */
   hints?: Localized<InlineString>[]
   answer?: Localized<InlineString>
   answerTex?: string
@@ -415,7 +415,7 @@ export interface Exercise {
 export interface QuizOption {
   text: Localized<InlineString>
   correct?: boolean
-  /** Why this option is right or wrong — shown once chosen. Required. */
+  /** Why this option is right or wrong - shown once chosen. Required. */
   feedback: Localized<InlineString>
 }
 

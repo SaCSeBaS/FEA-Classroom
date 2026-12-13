@@ -109,7 +109,7 @@ export default function EulerBucklingLab({ mode, preset, caption }: LabProps) {
         : [{ key: 'd', label: Lz({ es: 'Diámetro', en: 'Diameter' }), sym: 'd', value: n.d, unit: 'mm' }]),
     { key: 'L', label: Lz({ es: 'Longitud', en: 'Length' }), sym: 'L', value: n.L, unit: 'mm' },
     { key: 'E', label: Lz({ es: 'Módulo de Young', en: "Young's modulus" }), sym: 'E', value: n.E, unit: 'MPa' },
-    { key: 'K', label: Lz({ es: 'Factor de longitud efectiva', en: 'Effective-length factor' }), sym: 'K', value: n.K, unit: '—' },
+    { key: 'K', label: Lz({ es: 'Factor de longitud efectiva', en: 'Effective-length factor' }), sym: 'K', value: n.K, unit: '-' },
     { key: 'sy', label: Lz({ es: 'Límite de fluencia', en: 'Yield strength' }), sym: '\\sigma_y', value: n.sy, unit: 'MPa' },
   ]
 
@@ -217,8 +217,8 @@ export default function EulerBucklingLab({ mode, preset, caption }: LabProps) {
         { key: 'I', label: Lz({ es: 'Momento de inercia', en: 'Second moment of area' }), sym: 'I', value: r.I, unit: 'mm⁴', sig: 6 },
         { key: 'A', label: Lz({ es: 'Área', en: 'Area' }), sym: 'A', value: r.A, unit: 'mm²' },
         { key: 'r', label: Lz({ es: 'Radio de giro', en: 'Radius of gyration' }), sym: 'r = \\sqrt{I/A}', value: r.r, unit: 'mm' },
-        { key: 'lambda', label: Lz({ es: 'Esbeltez', en: 'Slenderness' }), sym: '\\lambda = KL/r', value: r.lambda, unit: '—', strong: true },
-        { key: 'lambdaC', label: Lz({ es: 'Esbeltez de transición', en: 'Transition slenderness' }), sym: '\\lambda_c', value: r.lambdaC, unit: '—' },
+        { key: 'lambda', label: Lz({ es: 'Esbeltez', en: 'Slenderness' }), sym: '\\lambda = KL/r', value: r.lambda, unit: '-', strong: true },
+        { key: 'lambdaC', label: Lz({ es: 'Esbeltez de transición', en: 'Transition slenderness' }), sym: '\\lambda_c', value: r.lambdaC, unit: '-' },
         {
           key: 'Pcr',
           label: Lz({ es: 'Carga crítica de Euler', en: 'Euler critical load' }),

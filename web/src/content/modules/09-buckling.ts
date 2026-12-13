@@ -54,8 +54,8 @@ export const buckling: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Hasta aquí todo fallo ha sido un fallo de **resistencia**: el esfuerzo supera lo que el material aguanta. El pandeo es otra cosa. Una regla metálica de 300 mm aguanta un esfuerzo de fluencia de 250 MPa, pero si la empujas por los extremos se dobla con unos pocos newtons — a un esfuerzo de quizá 2 MPa. El material no tuvo nada que ver. La pieza simplemente dejó de ser **estable**.',
-            en: 'Everything that has failed so far failed by **strength**: the stress exceeded what the material could carry. Buckling is something else. A 300 mm steel rule has a yield strength of 250 MPa, but push it end to end and it bows under a few newtons — at a stress of maybe 2 MPa. The material had nothing to do with it. The part simply stopped being **stable**.',
+            es: 'Hasta aquí todo fallo ha sido un fallo de **resistencia**: el esfuerzo supera lo que el material aguanta. El pandeo es otra cosa. Una regla metálica de 300 mm aguanta un esfuerzo de fluencia de 250 MPa, pero si la empujas por los extremos se dobla con unos pocos newtons - a un esfuerzo de quizá 2 MPa. El material no tuvo nada que ver. La pieza simplemente dejó de ser **estable**.',
+            en: 'Everything that has failed so far failed by **strength**: the stress exceeded what the material could carry. Buckling is something else. A 300 mm steel rule has a yield strength of 250 MPa, but push it end to end and it bows under a few newtons - at a stress of maybe 2 MPa. The material had nothing to do with it. The part simply stopped being **stable**.',
           },
         },
         {
@@ -72,8 +72,8 @@ export const buckling: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Leonhard Euler resolvió el caso de la columna recta en 1744. Planteó el equilibrio de una barra **ya deformada** — ése es el truco: si escribes el equilibrio en la configuración sin deformar, el pandeo desaparece de las ecuaciones — y encontró que existe una carga para la cual la forma curvada también es una posición de equilibrio.',
-            en: 'Leonhard Euler solved the straight-column case in 1744. He wrote equilibrium for the **already deformed** bar — that is the whole trick: write equilibrium in the undeformed configuration and buckling vanishes from the equations — and found that there is a load at which the bowed shape is also an equilibrium position.',
+            es: 'Leonhard Euler resolvió el caso de la columna recta en 1744. Planteó el equilibrio de una barra **ya deformada** - ése es el truco: si escribes el equilibrio en la configuración sin deformar, el pandeo desaparece de las ecuaciones - y encontró que existe una carga para la cual la forma curvada también es una posición de equilibrio.',
+            en: 'Leonhard Euler solved the straight-column case in 1744. He wrote equilibrium for the **already deformed** bar - that is the whole trick: write equilibrium in the undeformed configuration and buckling vanishes from the equations - and found that there is a load at which the bowed shape is also an equilibrium position.',
           },
         },
         {
@@ -92,8 +92,8 @@ export const buckling: Module = {
             {
               sym: 'I',
               desc: {
-                es: 'Segundo momento de área **mínimo** de la sección — la columna pandea por su eje débil',
-                en: '**Minimum** second moment of area of the section — a column buckles about its weak axis',
+                es: 'Segundo momento de área **mínimo** de la sección - la columna pandea por su eje débil',
+                en: '**Minimum** second moment of area of the section - a column buckles about its weak axis',
               },
               unit: '\\mathrm{m^4}',
             },
@@ -154,7 +154,7 @@ export const buckling: Module = {
               { es: 'Empotrada–libre (en voladizo)', en: 'Fixed–free (cantilever)' },
               { es: '2.0', en: '2.0' },
               { es: '2.10', en: '2.10' },
-              { es: '$\\times 0.25$ — el peor caso', en: '$\\times 0.25$ — the worst case' },
+              { es: '$\\times 0.25$ - el peor caso', en: '$\\times 0.25$ - the worst case' },
             ],
             [
               { es: 'Biempotrada con traslación libre', en: 'Fixed–fixed, sway permitted' },
@@ -216,8 +216,8 @@ export const buckling: Module = {
           tex: '\\sigma_{cr} = \\frac{P_{cr}}{A} = \\frac{\\pi^2 E}{\\lambda_s^{\\,2}}',
           tags: ['buckling', 'stability', 'column'],
           caption: {
-            es: 'Una hipérbola: el esfuerzo crítico se desploma con el cuadrado de la esbeltez. Para $\\lambda_s \\to 0$ predice esfuerzos infinitos, lo cual es obviamente falso — ahí es donde la teoría se rompe.',
-            en: 'A hyperbola: critical stress collapses with the square of slenderness. As $\\lambda_s \\to 0$ it predicts infinite stress, which is plainly false — that is where the theory breaks.',
+            es: 'Una hipérbola: el esfuerzo crítico se desploma con el cuadrado de la esbeltez. Para $\\lambda_s \\to 0$ predice esfuerzos infinitos, lo cual es obviamente falso - ahí es donde la teoría se rompe.',
+            en: 'A hyperbola: critical stress collapses with the square of slenderness. As $\\lambda_s \\to 0$ it predicts infinite stress, which is plainly false - that is where the theory breaks.',
           },
           vars: [
             { sym: '\\sigma_{cr}', desc: { es: 'Esfuerzo axial crítico', en: 'Critical axial stress' }, unit: '\\mathrm{Pa}' },
@@ -226,8 +226,8 @@ export const buckling: Module = {
         {
           kind: 'p',
           text: {
-            es: 'El límite se fija convencionalmente donde el esfuerzo crítico alcanza la mitad del límite elástico — a partir de ahí las tensiones residuales de laminado y la plastificación parcial de la sección dominan, y Euler sobreestima. Esa frontera es la **esbeltez de transición**:',
-            en: 'The limit is conventionally set where the critical stress reaches half the yield strength — beyond that, rolling residual stresses and partial yielding of the section dominate and Euler overpredicts. That boundary is the **transition slenderness**:',
+            es: 'El límite se fija convencionalmente donde el esfuerzo crítico alcanza la mitad del límite elástico - a partir de ahí las tensiones residuales de laminado y la plastificación parcial de la sección dominan, y Euler sobreestima. Esa frontera es la **esbeltez de transición**:',
+            en: 'The limit is conventionally set where the critical stress reaches half the yield strength - beyond that, rolling residual stresses and partial yielding of the section dominate and Euler overpredicts. That boundary is the **transition slenderness**:',
           },
         },
         {
@@ -290,7 +290,7 @@ export const buckling: Module = {
           kind: 'p',
           text: {
             es: 'La estructura se vuelve inestable cuando la rigidez total se anula en alguna dirección, es decir cuando existe un vector $\\{\\phi\\}$ no nulo que no necesita fuerza alguna para producirse:',
-            en: 'The structure goes unstable when the total stiffness vanishes in some direction — that is, when a non-zero vector $\\{\\phi\\}$ exists that requires no force at all to occur:',
+            en: 'The structure goes unstable when the total stiffness vanishes in some direction - that is, when a non-zero vector $\\{\\phi\\}$ exists that requires no force at all to occur:',
           },
         },
         {
@@ -300,8 +300,8 @@ export const buckling: Module = {
           tex: '\\big([K] + \\lambda_i\\,[K_\\sigma]\\big)\\,\\{\\phi_i\\} = \\{0\\}',
           tags: ['buckling', 'stability', 'fem', 'eigenvalue'],
           caption: {
-            es: 'Formalmente idéntico al problema modal del [Módulo 7](/learn/dynamics) — mismo tipo de solver, significado distinto. Allí el valor propio daba una frecuencia; aquí da un **multiplicador de carga**.',
-            en: 'Formally identical to the modal problem in [Module 7](/learn/dynamics) — same solver family, different meaning. There the eigenvalue gave a frequency; here it gives a **load multiplier**.',
+            es: 'Formalmente idéntico al problema modal del [Módulo 7](/learn/dynamics) - mismo tipo de solver, significado distinto. Allí el valor propio daba una frecuencia; aquí da un **multiplicador de carga**.',
+            en: 'Formally identical to the modal problem in [Module 7](/learn/dynamics) - same solver family, different meaning. There the eigenvalue gave a frequency; here it gives a **load multiplier**.',
           },
           vars: [
             { sym: '[K]', desc: { es: 'Matriz de rigidez elástica convencional', en: 'Conventional elastic stiffness matrix' }, unit: '\\mathrm{N/m}' },
@@ -329,8 +329,8 @@ export const buckling: Module = {
             {
               title: { es: 'Resolver el estático de referencia', en: 'Solve the reference static problem' },
               text: {
-                es: 'Se aplica una carga cualquiera $\\{F_{\\mathrm{ref}}\\}$ — típicamente la carga real de servicio, o simplemente 1 N — y se resuelve $[K]\\{u\\}=\\{F_{\\mathrm{ref}}\\}$ para obtener el campo de esfuerzos $\\boldsymbol{\\sigma}_0$.',
-                en: 'Any load $\\{F_{\\mathrm{ref}}\\}$ is applied — typically the real service load, or simply 1 N — and $[K]\\{u\\}=\\{F_{\\mathrm{ref}}\\}$ is solved to obtain the stress field $\\boldsymbol{\\sigma}_0$.',
+                es: 'Se aplica una carga cualquiera $\\{F_{\\mathrm{ref}}\\}$ - típicamente la carga real de servicio, o simplemente 1 N - y se resuelve $[K]\\{u\\}=\\{F_{\\mathrm{ref}}\\}$ para obtener el campo de esfuerzos $\\boldsymbol{\\sigma}_0$.',
+                en: 'Any load $\\{F_{\\mathrm{ref}}\\}$ is applied - typically the real service load, or simply 1 N - and $[K]\\{u\\}=\\{F_{\\mathrm{ref}}\\}$ is solved to obtain the stress field $\\boldsymbol{\\sigma}_0$.',
               },
               tex: '[K]\\{u\\} = \\{F_{\\mathrm{ref}}\\} \\ \\longrightarrow\\ \\boldsymbol{\\sigma}_0',
             },
@@ -438,8 +438,8 @@ export const buckling: Module = {
           tone: 'warning',
           title: { es: 'Qué hacer con esto en la práctica', en: 'What to do with this in practice' },
           text: {
-            es: 'Usa el pandeo lineal para tres cosas: (1) saber si el pandeo es siquiera un problema — si $\\lambda_1 = 40$, olvídate; (2) identificar la zona y la forma del modo crítico; (3) generar la imperfección geométrica que alimentará el análisis no lineal. Nunca lo uses como **la** verificación de diseño de una cáscara.',
-            en: 'Use linear buckling for three things: (1) finding out whether buckling is even an issue — if $\\lambda_1 = 40$, forget it; (2) identifying the zone and shape of the critical mode; (3) generating the geometric imperfection that will feed the nonlinear analysis. Never use it as **the** design check for a shell.',
+            es: 'Usa el pandeo lineal para tres cosas: (1) saber si el pandeo es siquiera un problema - si $\\lambda_1 = 40$, olvídate; (2) identificar la zona y la forma del modo crítico; (3) generar la imperfección geométrica que alimentará el análisis no lineal. Nunca lo uses como **la** verificación de diseño de una cáscara.',
+            en: 'Use linear buckling for three things: (1) finding out whether buckling is even an issue - if $\\lambda_1 = 40$, forget it; (2) identifying the zone and shape of the critical mode; (3) generating the geometric imperfection that will feed the nonlinear analysis. Never use it as **the** design check for a shell.',
           },
         },
         {
@@ -519,8 +519,8 @@ export const buckling: Module = {
           kind: 'figure',
           diagram: 'buckling-imperfection',
           caption: {
-            es: 'Izquierda: la bifurcación ideal frente a las trayectorias reales de columnas con imperfecciones crecientes. Derecha: una estructura con punto límite y *snap-through* — el tramo descendente solo se puede recorrer con longitud de arco.',
-            en: 'Left: the ideal bifurcation against the real paths of columns with growing imperfections. Right: a structure with a limit point and snap-through — the descending branch can only be traced with arc-length.',
+            es: 'Izquierda: la bifurcación ideal frente a las trayectorias reales de columnas con imperfecciones crecientes. Derecha: una estructura con punto límite y *snap-through* - el tramo descendente solo se puede recorrer con longitud de arco.',
+            en: 'Left: the ideal bifurcation against the real paths of columns with growing imperfections. Right: a structure with a limit point and snap-through - the descending branch can only be traced with arc-length.',
           },
         },
         {
@@ -556,7 +556,7 @@ export const buckling: Module = {
             [
               { es: 'Lo detecta el pandeo lineal', en: 'Linear buckling detects it' },
               { es: 'Sí, razonablemente bien', en: 'Yes, reasonably well' },
-              { es: 'No — no hay bifurcación que encontrar', en: 'No — there is no bifurcation to find' },
+              { es: 'No - no hay bifurcación que encontrar', en: 'No - there is no bifurcation to find' },
             ],
             [
               { es: 'Solver necesario', en: 'Solver needed' },
@@ -577,8 +577,8 @@ export const buckling: Module = {
         {
           kind: 'p',
           text: {
-            es: 'El caso de libro — y el desastre histórico del asunto — es el cilindro a compresión axial. La teoría clásica da un esfuerzo crítico precioso:',
-            en: 'The textbook case — and the historical disaster of the subject — is the cylinder in axial compression. Classical theory gives a beautiful critical stress:',
+            es: 'El caso de libro - y el desastre histórico del asunto - es el cilindro a compresión axial. La teoría clásica da un esfuerzo crítico precioso:',
+            en: 'The textbook case - and the historical disaster of the subject - is the cylinder in axial compression. Classical theory gives a beautiful critical stress:',
           },
         },
         {
@@ -624,8 +624,8 @@ export const buckling: Module = {
           tone: 'warning',
           title: { es: 'La regla que no deberías romper', en: 'The rule you should not break' },
           text: {
-            es: 'Si tu geometría es una **cáscara comprimida** — un tanque, un silo, un fuselaje, una lata — un análisis de pandeo lineal **no es una verificación de diseño**. Es un punto de partida. O aplicas un factor de reducción de la norma correspondiente (EN 1993-1-6, NASA SP-8007, ASME), o haces el análisis no lineal con imperfecciones sembradas. No hay tercera opción defendible.',
-            en: 'If your geometry is a **compressed shell** — a tank, a silo, a fuselage, a can — a linear buckling analysis **is not a design check**. It is a starting point. Either you apply a code reduction factor (EN 1993-1-6, NASA SP-8007, ASME), or you run the nonlinear analysis with seeded imperfections. There is no defensible third option.',
+            es: 'Si tu geometría es una **cáscara comprimida** - un tanque, un silo, un fuselaje, una lata - un análisis de pandeo lineal **no es una verificación de diseño**. Es un punto de partida. O aplicas un factor de reducción de la norma correspondiente (EN 1993-1-6, NASA SP-8007, ASME), o haces el análisis no lineal con imperfecciones sembradas. No hay tercera opción defendible.',
+            en: 'If your geometry is a **compressed shell** - a tank, a silo, a fuselage, a can - a linear buckling analysis **is not a design check**. It is a starting point. Either you apply a code reduction factor (EN 1993-1-6, NASA SP-8007, ASME), or you run the nonlinear analysis with seeded imperfections. There is no defensible third option.',
           },
         },
 
@@ -683,11 +683,11 @@ export const buckling: Module = {
           kind: 'code',
           lang: 'ansys / abaqus',
           code:
-            '! Ansys Mechanical APDL — reescala el modo 1 a 2 mm y deforma la malla\n' +
+            '! Ansys Mechanical APDL - reescala el modo 1 a 2 mm y deforma la malla\n' +
             '/PREP7\n' +
             'UPGEOM, 1.0, 1, 1, buckle_run, rst   ! factor, loadstep, substep, fichero\n' +
             '\n' +
-            '* Abaqus — se lee el modo del .fil del paso de pandeo\n' +
+            '* Abaqus - se lee el modo del .fil del paso de pandeo\n' +
             '*IMPERFECTION, FILE=buckle_run, STEP=1\n' +
             '1, 2.0      ** modo 1, amplitud 2.0 mm\n' +
             '2, 0.5      ** modo 2, amplitud 0.5 mm',
@@ -729,8 +729,8 @@ export const buckling: Module = {
           tone: 'tip',
           title: { es: 'Haz un estudio de sensibilidad, siempre', en: 'Always run a sensitivity study' },
           text: {
-            es: 'Corre el no lineal con tres amplitudes — por ejemplo $0.5t$, $1t$ y $2t$ — y grafica la carga de colapso frente a $w_0$. Si la curva es plana, tu estructura es tolerante y puedes dormir tranquilo. Si cae en picado, acabas de descubrir que la pieza es sensible a imperfecciones y que el número que entregues depende enteramente de la calidad de fabricación. Esa gráfica vale más en un informe que cualquier contorno de colores.',
-            en: 'Run the nonlinear analysis at three amplitudes — say $0.5t$, $1t$ and $2t$ — and plot collapse load against $w_0$. If the curve is flat, your structure is tolerant and you can sleep. If it dives, you have just discovered the part is imperfection-sensitive and that the number you deliver depends entirely on manufacturing quality. That plot is worth more in a report than any colour contour.',
+            es: 'Corre el no lineal con tres amplitudes - por ejemplo $0.5t$, $1t$ y $2t$ - y grafica la carga de colapso frente a $w_0$. Si la curva es plana, tu estructura es tolerante y puedes dormir tranquilo. Si cae en picado, acabas de descubrir que la pieza es sensible a imperfecciones y que el número que entregues depende enteramente de la calidad de fabricación. Esa gráfica vale más en un informe que cualquier contorno de colores.',
+            en: 'Run the nonlinear analysis at three amplitudes - say $0.5t$, $1t$ and $2t$ - and plot collapse load against $w_0$. If the curve is flat, your structure is tolerant and you can sleep. If it dives, you have just discovered the part is imperfection-sensitive and that the number you deliver depends entirely on manufacturing quality. That plot is worth more in a report than any colour contour.',
           },
         },
 
@@ -747,8 +747,8 @@ export const buckling: Module = {
           tone: 'warning',
           title: { es: 'Por qué tu análisis no converge justo en el máximo', en: 'Why your analysis fails to converge right at the peak' },
           text: {
-            es: 'Un Newton–Raphson con control por carga **no puede** pasar de un punto límite: en el máximo la rigidez tangente es singular, y más allá es negativa — el equilibrio exige *reducir* la carga mientras el desplazamiento crece, cosa que el control por carga no sabe hacer. Si tu no lineal se detiene con «incremento de carga demasiado pequeño» justo cuando la curva se aplana, no es que el modelo esté mal: es que necesitas [longitud de arco](/learn/nonlinear/newton-raphson).',
-            en: 'A load-controlled Newton–Raphson **cannot** get past a limit point: at the peak the tangent stiffness is singular and beyond it, negative — equilibrium requires *reducing* the load while displacement grows, which load control cannot do. If your nonlinear run stops with “load increment too small” exactly when the curve flattens, the model is not wrong: you need [arc length](/learn/nonlinear/newton-raphson).',
+            es: 'Un Newton–Raphson con control por carga **no puede** pasar de un punto límite: en el máximo la rigidez tangente es singular, y más allá es negativa - el equilibrio exige *reducir* la carga mientras el desplazamiento crece, cosa que el control por carga no sabe hacer. Si tu no lineal se detiene con «incremento de carga demasiado pequeño» justo cuando la curva se aplana, no es que el modelo esté mal: es que necesitas [longitud de arco](/learn/nonlinear/newton-raphson).',
+            en: 'A load-controlled Newton–Raphson **cannot** get past a limit point: at the peak the tangent stiffness is singular and beyond it, negative - equilibrium requires *reducing* the load while displacement grows, which load control cannot do. If your nonlinear run stops with “load increment too small” exactly when the curve flattens, the model is not wrong: you need [arc length](/learn/nonlinear/newton-raphson).',
           },
         },
         {
@@ -785,8 +785,8 @@ export const buckling: Module = {
           rows: [
             [
               { es: 'Costo', en: 'Cost' },
-              { es: 'Bajo — un estático más una extracción modal', en: 'Low — one static plus a modal extraction' },
-              { es: 'Alto — decenas o cientos de incrementos iterados', en: 'High — tens or hundreds of iterated increments' },
+              { es: 'Bajo - un estático más una extracción modal', en: 'Low - one static plus a modal extraction' },
+              { es: 'Alto - decenas o cientos de incrementos iterados', en: 'High - tens or hundreds of iterated increments' },
             ],
             [
               { es: 'Imperfecciones', en: 'Imperfections' },
@@ -893,8 +893,8 @@ export const buckling: Module = {
           tone: 'warning',
           title: { es: 'El error clásico', en: 'The classic mistake' },
           text: {
-            es: 'Aplicaste 1 N porque «así el valor propio sale directamente en newtons» — correcto — pero luego aplicaste 50 kN en otro análisis y seguiste leyendo $\\lambda_1$ como si fueran newtons. O al revés: aplicaste la carga real de 50 kN, el solver devolvió $\\lambda_1 = 3.2$, y lo informaste como «la carga crítica es 3.2 kN». **$\\lambda$ multiplica, no sustituye.** Con 50 kN aplicados y $\\lambda_1 = 3.2$, la carga crítica es $3.2 \\times 50 = 160$ kN.',
-            en: 'You applied 1 N because “then the eigenvalue comes out directly in newtons” — correct — but then you applied 50 kN in another run and kept reading $\\lambda_1$ as newtons. Or the reverse: you applied the real 50 kN load, the solver returned $\\lambda_1 = 3.2$, and you reported “the critical load is 3.2 kN”. **$\\lambda$ multiplies, it does not replace.** With 50 kN applied and $\\lambda_1 = 3.2$, the critical load is $3.2 \\times 50 = 160$ kN.',
+            es: 'Aplicaste 1 N porque «así el valor propio sale directamente en newtons» - correcto - pero luego aplicaste 50 kN en otro análisis y seguiste leyendo $\\lambda_1$ como si fueran newtons. O al revés: aplicaste la carga real de 50 kN, el solver devolvió $\\lambda_1 = 3.2$, y lo informaste como «la carga crítica es 3.2 kN». **$\\lambda$ multiplica, no sustituye.** Con 50 kN aplicados y $\\lambda_1 = 3.2$, la carga crítica es $3.2 \\times 50 = 160$ kN.',
+            en: 'You applied 1 N because “then the eigenvalue comes out directly in newtons” - correct - but then you applied 50 kN in another run and kept reading $\\lambda_1$ as newtons. Or the reverse: you applied the real 50 kN load, the solver returned $\\lambda_1 = 3.2$, and you reported “the critical load is 3.2 kN”. **$\\lambda$ multiplies, it does not replace.** With 50 kN applied and $\\lambda_1 = 3.2$, the critical load is $3.2 \\times 50 = 160$ kN.',
           },
         },
         {
@@ -911,8 +911,8 @@ export const buckling: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Aquí está el error conceptual que más me he encontrado en informes reales. Imagina un silo: lo carga su peso propio (constante, 80 kN) más la presión de viento (variable, 20 kN de referencia). Si metes las dos cargas juntas y el solver devuelve $\\lambda_1 = 2.5$, lo que ha calculado es que el colapso ocurre al multiplicar **ambas** por 2.5 — es decir, con 200 kN de peso propio. Pero el peso propio no va a crecer nunca. El resultado no responde a ninguna pregunta útil.',
-            en: 'Here is the conceptual error I have met most often in real reports. Picture a silo: it carries its own weight (constant, 80 kN) plus wind pressure (variable, 20 kN reference). If you enter both loads together and the solver returns $\\lambda_1 = 2.5$, what it computed is that collapse occurs when **both** are multiplied by 2.5 — that is, with 200 kN of self-weight. But self-weight will never grow. The result answers no useful question.',
+            es: 'Aquí está el error conceptual que más me he encontrado en informes reales. Imagina un silo: lo carga su peso propio (constante, 80 kN) más la presión de viento (variable, 20 kN de referencia). Si metes las dos cargas juntas y el solver devuelve $\\lambda_1 = 2.5$, lo que ha calculado es que el colapso ocurre al multiplicar **ambas** por 2.5 - es decir, con 200 kN de peso propio. Pero el peso propio no va a crecer nunca. El resultado no responde a ninguna pregunta útil.',
+            en: 'Here is the conceptual error I have met most often in real reports. Picture a silo: it carries its own weight (constant, 80 kN) plus wind pressure (variable, 20 kN reference). If you enter both loads together and the solver returns $\\lambda_1 = 2.5$, what it computed is that collapse occurs when **both** are multiplied by 2.5 - that is, with 200 kN of self-weight. But self-weight will never grow. The result answers no useful question.',
           },
         },
         {
@@ -962,7 +962,7 @@ export const buckling: Module = {
             ],
             [
               { es: '$1 < \\lambda_1 < 3$', en: '$1 < \\lambda_1 < 3$' },
-              { es: 'Margen escaso, y recuerda que es un límite superior', en: 'Thin margin — and remember it is an upper bound' },
+              { es: 'Margen escaso, y recuerda que es un límite superior', en: 'Thin margin - and remember it is an upper bound' },
               { es: 'Obligatorio pasar a análisis no lineal con imperfecciones', en: 'Nonlinear analysis with imperfections is mandatory' },
             ],
             [
@@ -990,8 +990,8 @@ export const buckling: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Los valores propios negativos desconciertan a todo el mundo la primera vez. El origen es puramente matemático: el problema $\\det([K]+\\lambda[K_\\sigma])=0$ no sabe que tu carga tiene un sentido físico privilegiado. Si aplicas tracción a un tirante, el solver te dirá que pandearía con $\\lambda = -7.2$, es decir, si invirtieras la carga y la convirtieras en compresión. Es correcto y es irrelevante — salvo que tu carga sea reversible, como el viento o un sismo, en cuyo caso **sí** debes mirar el negativo de menor módulo.',
-            en: 'Negative eigenvalues baffle everyone the first time. The origin is purely mathematical: the problem $\\det([K]+\\lambda[K_\\sigma])=0$ does not know your load has a privileged physical direction. Apply tension to a tie rod and the solver will tell you it buckles at $\\lambda = -7.2$ — that is, if you reversed the load into compression. It is correct and irrelevant — unless your load is reversible, like wind or seismic action, in which case you **must** look at the smallest-magnitude negative value too.',
+            es: 'Los valores propios negativos desconciertan a todo el mundo la primera vez. El origen es puramente matemático: el problema $\\det([K]+\\lambda[K_\\sigma])=0$ no sabe que tu carga tiene un sentido físico privilegiado. Si aplicas tracción a un tirante, el solver te dirá que pandearía con $\\lambda = -7.2$, es decir, si invirtieras la carga y la convirtieras en compresión. Es correcto y es irrelevante - salvo que tu carga sea reversible, como el viento o un sismo, en cuyo caso **sí** debes mirar el negativo de menor módulo.',
+            en: 'Negative eigenvalues baffle everyone the first time. The origin is purely mathematical: the problem $\\det([K]+\\lambda[K_\\sigma])=0$ does not know your load has a privileged physical direction. Apply tension to a tie rod and the solver will tell you it buckles at $\\lambda = -7.2$ - that is, if you reversed the load into compression. It is correct and irrelevant - unless your load is reversible, like wind or seismic action, in which case you **must** look at the smallest-magnitude negative value too.',
           },
         },
         {
@@ -1024,8 +1024,8 @@ export const buckling: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Lo que esa tabla dice de verdad: **(1)** los cuatro primeros modos caben en un 2 % — es un *cluster*, señal inequívoca de alta sensibilidad a imperfecciones; **(2)** los modos 1 y 2 son la misma forma girada 90°, lo que es normal en geometrías axisimétricas y no aporta información nueva; **(3)** el modo 6 negativo corresponde a invertir la carga y se descarta si la carga solo actúa en un sentido. Un informe que recoja solo «$\\lambda_1 = 5.80$» ha tirado a la basura la parte útil del análisis.',
-            en: 'What that table actually says: **(1)** the first four modes fall within 2 % — a cluster, an unmistakable sign of high imperfection sensitivity; **(2)** modes 1 and 2 are the same shape rotated 90°, which is normal in axisymmetric geometry and adds nothing; **(3)** the negative mode 6 corresponds to reversing the load and is discarded if the load only acts one way. A report quoting just “$\\lambda_1 = 5.80$” has thrown away the useful part of the analysis.',
+            es: 'Lo que esa tabla dice de verdad: **(1)** los cuatro primeros modos caben en un 2 % - es un *cluster*, señal inequívoca de alta sensibilidad a imperfecciones; **(2)** los modos 1 y 2 son la misma forma girada 90°, lo que es normal en geometrías axisimétricas y no aporta información nueva; **(3)** el modo 6 negativo corresponde a invertir la carga y se descarta si la carga solo actúa en un sentido. Un informe que recoja solo «$\\lambda_1 = 5.80$» ha tirado a la basura la parte útil del análisis.',
+            en: 'What that table actually says: **(1)** the first four modes fall within 2 % - a cluster, an unmistakable sign of high imperfection sensitivity; **(2)** modes 1 and 2 are the same shape rotated 90°, which is normal in axisymmetric geometry and adds nothing; **(3)** the negative mode 6 corresponds to reversing the load and is discarded if the load only acts one way. A report quoting just “$\\lambda_1 = 5.80$” has thrown away the useful part of the analysis.',
           },
         },
 
@@ -1049,8 +1049,8 @@ export const buckling: Module = {
               en: '**Beam or shell elements, not solids**, wherever the geometry allows. A linear solid suffers shear locking and overestimates stiffness, and hence the critical load.',
             },
             {
-              es: 'Si usas vigas, **varios elementos por barra** — con uno solo por barra la matriz geométrica no puede representar la curvatura del modo y el error es grosero.',
-              en: 'If you use beams, **several elements per member** — with only one per member the geometric matrix cannot represent the mode curvature and the error is gross.',
+              es: 'Si usas vigas, **varios elementos por barra** - con uno solo por barra la matriz geométrica no puede representar la curvatura del modo y el error es grosero.',
+              en: 'If you use beams, **several elements per member** - with only one per member the geometric matrix cannot represent the mode curvature and the error is gross.',
             },
             {
               es: 'Haz **convergencia de malla sobre $\\lambda_1$**, no sobre el esfuerzo. Son dos estudios distintos y el segundo no garantiza el primero.',

@@ -53,8 +53,8 @@ export const foundationsExercises: Exercise[] = [
       {
         title: { es: 'Esfuerzo normal', en: 'Normal stress' },
         text: {
-          es: 'En una barra prismática con carga axial, el esfuerzo es uniforme en toda la sección — ésa es precisamente la hipótesis que hace posible la solución exacta.',
-          en: 'In a prismatic bar under axial load the stress is uniform across the section — that is precisely the assumption that makes the exact solution possible.',
+          es: 'En una barra prismática con carga axial, el esfuerzo es uniforme en toda la sección - ésa es precisamente la hipótesis que hace posible la solución exacta.',
+          en: 'In a prismatic bar under axial load the stress is uniform across the section - that is precisely the assumption that makes the exact solution possible.',
         },
         tex: '\\sigma = \\frac{P}{A} = \\frac{25\\,000}{3.1416\\times10^{-4}} = 79.6\\times10^{6}\\ \\mathrm{Pa} = 79.6\\ \\mathrm{MPa}',
       },
@@ -164,8 +164,8 @@ export const foundationsExercises: Exercise[] = [
       {
         title: { es: 'Ensamblar: sumar', en: 'Assemble: add them' },
         text: {
-          es: 'El ensamblaje es, literalmente, una suma. El nodo 2 pertenece a los dos resortes, así que su término diagonal recibe la contribución de ambos: $k_1 + k_2$. **Esto es todo lo que significa "ensamblar"** — superponer las contribuciones de cada elemento en los GDL que comparten.',
-          en: 'Assembly is, literally, addition. Node 2 belongs to both springs, so its diagonal term receives both contributions: $k_1 + k_2$. **That is all “assembly” means** — superposing each element’s contribution at the DOF they share.',
+          es: 'El ensamblaje es, literalmente, una suma. El nodo 2 pertenece a los dos resortes, así que su término diagonal recibe la contribución de ambos: $k_1 + k_2$. **Esto es todo lo que significa "ensamblar"** - superponer las contribuciones de cada elemento en los GDL que comparten.',
+          en: 'Assembly is, literally, addition. Node 2 belongs to both springs, so its diagonal term receives both contributions: $k_1 + k_2$. **That is all “assembly” means** - superposing each element’s contribution at the DOF they share.',
         },
         tex: '[K] = \\begin{bmatrix} k_1 & -k_1 & 0 \\\\ -k_1 & k_1+k_2 & -k_2 \\\\ 0 & -k_2 & k_2 \\end{bmatrix} = \\begin{bmatrix} 1000 & -1000 & 0 \\\\ -1000 & 3000 & -2000 \\\\ 0 & -2000 & 2000 \\end{bmatrix}',
       },
@@ -204,8 +204,8 @@ export const foundationsExercises: Exercise[] = [
       {
         title: { es: 'Verificar', en: 'Verify' },
         text: {
-          es: 'Dos comprobaciones, las mismas que harás en cualquier modelo real. **Equilibrio:** $R_1 + P = -500 + 500 = 0$ ✓. **Rigidez equivalente:** dos resortes en serie dan $k_{eq} = (1/k_1 + 1/k_2)^{-1} = (1/1000 + 1/2000)^{-1} = 666.7$ N/m, luego $u_3 = P/k_{eq} = 500/666.7 = 0.75$ m ✓. El MEF reprodujo la solución analítica exactamente — porque, igual que en la barra, la solución real pertenece al espacio que el modelo puede representar.',
-          en: 'Two checks, the same ones you’ll run on any real model. **Equilibrium:** $R_1 + P = -500 + 500 = 0$ ✓. **Equivalent stiffness:** two springs in series give $k_{eq} = (1/k_1 + 1/k_2)^{-1} = (1/1000 + 1/2000)^{-1} = 666.7$ N/m, hence $u_3 = P/k_{eq} = 500/666.7 = 0.75$ m ✓. FEM reproduced the analytical solution exactly — because, as with the bar, the true solution lies inside the space the model can represent.',
+          es: 'Dos comprobaciones, las mismas que harás en cualquier modelo real. **Equilibrio:** $R_1 + P = -500 + 500 = 0$ ✓. **Rigidez equivalente:** dos resortes en serie dan $k_{eq} = (1/k_1 + 1/k_2)^{-1} = (1/1000 + 1/2000)^{-1} = 666.7$ N/m, luego $u_3 = P/k_{eq} = 500/666.7 = 0.75$ m ✓. El MEF reprodujo la solución analítica exactamente - porque, igual que en la barra, la solución real pertenece al espacio que el modelo puede representar.',
+          en: 'Two checks, the same ones you’ll run on any real model. **Equilibrium:** $R_1 + P = -500 + 500 = 0$ ✓. **Equivalent stiffness:** two springs in series give $k_{eq} = (1/k_1 + 1/k_2)^{-1} = (1/1000 + 1/2000)^{-1} = 666.7$ N/m, hence $u_3 = P/k_{eq} = 500/666.7 = 0.75$ m ✓. FEM reproduced the analytical solution exactly - because, as with the bar, the true solution lies inside the space the model can represent.',
         },
       },
     ],
@@ -258,8 +258,8 @@ export const foundationsExercises: Exercise[] = [
       {
         title: { es: 'Modelo de cáscaras', en: 'Shell model' },
         text: {
-          es: 'Un nodo de cáscara lleva 6 GDL — 3 traslaciones y 3 rotaciones — pero hacen falta **muchísimos menos nodos**, porque el espesor se representa como una propiedad del elemento en lugar de mallarse.',
-          en: 'A shell node carries 6 DOF — 3 translations and 3 rotations — but far **fewer nodes** are needed, because thickness is represented as an element property instead of being meshed.',
+          es: 'Un nodo de cáscara lleva 6 GDL - 3 traslaciones y 3 rotaciones - pero hacen falta **muchísimos menos nodos**, porque el espesor se representa como una propiedad del elemento en lugar de mallarse.',
+          en: 'A shell node carries 6 DOF - 3 translations and 3 rotations - but far **fewer nodes** are needed, because thickness is represented as an element property instead of being meshed.',
         },
         tex: 'n_{\\mathrm{GDL}} = 12\\,000 \\times 6 = 72\\,000',
       },
@@ -267,7 +267,7 @@ export const foundationsExercises: Exercise[] = [
         title: { es: 'Comparar', en: 'Compare' },
         text: {
           es: 'El modelo de cáscaras tiene unas 17 veces menos incógnitas. Y como el costo del solver escala entre $\\mathcal{O}(n^2)$ y $\\mathcal{O}(n^3)$, el ahorro en tiempo es mucho mayor que 17: del orden de **cientos** de veces.',
-          en: 'The shell model has about 17 times fewer unknowns. And since solver cost scales between $\\mathcal{O}(n^2)$ and $\\mathcal{O}(n^3)$, the time saving is far greater than 17 — on the order of **hundreds** of times.',
+          en: 'The shell model has about 17 times fewer unknowns. And since solver cost scales between $\\mathcal{O}(n^2)$ and $\\mathcal{O}(n^3)$, the time saving is far greater than 17 - on the order of **hundreds** of times.',
         },
         tex: '\\frac{1\\,200\\,000}{72\\,000} \\approx 16.7',
       },
@@ -281,7 +281,7 @@ export const foundationsExercises: Exercise[] = [
     ],
     answer: {
       es: 'Sólido: 1 200 000 GDL. Cáscara: 72 000 GDL, unas 17 veces menos. Se elige la cáscara, y no solo por velocidad: evita el *shear locking* y da mejor precisión en flexión.',
-      en: 'Solid: 1,200,000 DOF. Shell: 72,000 DOF, about 17× fewer. Choose the shell — and not only for speed: it avoids shear locking and gives better bending accuracy.',
+      en: 'Solid: 1,200,000 DOF. Shell: 72,000 DOF, about 17× fewer. Choose the shell - and not only for speed: it avoids shear locking and gives better bending accuracy.',
     },
   },
 
@@ -346,8 +346,8 @@ export const foundationsExercises: Exercise[] = [
         en: 'Ask whether the geometry is *prismatic and regular*, and whether beam or membrane theory assumptions actually hold.',
       },
       {
-        es: 'Los cambios bruscos de sección — agujeros, chaveteros, acuerdos — generan gradientes de esfuerzo que ninguna fórmula de viga captura.',
-        en: 'Abrupt section changes — holes, keyways, fillets — create stress gradients that no beam formula captures.',
+        es: 'Los cambios bruscos de sección - agujeros, chaveteros, acuerdos - generan gradientes de esfuerzo que ninguna fórmula de viga captura.',
+        en: 'Abrupt section changes - holes, keyways, fillets - create stress gradients that no beam formula captures.',
       },
       {
         es: 'Existe una categoría intermedia: casos con **factores de concentración tabulados** (Peterson, Roark), que son datos empíricos, no soluciones exactas.',
@@ -355,8 +355,8 @@ export const foundationsExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '**Analíticos:** 1, 3 y 5 — geometría prismática o axisimétrica regular, donde se cumplen las hipótesis de la teoría clásica. **Numéricos:** 2, 4 y 6 — hay discontinuidades geométricas o cambios de curvatura que generan concentraciones de esfuerzo imposibles de obtener en forma cerrada. El caso 4 admite un atajo: un factor $K_t$ tabulado, que es una medida empírica, no una solución exacta. El criterio general: **si la geometría tiene un detalle que rompe la regularidad, necesitas simular.**',
-      en: '**Analytical:** 1, 3 and 5 — prismatic or regular axisymmetric geometry where classical theory assumptions hold. **Numerical:** 2, 4 and 6 — geometric discontinuities or curvature changes produce stress concentrations with no closed form. Case 4 admits a shortcut: a tabulated $K_t$ factor, which is empirical data rather than an exact solution. The general criterion: **if the geometry has a detail that breaks regularity, you need to simulate.**',
+      es: '**Analíticos:** 1, 3 y 5 - geometría prismática o axisimétrica regular, donde se cumplen las hipótesis de la teoría clásica. **Numéricos:** 2, 4 y 6 - hay discontinuidades geométricas o cambios de curvatura que generan concentraciones de esfuerzo imposibles de obtener en forma cerrada. El caso 4 admite un atajo: un factor $K_t$ tabulado, que es una medida empírica, no una solución exacta. El criterio general: **si la geometría tiene un detalle que rompe la regularidad, necesitas simular.**',
+      en: '**Analytical:** 1, 3 and 5 - prismatic or regular axisymmetric geometry where classical theory assumptions hold. **Numerical:** 2, 4 and 6 - geometric discontinuities or curvature changes produce stress concentrations with no closed form. Case 4 admits a shortcut: a tabulated $K_t$ factor, which is empirical data rather than an exact solution. The general criterion: **if the geometry has a detail that breaks regularity, you need to simulate.**',
     },
   },
 
@@ -426,8 +426,8 @@ export const foundationsExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '**1.** Movimiento de cuerpo rígido sin restringir. Comprueba que las restricciones eliminen los 6 movimientos en 3D (3 en 2D). **2.** Error de unidades, casi con certeza en $E$ o en la carga; verifica la coherencia del sistema de unidades en todo el modelo. **3.** Singularidad de esfuerzo en una arista viva o una carga puntual: el esfuerzo diverge y **nunca** convergerá — no es un problema de malla sino de modelo (Módulo 6). **4.** La carga que falta se está yendo por otro camino: restricciones adicionales no previstas, un contacto que soporta parte de la carga, o carga aplicada sobre una entidad distinta de la esperada.',
-      en: '**1.** Unrestrained rigid-body motion. Verify the restraints remove all 6 motions in 3-D (3 in 2-D). **2.** A units error, almost certainly in $E$ or in the load; check unit-system consistency across the whole model. **3.** A stress singularity at a sharp edge or point load: the stress diverges and will **never** converge — it’s a modelling problem, not a mesh problem (Module 6). **4.** The missing load is travelling another path: unintended extra restraints, a contact carrying part of the load, or load applied to a different entity than intended.',
+      es: '**1.** Movimiento de cuerpo rígido sin restringir. Comprueba que las restricciones eliminen los 6 movimientos en 3D (3 en 2D). **2.** Error de unidades, casi con certeza en $E$ o en la carga; verifica la coherencia del sistema de unidades en todo el modelo. **3.** Singularidad de esfuerzo en una arista viva o una carga puntual: el esfuerzo diverge y **nunca** convergerá - no es un problema de malla sino de modelo (Módulo 6). **4.** La carga que falta se está yendo por otro camino: restricciones adicionales no previstas, un contacto que soporta parte de la carga, o carga aplicada sobre una entidad distinta de la esperada.',
+      en: '**1.** Unrestrained rigid-body motion. Verify the restraints remove all 6 motions in 3-D (3 in 2-D). **2.** A units error, almost certainly in $E$ or in the load; check unit-system consistency across the whole model. **3.** A stress singularity at a sharp edge or point load: the stress diverges and will **never** converge - it’s a modelling problem, not a mesh problem (Module 6). **4.** The missing load is travelling another path: unintended extra restraints, a contact carrying part of the load, or load applied to a different entity than intended.',
     },
   },
 ]

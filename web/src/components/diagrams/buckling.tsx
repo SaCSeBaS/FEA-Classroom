@@ -16,7 +16,7 @@ const shapes = {
   /** Fixed at the base, pinned at the top. */
   fixPin: (s: number) =>
     Math.sin(K_FP * s) - K_FP * Math.cos(K_FP * s) - K_FP * s + K_FP,
-  /** Fixed at the base, free at the top — the cantilever column. */
+  /** Fixed at the base, free at the top - the cantilever column. */
   fixFree: (s: number) => 1 - Math.cos((Math.PI * s) / 2),
 }
 
@@ -374,7 +374,7 @@ function BucklingImperfection() {
         stroke="currentColor"
         strokeWidth={2.2}
       />
-      {/* Unstable descending branch — negative tangent stiffness. */}
+      {/* Unstable descending branch - negative tangent stiffness. */}
       <path
         d={plot((u) => pt(u), uMax, uMin, 40)}
         className={C.load}

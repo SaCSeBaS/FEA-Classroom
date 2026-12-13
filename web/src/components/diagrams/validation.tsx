@@ -89,8 +89,8 @@ function VerificationValidation() {
       </Label>
       <Label x={210} y={237} className={C.load} size={9}>
         {d(
-          '¿resuelvo las ecuaciones CORRECTAS? — sólo la responde un ensayo · ASME V&V 20',
-          'am I solving the RIGHT equations? — only a test answers it · ASME V&V 20',
+          '¿resuelvo las ecuaciones CORRECTAS? - sólo la responde un ensayo · ASME V&V 20',
+          'am I solving the RIGHT equations? - only a test answers it · ASME V&V 20',
         )}
       </Label>
 
@@ -248,7 +248,7 @@ function OptimizationLoop() {
       <Arrow x1={261} y1={64} x2={261} y2={102} className={C.muted} width={1.4} head={6} />
       <Arrow x1={220} y1={122} x2={211} y2={122} className={C.muted} width={1.4} head={6} />
       <Arrow x1={120} y1={122} x2={111} y2={122} className={C.muted} width={1.4} head={6} />
-      {/* Back to the start — optimisation is never one pass. */}
+      {/* Back to the start - optimisation is never one pass. */}
       <Arrow x1={59} y1={102} x2={59} y2={64} className={C.warm} width={1.4} head={6} dashed />
       <Label x={66} y={84} className={C.warm} size={8.5} anchor="start">
         {d('iterar', 'iterate')}

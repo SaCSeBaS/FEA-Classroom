@@ -3,7 +3,7 @@ import type { Resource } from '../types'
 /**
  * Curated reading. Two rules govern this list:
  *
- *  1. A `url` is only ever a legally free copy — an author's own page, open
+ *  1. A `url` is only ever a legally free copy - an author's own page, open
  *     courseware, a public technical report, or an open-source project.
  *  2. Commercial titles are catalogued as `access: 'reference'` with full
  *     bibliographic detail and **no download link**.
@@ -17,7 +17,7 @@ export const resources: Resource[] = [
   // =========================================================================
   {
     id: 'mit-ocw-2092',
-    title: 'MIT 2.092 — Finite Element Analysis of Solids and Fluids I',
+    title: 'MIT 2.092 - Finite Element Analysis of Solids and Fluids I',
     authors: ['Klaus-Jürgen Bathe'],
     year: 2009,
     kind: 'course',
@@ -28,13 +28,13 @@ export const resources: Resource[] = [
     language: 'en',
     featured: true,
     description: {
-      es: 'El curso de posgrado de Bathe en el MIT, liberado íntegro: 25 sesiones con apuntes en PDF, problemas resueltos y exámenes con solución. Es la referencia cuando quieras ver de dónde sale realmente la ecuación K·u = F — principio de trabajos virtuales, formulación isoparamétrica, integración numérica — y no solo cómo usarla. Exige álgebra matricial y mecánica de sólidos; léelo después de los módulos 2 y 3, no antes.',
-      en: "Bathe's MIT graduate course, released in full: 25 sessions with PDF notes, worked problem sets and solved exams. This is where you go to see where K·u = F actually comes from — virtual work, isoparametric formulation, numerical integration — rather than just how to use it. Assumes matrix algebra and solid mechanics; read it after modules 2 and 3, not before.",
+      es: 'El curso de posgrado de Bathe en el MIT, liberado íntegro: 25 sesiones con apuntes en PDF, problemas resueltos y exámenes con solución. Es la referencia cuando quieras ver de dónde sale realmente la ecuación K·u = F - principio de trabajos virtuales, formulación isoparamétrica, integración numérica - y no solo cómo usarla. Exige álgebra matricial y mecánica de sólidos; léelo después de los módulos 2 y 3, no antes.',
+      en: "Bathe's MIT graduate course, released in full: 25 sessions with PDF notes, worked problem sets and solved exams. This is where you go to see where K·u = F actually comes from - virtual work, isoparametric formulation, numerical integration - rather than just how to use it. Assumes matrix algebra and solid mechanics; read it after modules 2 and 3, not before.",
     },
   },
   {
     id: 'mit-ocw-2080j',
-    title: 'MIT 2.080J — Structural Mechanics',
+    title: 'MIT 2.080J - Structural Mechanics',
     authors: ['Tomasz Wierzbicki'],
     year: 2013,
     kind: 'course',
@@ -45,7 +45,7 @@ export const resources: Resource[] = [
     language: 'en',
     description: {
       es: 'Apuntes muy claros de vigas, columnas, placas y pandeo elástico y plástico, con los desarrollos completos. Úsalo para construir la solución analítica con la que vas a contrastar tu modelo de elementos finitos: casi todos los casos de verificación de una viga o una placa están aquí resueltos a mano.',
-      en: 'Very clear notes on beams, columns, plates, and elastic and plastic buckling, with the derivations written out. Use it to build the closed-form answer you will check your FE model against — almost every beam or plate verification case you need is worked by hand here.',
+      en: 'Very clear notes on beams, columns, plates, and elastic and plastic buckling, with the derivations written out. Use it to build the closed-form answer you will check your FE model against - almost every beam or plate verification case you need is worked by hand here.',
     },
   },
   {
@@ -132,7 +132,7 @@ export const resources: Resource[] = [
     language: 'es',
     description: {
       es: 'Apuntes universitarios en abierto del propio autor que recorren el análisis matricial de estructuras de barras: rigidez de la barra, cambio de base, ensamblaje y condiciones de contorno. Léelos antes de abordar la formulación general del MEF: el método directo de rigidez es exactamente el mismo algoritmo, sólo que con elementos cuya matriz conoces de memoria.',
-      en: "Author-hosted university notes covering matrix analysis of frame structures: member stiffness, coordinate transformation, assembly and boundary conditions. Read them before the general FE formulation — the direct stiffness method is exactly the same algorithm, only with elements whose stiffness matrix you already know by heart.",
+      en: "Author-hosted university notes covering matrix analysis of frame structures: member stiffness, coordinate transformation, assembly and boundary conditions. Read them before the general FE formulation - the direct stiffness method is exactly the same algorithm, only with elements whose stiffness matrix you already know by heart.",
     },
   },
   {
@@ -178,7 +178,7 @@ export const resources: Resource[] = [
     language: 'both',
     description: {
       es: 'Archivo abierto (CC BY-NC-SA) con unas 65 monografías de Oñate, autor del texto clásico en castellano sobre cálculo de estructuras por elementos finitos. Especialmente útil para elementos de lámina y placa sin rotaciones, métodos de partículas (PFEM) e interacción fluido-estructura, temas donde la literatura libre escasea.',
-      en: 'An open (CC BY-NC-SA) archive of some 65 monographs by Oñate, author of the classic Spanish text on structural analysis by finite elements. Especially useful for rotation-free plate and shell elements, particle methods (PFEM) and fluid–structure interaction — topics where free literature is thin.',
+      en: 'An open (CC BY-NC-SA) archive of some 65 monographs by Oñate, author of the classic Spanish text on structural analysis by finite elements. Especially useful for rotation-free plate and shell elements, particle methods (PFEM) and fluid–structure interaction - topics where free literature is thin.',
     },
   },
   {
@@ -231,7 +231,7 @@ export const resources: Resource[] = [
   },
   {
     id: 'nasa-sp-8007-buckling',
-    title: 'NASA SP-8007 — Buckling of Thin-Walled Circular Cylinders',
+    title: 'NASA SP-8007 - Buckling of Thin-Walled Circular Cylinders',
     authors: ['NASA Space Vehicle Design Criteria (Structures)'],
     year: 1968,
     kind: 'standard',
@@ -247,7 +247,7 @@ export const resources: Resource[] = [
   },
   {
     id: 'nasa-std-7009',
-    title: 'NASA-STD-7009B — Standard for Models and Simulations',
+    title: 'NASA-STD-7009B - Standard for Models and Simulations',
     authors: ['NASA Office of the Chief Engineer'],
     year: 2024,
     kind: 'standard',
@@ -258,8 +258,8 @@ export const resources: Resource[] = [
     modules: ['validation', 'foundations'],
     language: 'en',
     description: {
-      es: 'Norma pública de la NASA sobre cómo desarrollar, verificar, validar y — sobre todo — reportar un modelo de simulación con credibilidad. Define la escala de credibilidad, los requisitos de trazabilidad de datos de entrada y qué debe acompañar a un resultado antes de que alguien tome una decisión con él. Descarga gratuita; es la mejor plantilla disponible para redactar un informe de análisis serio.',
-      en: 'A public NASA standard on how to develop, verify, validate and — above all — report a simulation model credibly. It defines the credibility scale, input-data traceability requirements, and what must accompany a result before anyone makes a decision on it. Free download, and the best available template for writing a serious analysis report.',
+      es: 'Norma pública de la NASA sobre cómo desarrollar, verificar, validar y - sobre todo - reportar un modelo de simulación con credibilidad. Define la escala de credibilidad, los requisitos de trazabilidad de datos de entrada y qué debe acompañar a un resultado antes de que alguien tome una decisión con él. Descarga gratuita; es la mejor plantilla disponible para redactar un informe de análisis serio.',
+      en: 'A public NASA standard on how to develop, verify, validate and - above all - report a simulation model credibly. It defines the credibility scale, input-data traceability requirements, and what must accompany a result before anyone makes a decision on it. Free download, and the best available template for writing a serious analysis report.',
     },
   },
 
@@ -268,7 +268,7 @@ export const resources: Resource[] = [
   // =========================================================================
   {
     id: 'calculix',
-    title: 'CalculiX — Three-Dimensional Structural Finite Element Program',
+    title: 'CalculiX - Three-Dimensional Structural Finite Element Program',
     authors: ['Guido Dhondt', 'Klaus Wittig'],
     kind: 'software',
     access: 'open',
@@ -283,7 +283,7 @@ export const resources: Resource[] = [
   },
   {
     id: 'prepomax',
-    title: 'PrePoMax — Pre- and Post-processor for CalculiX',
+    title: 'PrePoMax - Pre- and Post-processor for CalculiX',
     authors: ['Matej Borovinšek'],
     kind: 'software',
     access: 'open',
@@ -299,7 +299,7 @@ export const resources: Resource[] = [
   },
   {
     id: 'code-aster',
-    title: 'Code_Aster — Structural and Thermomechanical Analysis',
+    title: 'Code_Aster - Structural and Thermomechanical Analysis',
     authors: ['EDF R&D'],
     kind: 'software',
     access: 'open',
@@ -308,14 +308,14 @@ export const resources: Resource[] = [
     modules: ['statics', 'dynamics', 'nonlinear', 'thermal', 'fatigue', 'validation'],
     language: 'both',
     description: {
-      es: 'Solver industrial libre desarrollado por EDF para la justificación de sus centrales: no lineal avanzado, fluencia, fatiga, mecánica de la fractura, dinámica y termomecánica acoplada. Su mayor valor docente son los más de 4.600 casos de verificación documentados — un banco de pruebas enorme para comprobar tu propio modelo. Documentación muy extensa en francés e inglés.',
-      en: "A free industrial solver built by EDF to justify its own power plants: advanced nonlinearity, creep, fatigue, fracture mechanics, dynamics and coupled thermomechanics. Its greatest teaching value is the 4,600+ documented verification cases — an enormous bench against which to check your own model. Very extensive documentation in French and English.",
+      es: 'Solver industrial libre desarrollado por EDF para la justificación de sus centrales: no lineal avanzado, fluencia, fatiga, mecánica de la fractura, dinámica y termomecánica acoplada. Su mayor valor docente son los más de 4.600 casos de verificación documentados - un banco de pruebas enorme para comprobar tu propio modelo. Documentación muy extensa en francés e inglés.',
+      en: "A free industrial solver built by EDF to justify its own power plants: advanced nonlinearity, creep, fatigue, fracture mechanics, dynamics and coupled thermomechanics. Its greatest teaching value is the 4,600+ documented verification cases - an enormous bench against which to check your own model. Very extensive documentation in French and English.",
     },
   },
   {
     id: 'elmer-fem',
-    title: 'Elmer FEM — Open Source Multiphysical Simulation Software',
-    authors: ['CSC — IT Center for Science, Finland'],
+    title: 'Elmer FEM - Open Source Multiphysical Simulation Software',
+    authors: ['CSC - IT Center for Science, Finland'],
     kind: 'software',
     access: 'open',
     url: 'https://github.com/ElmerCSC/elmerfem',
@@ -329,7 +329,7 @@ export const resources: Resource[] = [
   },
   {
     id: 'gmsh',
-    title: 'Gmsh — A Three-Dimensional Finite Element Mesh Generator',
+    title: 'Gmsh - A Three-Dimensional Finite Element Mesh Generator',
     authors: ['Christophe Geuzaine', 'Jean-François Remacle'],
     kind: 'software',
     access: 'open',
@@ -339,12 +339,12 @@ export const resources: Resource[] = [
     language: 'en',
     description: {
       es: 'Mallador libre con motor CAD propio y, lo importante para aprender, un lenguaje de script: puedes definir tamaños de elemento por zona, capas de inflación y refinamiento local en un fichero de texto versionable y repetir el estudio de convergencia de malla sin tocar el ratón. El manual de referencia es gratuito y completo.',
-      en: 'A free mesher with its own CAD kernel and — the part that matters for learning — a scripting language: element sizes per region, boundary layers and local refinement live in a text file you can version, so a mesh convergence study repeats without touching the mouse. The reference manual is free and complete.',
+      en: 'A free mesher with its own CAD kernel and - the part that matters for learning - a scripting language: element sizes per region, boundary layers and local refinement live in a text file you can version, so a mesh convergence study repeats without touching the mouse. The reference manual is free and complete.',
     },
   },
   {
     id: 'freecad-fem',
-    title: 'FreeCAD — Parametric 3D CAD with an FEM Workbench',
+    title: 'FreeCAD - Parametric 3D CAD with an FEM Workbench',
     authors: ['FreeCAD community'],
     kind: 'software',
     access: 'open',
@@ -359,7 +359,7 @@ export const resources: Resource[] = [
   },
   {
     id: 'openfoam',
-    title: 'OpenFOAM — Open Source CFD Toolbox (Documentation)',
+    title: 'OpenFOAM - Open Source CFD Toolbox (Documentation)',
     authors: ['OpenCFD Ltd / The OpenFOAM Foundation'],
     kind: 'software',
     access: 'open',
@@ -378,12 +378,12 @@ export const resources: Resource[] = [
   // =========================================================================
   {
     id: 'nafems-resource-centre',
-    title: 'NAFEMS Resource Centre — Free Publications, Benchmarks and Webinars',
+    title: 'NAFEMS Resource Centre - Free Publications, Benchmarks and Webinars',
     authors: ['NAFEMS'],
     kind: 'course',
     access: 'free-account',
     url: 'https://www.nafems.org/publications/resource_center/',
-    publisher: 'NAFEMS — International Association for the Engineering Modelling, Analysis and Simulation Community',
+    publisher: 'NAFEMS - International Association for the Engineering Modelling, Analysis and Simulation Community',
     modules: ['validation', 'foundations', 'statics', 'dynamics', 'fluid'],
     language: 'en',
     description: {
@@ -393,7 +393,7 @@ export const resources: Resource[] = [
   },
 
   // =========================================================================
-  // Commercial references — consult your university library
+  // Commercial references - consult your university library
   // =========================================================================
   {
     id: 'zienkiewicz-taylor-fem',
@@ -524,7 +524,7 @@ export const resources: Resource[] = [
     language: 'en',
     description: {
       es: 'Apuntes legendarios que construyen el MEF desde el método directo de rigidez hasta los elementos isoparamétricos, con numerosos ejemplos numéricos y fragmentos de código. El servidor original de la Universidad de Colorado ya no está en línea y las copias que circulan son réplicas de terceros, así que lo catalogamos sin enlace: búscalo a través de tu biblioteca o de los repositorios institucionales.',
-      en: 'Legendary lecture notes building FEM from the direct stiffness method up to isoparametric elements, with many numerical examples and code fragments. The original University of Colorado server is no longer online and the copies in circulation are third-party mirrors, so we catalogue it without a link — ask your library or search institutional repositories.',
+      en: 'Legendary lecture notes building FEM from the direct stiffness method up to isoparametric elements, with many numerical examples and code fragments. The original University of Colorado server is no longer online and the copies in circulation are third-party mirrors, so we catalogue it without a link - ask your library or search institutional repositories.',
     },
   },
   {
@@ -534,7 +534,7 @@ export const resources: Resource[] = [
     year: 2011,
     kind: 'book',
     access: 'reference',
-    publisher: 'Tecnun — Universidad de Navarra',
+    publisher: 'Tecnun - Universidad de Navarra',
     edition: '4.ª ed.',
     modules: ['formulation', 'elements', 'statics', 'dynamics'],
     language: 'es',
@@ -629,7 +629,7 @@ export const resources: Resource[] = [
   },
   {
     id: 'asme-vv-10',
-    title: 'ASME V&V 10 — Standard for Verification and Validation in Computational Solid Mechanics',
+    title: 'ASME V&V 10 - Standard for Verification and Validation in Computational Solid Mechanics',
     authors: ['ASME V&V 10 Subcommittee'],
     year: 2019,
     kind: 'standard',
@@ -644,7 +644,7 @@ export const resources: Resource[] = [
   },
   {
     id: 'asme-vv-20',
-    title: 'ASME V&V 20 — Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer',
+    title: 'ASME V&V 20 - Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer',
     authors: ['ASME V&V 20 Subcommittee'],
     year: 2009,
     kind: 'standard',
@@ -659,7 +659,7 @@ export const resources: Resource[] = [
   },
   {
     id: 'asme-bpvc-viii-2-part5',
-    title: 'ASME Boiler and Pressure Vessel Code, Section VIII Division 2, Part 5 — Design by Analysis Requirements',
+    title: 'ASME Boiler and Pressure Vessel Code, Section VIII Division 2, Part 5 - Design by Analysis Requirements',
     authors: ['ASME Boiler and Pressure Vessel Committee'],
     kind: 'standard',
     access: 'reference',

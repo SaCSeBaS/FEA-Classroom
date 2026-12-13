@@ -29,7 +29,7 @@ export function writeOwnKey(key: string | null) {
     if (key && key.trim()) localStorage.setItem(OWN_KEY_STORAGE, key.trim())
     else localStorage.removeItem(OWN_KEY_STORAGE)
   } catch {
-    /* private mode — the key simply won't persist */
+    /* private mode - the key simply won't persist */
   }
 }
 
@@ -46,7 +46,7 @@ export class TutorError extends Error {
 /** Wakes the sleeping free-tier service so the first real message isn't slow. */
 export function warmUp(): void {
   if (!navigator.onLine) return
-  // Fire and forget — a failure here is not worth surfacing.
+  // Fire and forget - a failure here is not worth surfacing.
   void fetch(healthEndpoint, { method: 'GET', cache: 'no-store' }).catch(() => {})
 }
 
@@ -61,7 +61,7 @@ interface StreamArgs {
  * Streams a tutor reply, token by token.
  *
  * Routes through the proxy by default (key stays server-side). If the student
- * has saved their own key, calls Gemini directly — same request body either
+ * has saved their own key, calls Gemini directly - same request body either
  * way, so the two paths can't drift.
  */
 export async function streamTutorReply({ system, turns, signal, onChunk }: StreamArgs): Promise<void> {

@@ -79,8 +79,8 @@ export const validationExercises: Exercise[] = [
       {
         title: { es: 'Flecha teórica total', en: 'Total theoretical deflection' },
         text: {
-          es: 'La contribución del cortante es el 0.087 % del total, porque $L/h = 30$ es una viga esbelta. En una viga corta de $L/h = 5$ pasaría del 3 %, y en $L/h = 2$ sería dominante — ahí Euler-Bernoulli ya no es una referencia válida.',
-          en: 'The shear contribution is 0.087 % of the total, because $L/h = 30$ is a slender beam. In a short beam with $L/h = 5$ it would exceed 3 %, and at $L/h = 2$ it would dominate — at which point Euler–Bernoulli is no longer a valid reference.',
+          es: 'La contribución del cortante es el 0.087 % del total, porque $L/h = 30$ es una viga esbelta. En una viga corta de $L/h = 5$ pasaría del 3 %, y en $L/h = 2$ sería dominante - ahí Euler-Bernoulli ya no es una referencia válida.',
+          en: 'The shear contribution is 0.087 % of the total, because $L/h = 30$ is a slender beam. In a short beam with $L/h = 5$ it would exceed 3 %, and at $L/h = 2$ it would dominate - at which point Euler–Bernoulli is no longer a valid reference.',
         },
         tex: '\\delta_{teo} = 5.400 + 0.0047 = 5.405\\ \\mathrm{mm}',
       },
@@ -102,16 +102,16 @@ export const validationExercises: Exercise[] = [
       {
         title: { es: 'Las dos comprobaciones gratis', en: 'The two free checks' },
         text: {
-          es: 'Antes de cerrar, comprueba el equilibrio y el esfuerzo. Si la suma de reacciones no da 200 N y 60 N·m, hay una condición de frontera mal puesta. Y el esfuerzo máximo de 180 MPa es el valor contra el que debes contrastar el contorno de von Mises del modelo — lejos del empotramiento, donde la hipótesis de viga sí vale.',
-          en: 'Before closing, check equilibrium and stress. If the reactions do not sum to 200 N and 60 N·m, a boundary condition is wrong. And the 180 MPa peak stress is the value against which to check the model’s von Mises contour — away from the support, where the beam assumption does hold.',
+          es: 'Antes de cerrar, comprueba el equilibrio y el esfuerzo. Si la suma de reacciones no da 200 N y 60 N·m, hay una condición de frontera mal puesta. Y el esfuerzo máximo de 180 MPa es el valor contra el que debes contrastar el contorno de von Mises del modelo - lejos del empotramiento, donde la hipótesis de viga sí vale.',
+          en: 'Before closing, check equilibrium and stress. If the reactions do not sum to 200 N and 60 N·m, a boundary condition is wrong. And the 180 MPa peak stress is the value against which to check the model’s von Mises contour - away from the support, where the beam assumption does hold.',
         },
         tex: 'R = 200\\ \\mathrm{N}, \\quad M = PL = 60\\ \\mathrm{N\\,m}, \\quad \\sigma_{\\max} = \\frac{M c}{I} = \\frac{60 \\times 0.005}{1.667\\times10^{-9}} = 180\\ \\mathrm{MPa}',
       },
       {
         title: { es: 'Veredicto', en: 'Verdict' },
         text: {
-          es: 'Modelo **verificado** frente a la solución analítica: unidades correctas, material correcto, sección orientada correctamente y condición de frontera razonable. Lo que esta verificación **no** dice es si la viga real está realmente empotrada y si la carga real es de 200 N — eso es validación, y es otra conversación.',
-          en: 'Model **verified** against the analytical solution: units right, material right, section correctly oriented, and a reasonable boundary condition. What this verification does **not** say is whether the real beam is actually built in and whether the real load is 200 N — that is validation, and a different conversation.',
+          es: 'Modelo **verificado** frente a la solución analítica: unidades correctas, material correcto, sección orientada correctamente y condición de frontera razonable. Lo que esta verificación **no** dice es si la viga real está realmente empotrada y si la carga real es de 200 N - eso es validación, y es otra conversación.',
+          en: 'Model **verified** against the analytical solution: units right, material right, section correctly oriented, and a reasonable boundary condition. What this verification does **not** say is whether the real beam is actually built in and whether the real load is 200 N - that is validation, and a different conversation.',
         },
       },
     ],
@@ -217,8 +217,8 @@ export const validationExercises: Exercise[] = [
       {
         title: { es: 'El error que le queda a la malla fina', en: 'The error remaining on the fine mesh' },
         text: {
-          es: 'Compara: la malla gruesa, con 25 000 elementos, se equivocaba un 13 %. La malla fina, con 1.6 millones — **64 veces más cara** — se equivoca un 1.1 %. Y la extrapolación te da ese 1.1 % extra **gratis**, sin correr ninguna malla adicional.',
-          en: 'Compare: the coarse mesh, with 25,000 elements, was 13 % off. The fine mesh, with 1.6 million — **64 times more expensive** — is 1.1 % off. And the extrapolation hands you that last 1.1 % **for free**, with no extra run.',
+          es: 'Compara: la malla gruesa, con 25 000 elementos, se equivocaba un 13 %. La malla fina, con 1.6 millones - **64 veces más cara** - se equivoca un 1.1 %. Y la extrapolación te da ese 1.1 % extra **gratis**, sin correr ninguna malla adicional.',
+          en: 'Compare: the coarse mesh, with 25,000 elements, was 13 % off. The fine mesh, with 1.6 million - **64 times more expensive** - is 1.1 % off. And the extrapolation hands you that last 1.1 % **for free**, with no extra run.',
         },
         tex: '\\varepsilon_{ext} = \\frac{\\left| f_{h\\to0} - f_1 \\right|}{f_{h\\to0}} = \\frac{2.82}{245.9} = 1.15\\,\\%',
       },
@@ -293,8 +293,8 @@ export const validationExercises: Exercise[] = [
       {
         title: { es: 'Orden observado', en: 'Observed order' },
         text: {
-          es: 'Diferencias: $\\varepsilon_{21} = 1.5$ MPa y $\\varepsilon_{32} = 6.0$ MPa. La razón es exactamente 4, y con $r = 2$ eso da un orden limpio de 2 — exactamente el teórico de un hexaedro cuadrático en esfuerzos. Es un caso de libro, y conviene desconfiar un poco cuando salen así de redondos en la práctica.',
-          en: 'Differences: $\\varepsilon_{21} = 1.5$ MPa and $\\varepsilon_{32} = 6.0$ MPa. The ratio is exactly 4, and with $r = 2$ that gives a clean order of 2 — precisely the theoretical value for a quadratic hexahedron in stress. A textbook case; be mildly suspicious when real data comes out this round.',
+          es: 'Diferencias: $\\varepsilon_{21} = 1.5$ MPa y $\\varepsilon_{32} = 6.0$ MPa. La razón es exactamente 4, y con $r = 2$ eso da un orden limpio de 2 - exactamente el teórico de un hexaedro cuadrático en esfuerzos. Es un caso de libro, y conviene desconfiar un poco cuando salen así de redondos en la práctica.',
+          en: 'Differences: $\\varepsilon_{21} = 1.5$ MPa and $\\varepsilon_{32} = 6.0$ MPa. The ratio is exactly 4, and with $r = 2$ that gives a clean order of 2 - precisely the theoretical value for a quadratic hexahedron in stress. A textbook case; be mildly suspicious when real data comes out this round.',
         },
         tex: 'p = \\frac{\\ln(6.0/1.5)}{\\ln 2} = \\frac{\\ln 4}{\\ln 2} = 2.00',
       },
@@ -326,7 +326,7 @@ export const validationExercises: Exercise[] = [
         title: { es: 'GCI del par grueso', en: 'Coarse-pair GCI' },
         text: {
           es: 'No se reporta, pero hace falta para la comprobación del paso siguiente, que es la que da validez a todo el procedimiento.',
-          en: 'It is not reported, but it is needed for the next step’s check — the one that gives the whole procedure its validity.',
+          en: 'It is not reported, but it is needed for the next step’s check - the one that gives the whole procedure its validity.',
         },
         tex: '\\mathrm{GCI}_{32} = \\frac{1.25 \\times 0.03226}{3} = 0.01344 = 1.34\\,\\%',
       },
@@ -350,7 +350,7 @@ export const validationExercises: Exercise[] = [
         title: { es: 'Qué has comprado con esto', en: 'What you have bought' },
         text: {
           es: 'Tres corridas y veinte minutos de aritmética convierten «el software dijo 187.5 MPa» en una afirmación auditable con una banda de error justificada por un procedimiento publicado y adoptado por la ASME. Ningún revisor puede cuestionar ese número sin cuestionar el método, y el método no es tuyo: es el estándar.',
-          en: 'Three runs and twenty minutes of arithmetic turn “the software said 187.5 MPa” into an auditable statement with an error band justified by a published, ASME-adopted procedure. No reviewer can challenge that number without challenging the method, and the method is not yours — it is the standard.',
+          en: 'Three runs and twenty minutes of arithmetic turn “the software said 187.5 MPa” into an auditable statement with an error band justified by a published, ASME-adopted procedure. No reviewer can challenge that number without challenging the method, and the method is not yours - it is the standard.',
         },
       },
     ],
@@ -524,8 +524,8 @@ export const validationExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '**Sensibilidades:** $S_P = (+10.0\\,\\%)/(10\\,\\%) = +1.00$; $S_t = (-8.33\\,\\%)/(10\\,\\%) = -0.83$; $S_r = (-6.00\\,\\%)/(10\\,\\%) = -0.60$; $S_E = (+0.13\\,\\%)/(10\\,\\%) = +0.013$.\n\n**Ranking:** carga > espesor > radio ≫ módulo de Young.\n\n**Lectura física.** $S_P = 1.00$ exacto es la firma de un problema **lineal**: el esfuerzo es proporcional a la carga, ni más ni menos. $S_E \\approx 0$ confirma algo que mucha gente no espera: en un análisis estático lineal de un componente de un solo material, **el esfuerzo es prácticamente independiente de $E$** — $E$ gobierna los desplazamientos, no las tensiones. El pequeño residuo de 0.2 MPa procede del contacto y del efecto Poisson. Conclusión: gastar dinero en caracterizar $E$ con precisión es, para esta pregunta, dinero tirado.\n\n**Incertidumbre combinada:** contribuciones $|S_P| \\times 25\\,\\% = 25.0\\,\\%$; $|S_t| \\times 5\\,\\% = 4.2\\,\\%$; $|S_r| \\times 15\\,\\% = 9.0\\,\\%$; $|S_E| \\times 3\\,\\% = 0.04\\,\\%$; numérica $0.4\\,\\%$. En cuadratura: $\\sqrt{25.0^2 + 4.2^2 + 9.0^2 + 0.04^2 + 0.4^2} = 26.9\\,\\%$. El resultado reportable es $\\sigma = 150 \\pm 40$ MPa.\n\n**Recomendación.** El 86 % de la varianza viene de la carga. La acción de mayor valor no es refinar la malla (0.4 % de contribución), ni optimizar la geometría todavía: es **instrumentar o acotar mejor la carga de servicio**. Si consigues bajar su incertidumbre del ±25 % al ±10 %, la banda total cae del ±26.9 % al ±14.1 % — casi el doble de mejora que cualquier trabajo numérico posible. Y si no puedes medirla, entonces el diseño debe llevar un factor de seguridad que cubra ese ±25 %, y eso hay que escribirlo en el informe.',
-      en: '**Sensitivities:** $S_P = (+10.0\\,\\%)/(10\\,\\%) = +1.00$; $S_t = (-8.33\\,\\%)/(10\\,\\%) = -0.83$; $S_r = (-6.00\\,\\%)/(10\\,\\%) = -0.60$; $S_E = (+0.13\\,\\%)/(10\\,\\%) = +0.013$.\n\n**Ranking:** load > thickness > fillet radius ≫ Young’s modulus.\n\n**Physical reading.** $S_P$ being exactly 1.00 is the signature of a **linear** problem: stress is proportional to load, no more and no less. $S_E \\approx 0$ confirms something many people do not expect: in a linear static analysis of a single-material component, **stress is practically independent of $E$** — $E$ governs displacements, not stresses. The small 0.2 MPa residue comes from contact and the Poisson effect. Conclusion: spending money to characterise $E$ precisely is, for this question, money wasted.\n\n**Combined uncertainty:** contributions $|S_P| \\times 25\\,\\% = 25.0\\,\\%$; $|S_t| \\times 5\\,\\% = 4.2\\,\\%$; $|S_r| \\times 15\\,\\% = 9.0\\,\\%$; $|S_E| \\times 3\\,\\% = 0.04\\,\\%$; numerical $0.4\\,\\%$. In quadrature: $\\sqrt{25.0^2 + 4.2^2 + 9.0^2 + 0.04^2 + 0.4^2} = 26.9\\,\\%$. The reportable result is $\\sigma = 150 \\pm 40$ MPa.\n\n**Recommendation.** 86 % of the variance comes from the load. The highest-value action is not refining the mesh (a 0.4 % contribution), nor optimising the geometry yet: it is **instrumenting or better bounding the service load**. Bringing its uncertainty from ±25 % to ±10 % drops the total band from ±26.9 % to ±14.1 % — nearly twice the improvement any numerical work could deliver. And if it cannot be measured, the design must carry a safety factor covering that ±25 %, and that must be written in the report.',
+      es: '**Sensibilidades:** $S_P = (+10.0\\,\\%)/(10\\,\\%) = +1.00$; $S_t = (-8.33\\,\\%)/(10\\,\\%) = -0.83$; $S_r = (-6.00\\,\\%)/(10\\,\\%) = -0.60$; $S_E = (+0.13\\,\\%)/(10\\,\\%) = +0.013$.\n\n**Ranking:** carga > espesor > radio ≫ módulo de Young.\n\n**Lectura física.** $S_P = 1.00$ exacto es la firma de un problema **lineal**: el esfuerzo es proporcional a la carga, ni más ni menos. $S_E \\approx 0$ confirma algo que mucha gente no espera: en un análisis estático lineal de un componente de un solo material, **el esfuerzo es prácticamente independiente de $E$** - $E$ gobierna los desplazamientos, no las tensiones. El pequeño residuo de 0.2 MPa procede del contacto y del efecto Poisson. Conclusión: gastar dinero en caracterizar $E$ con precisión es, para esta pregunta, dinero tirado.\n\n**Incertidumbre combinada:** contribuciones $|S_P| \\times 25\\,\\% = 25.0\\,\\%$; $|S_t| \\times 5\\,\\% = 4.2\\,\\%$; $|S_r| \\times 15\\,\\% = 9.0\\,\\%$; $|S_E| \\times 3\\,\\% = 0.04\\,\\%$; numérica $0.4\\,\\%$. En cuadratura: $\\sqrt{25.0^2 + 4.2^2 + 9.0^2 + 0.04^2 + 0.4^2} = 26.9\\,\\%$. El resultado reportable es $\\sigma = 150 \\pm 40$ MPa.\n\n**Recomendación.** El 86 % de la varianza viene de la carga. La acción de mayor valor no es refinar la malla (0.4 % de contribución), ni optimizar la geometría todavía: es **instrumentar o acotar mejor la carga de servicio**. Si consigues bajar su incertidumbre del ±25 % al ±10 %, la banda total cae del ±26.9 % al ±14.1 % - casi el doble de mejora que cualquier trabajo numérico posible. Y si no puedes medirla, entonces el diseño debe llevar un factor de seguridad que cubra ese ±25 %, y eso hay que escribirlo en el informe.',
+      en: '**Sensitivities:** $S_P = (+10.0\\,\\%)/(10\\,\\%) = +1.00$; $S_t = (-8.33\\,\\%)/(10\\,\\%) = -0.83$; $S_r = (-6.00\\,\\%)/(10\\,\\%) = -0.60$; $S_E = (+0.13\\,\\%)/(10\\,\\%) = +0.013$.\n\n**Ranking:** load > thickness > fillet radius ≫ Young’s modulus.\n\n**Physical reading.** $S_P$ being exactly 1.00 is the signature of a **linear** problem: stress is proportional to load, no more and no less. $S_E \\approx 0$ confirms something many people do not expect: in a linear static analysis of a single-material component, **stress is practically independent of $E$** - $E$ governs displacements, not stresses. The small 0.2 MPa residue comes from contact and the Poisson effect. Conclusion: spending money to characterise $E$ precisely is, for this question, money wasted.\n\n**Combined uncertainty:** contributions $|S_P| \\times 25\\,\\% = 25.0\\,\\%$; $|S_t| \\times 5\\,\\% = 4.2\\,\\%$; $|S_r| \\times 15\\,\\% = 9.0\\,\\%$; $|S_E| \\times 3\\,\\% = 0.04\\,\\%$; numerical $0.4\\,\\%$. In quadrature: $\\sqrt{25.0^2 + 4.2^2 + 9.0^2 + 0.04^2 + 0.4^2} = 26.9\\,\\%$. The reportable result is $\\sigma = 150 \\pm 40$ MPa.\n\n**Recommendation.** 86 % of the variance comes from the load. The highest-value action is not refining the mesh (a 0.4 % contribution), nor optimising the geometry yet: it is **instrumenting or better bounding the service load**. Bringing its uncertainty from ±25 % to ±10 % drops the total band from ±26.9 % to ±14.1 % - nearly twice the improvement any numerical work could deliver. And if it cannot be measured, the design must carry a safety factor covering that ±25 %, and that must be written in the report.',
     },
   },
 ]

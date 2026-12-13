@@ -200,7 +200,7 @@ export default function MeshConvergenceLab({ mode, preset, caption }: LabProps) 
                   </th>
                   <td className="py-1 pr-2 text-right">{s.dofs}</td>
                   <td className="py-1 pr-2 text-right">{fmt(s.tipDisp, 6)}</td>
-                  <td className="py-1 pr-2 text-right">{i === 0 ? '—' : fmtPct(Math.abs(s.tipDisp - r.sweep[i - 1].tipDisp) / Math.abs(s.tipDisp), 2)}</td>
+                  <td className="py-1 pr-2 text-right">{i === 0 ? '-' : fmtPct(Math.abs(s.tipDisp - r.sweep[i - 1].tipDisp) / Math.abs(s.tipDisp), 2)}</td>
                   <td className="py-1 pr-2 text-right">{fmtPct(s.tipError, 2)}</td>
                   <td className="py-1 text-right">{fmtPct(s.rootStressError, 2)}</td>
                 </tr>

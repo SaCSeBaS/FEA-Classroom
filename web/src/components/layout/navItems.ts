@@ -6,7 +6,7 @@ export interface NavItem {
   labelKey: UiKey
   icon: IconName
   /**
-   * `main`: always visible in the desktop header — the course route and the
+   * `main`: always visible in the desktop header - the course route and the
    * places a student goes every session. `more`: grouped under the header's
    * "Más / More" menu (the look-up route). The mobile drawer lists both.
    */

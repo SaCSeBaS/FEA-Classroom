@@ -1,8 +1,8 @@
 /**
  * Must match `PROMPT_MARKER` in `web/src/features/tutor/prompt.ts`.
  *
- * The classroom builds the whole Gemini request — system instruction, retrieved
- * course material, conversation — and this service only attaches the key. That
+ * The classroom builds the whole Gemini request - system instruction, retrieved
+ * course material, conversation - and this service only attaches the key. That
  * keeps a single prompt definition shared between proxy mode and the student's
  * own-key mode, which otherwise drift apart.
  *

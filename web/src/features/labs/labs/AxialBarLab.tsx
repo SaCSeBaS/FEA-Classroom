@@ -38,7 +38,7 @@ export default function AxialBarLab({ mode, preset, caption }: LabProps) {
   const resultRows: ResultRow[] = r
     ? [
         { key: 'delta', label: Lz({ es: 'Alargamiento', en: 'Elongation' }), sym: '\\delta', value: r.delta, unit: 'mm', strong: true },
-        { key: 'eps', label: Lz({ es: 'Deformación unitaria', en: 'Strain' }), sym: '\\varepsilon', value: r.strain, unit: '—' },
+        { key: 'eps', label: Lz({ es: 'Deformación unitaria', en: 'Strain' }), sym: '\\varepsilon', value: r.strain, unit: '-' },
         {
           key: 'sigma',
           label: Lz({ es: 'Esfuerzo normal', en: 'Normal stress' }),

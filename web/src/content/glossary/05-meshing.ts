@@ -137,7 +137,7 @@ export const meshingGlossary: GlossaryEntry[] = [
     term: { es: 'Simplificación (defeaturing)', en: 'Defeaturing' },
     definition: {
       es: 'Eliminar del modelo CAD los detalles que no afectan a la respuesta buscada: chaflanes pequeños, roscas, grabados, agujeros fuera del camino de carga. Nunca se elimina el acuerdo de una raíz cargada, porque eso crea una singularidad.',
-      en: 'Removing from the CAD model the details that do not affect the answer sought: small chamfers, threads, engravings, holes off the load path. Never remove the fillet at a loaded root — that creates a singularity.',
+      en: 'Removing from the CAD model the details that do not affect the answer sought: small chamfers, threads, engravings, holes off the load path. Never remove the fillet at a loaded root - that creates a singularity.',
     },
     see: ['saint-venant-principle', 'mapped-meshing'],
   },

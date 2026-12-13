@@ -12,7 +12,7 @@ import { useI18n } from '@/features/i18n'
 
 /**
  * Bilingual label helper for figures. Diagram text is authored inline rather
- * than in the UI string table — a label only ever appears in one figure, and
+ * than in the UI string table - a label only ever appears in one figure, and
  * keeping both languages at the point of use makes the drawing readable.
  *
  *   const d = useDgText()
@@ -27,7 +27,7 @@ export function useDgText(): (es: string, en: string) => string {
 export const C = {
   /** Default geometry / outlines. */
   line: 'text-ink-400 dark:text-ink-500',
-  /** Strong geometry — the thing the figure is actually about. */
+  /** Strong geometry - the thing the figure is actually about. */
   solid: 'text-ink-700 dark:text-ink-300',
   /** The highlighted concept. */
   accent: 'text-accent-600 dark:text-accent-400',
@@ -35,7 +35,7 @@ export const C = {
   load: 'text-rose-600 dark:text-rose-400',
   /** Supports, constraints, fixed boundaries. */
   fixed: 'text-emerald-600 dark:text-emerald-400',
-  /** Secondary emphasis — results, deformed shapes. */
+  /** Secondary emphasis - results, deformed shapes. */
   warm: 'text-amber-600 dark:text-amber-400',
   /** Muted supporting text. */
   muted: 'text-ink-500 dark:text-ink-400',
@@ -86,7 +86,7 @@ export function Svg({ width, height, children, title, className }: SvgProps) {
 
 /**
  * A line with an arrowhead. `context-stroke` is not universally supported, so
- * the head is drawn explicitly as a small triangle — reliable everywhere and
+ * the head is drawn explicitly as a small triangle - reliable everywhere and
  * it inherits the parent's colour class.
  */
 export function Arrow({
@@ -222,7 +222,7 @@ export function Node({
   )
 }
 
-/** Hatched ground symbol — the standard "fully fixed" support. */
+/** Hatched ground symbol - the standard "fully fixed" support. */
 export function FixedSupport({
   x,
   y,
@@ -262,7 +262,7 @@ export function FixedSupport({
   )
 }
 
-/** Pin support — a triangle on a hatched base. */
+/** Pin support - a triangle on a hatched base. */
 export function PinSupport({ x, y, className = C.fixed }: { x: number; y: number; className?: string }) {
   return (
     <g className={className}>
@@ -278,7 +278,7 @@ export function PinSupport({ x, y, className = C.fixed }: { x: number; y: number
   )
 }
 
-/** Roller support — a triangle on wheels. */
+/** Roller support - a triangle on wheels. */
 export function RollerSupport({ x, y, className = C.fixed }: { x: number; y: number; className?: string }) {
   return (
     <g className={className}>
@@ -329,7 +329,7 @@ export function Axes({
   )
 }
 
-/** Distributed load — a row of small downward arrows under a bar. */
+/** Distributed load - a row of small downward arrows under a bar. */
 export function DistributedLoad({
   x1,
   x2,
@@ -404,7 +404,7 @@ export function Grid({
   )
 }
 
-/** A rounded box with a centred caption — for flow diagrams. */
+/** A rounded box with a centred caption - for flow diagrams. */
 export function Box({
   x,
   y,

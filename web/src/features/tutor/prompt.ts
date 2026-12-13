@@ -7,7 +7,7 @@ import type { RetrievedChunk } from './retrieval'
  * The tutor proxy rejects requests whose system instruction doesn't contain it.
  * That doesn't make the endpoint unabusable, but it does mean anyone wanting to
  * use the shared key as a general-purpose Gemini proxy must carry a system
- * prompt that constrains the model to this course — which removes most of the
+ * prompt that constrains the model to this course - which removes most of the
  * incentive. Combined with per-IP rate limiting, it's proportionate for a
  * classroom deployment.
  *

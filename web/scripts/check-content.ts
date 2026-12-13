@@ -1,7 +1,7 @@
 /**
  * Course content integrity check.
  *
- * The curriculum is large and cross-referenced — lessons link to other lessons,
+ * The curriculum is large and cross-referenced - lessons link to other lessons,
  * exercises point at lessons, equations anchor back into the lesson that
  * derives them, and figures name diagrams that live in a separate registry.
  * TypeScript checks the *shapes*; this checks the *references*, which is where
@@ -57,7 +57,7 @@ const registeredDiagrams = new Set<string>()
 for (const file of readdirSync(diagramDir)) {
   if (!file.endsWith('.tsx') || file === 'Diagram.tsx' || file === 'primitives.tsx') continue
   const src = readFileSync(join(diagramDir, file), 'utf8')
-  // Parse only the registry object literal — scanning the whole file would
+  // Parse only the registry object literal - scanning the whole file would
   // sweep up SVG prop names (x1, y2, cls…) as if they were diagram ids.
   // Registry bodies hold no nested braces, so a non-greedy match is safe.
   const registry = /export const \w+Diagrams\s*:\s*DiagramRegistry\s*=\s*\{([^}]*)\}/.exec(src)
@@ -81,7 +81,7 @@ for (const file of readdirSync(diagramDir)) {
  * word, so a prefix match flags real prose like "Todo esto exige linealidad".
  * A genuine stub is the bare token, optionally with trailing punctuation.
  */
-const PLACEHOLDER = /^(todo|tbd|pendiente|placeholder|xxx|lorem ipsum|\.\.\.)[\s.:;!—-]*$/i
+const PLACEHOLDER = /^(todo|tbd|pendiente|placeholder|xxx|lorem ipsum|\.\.\.)[\s.:;!\u2014-]*$/i
 
 function checkLocalized(
   value: Localized | undefined,
@@ -97,13 +97,13 @@ function checkLocalized(
     } else if (text.trim() === '') {
       if (!opts.allowEmpty) fail(`${where}: empty ${lang} string`)
     } else if (PLACEHOLDER.test(text.trim())) {
-      fail(`${where}: placeholder ${lang} text — "${text.slice(0, 50)}"`)
+      fail(`${where}: placeholder ${lang} text - "${text.slice(0, 50)}"`)
     }
   }
 }
 
 /**
- * A handful of fields are consumed as plain strings — lesson titles become the
+ * A handful of fields are consumed as plain strings - lesson titles become the
  * tutor's page context and search result labels, module titles appear in
  * breadcrumbs. Inline markup there would leak `$\sigma$` into a prompt or a
  * result row, so flag it. Everywhere else now goes through `InlineText`.
@@ -114,7 +114,7 @@ function checkPlain(value: Localized | undefined, where: string) {
   if (!value) return
   for (const lang of ['es', 'en'] as const) {
     if (typeof value[lang] === 'string' && INLINE_MARKUP.test(value[lang])) {
-      fail(`${where}: ${lang} must be plain text — it is rendered unparsed (found inline markup)`)
+      fail(`${where}: ${lang} must be plain text - it is rendered unparsed (found inline markup)`)
     }
   }
 }
@@ -137,7 +137,7 @@ function checkTex(tex: string, where: string) {
     })
   } catch (err) {
     const message = err instanceof Error ? err.message.split('\n')[0] : String(err)
-    fail(`${where}: KaTeX error — ${message}`)
+    fail(`${where}: KaTeX error - ${message}`)
   }
 }
 
@@ -170,7 +170,7 @@ function checkVideo(v: VideoRef, where: string) {
   if (v.start !== undefined && (!Number.isInteger(v.start) || v.start < 0)) {
     fail(`${where}: video start must be a non-negative integer number of seconds`)
   }
-  // The text must stand on its own — a video never carries information alone.
+  // The text must stand on its own - a video never carries information alone.
   checkLocalized(v.summary, `${where} video summary`)
   for (const s of localizedStrings(v.summary)) checkLinks(s, `${where} video summary`)
 }
@@ -329,7 +329,7 @@ modules.forEach((m) => {
     if (!lesson.minutes || lesson.minutes < 1) fail(`${lw}: missing or invalid minutes`)
     if (lesson.objectives.length === 0) warn(`${lw}: no objectives`)
     lesson.objectives.forEach((o, i) => checkLocalized(o, `${lw} objective ${i}`))
-    if (lesson.blocks.length < 5) warn(`${lw}: only ${lesson.blocks.length} blocks — thin lesson`)
+    if (lesson.blocks.length < 5) warn(`${lw}: only ${lesson.blocks.length} blocks - thin lesson`)
 
     lesson.blocks.forEach((block, i) => {
       blockCount++
@@ -483,7 +483,7 @@ resources.forEach((r) => {
   }
   // The library's legal rule: commercial titles are catalogued, never linked.
   if (r.access === 'reference' && r.url) {
-    fail(`${where}: access is "reference" but it has a url — commercial titles must not be linked`)
+    fail(`${where}: access is "reference" but it has a url - commercial titles must not be linked`)
   }
   if ((r.access === 'open' || r.access === 'free-account') && !r.url) {
     fail(`${where}: access is "${r.access}" but there is no url`)
@@ -515,7 +515,7 @@ analysisTypes.forEach((a) => {
   }
 })
 
-// Diagrams that exist but nothing uses — not an error, just dead weight.
+// Diagrams that exist but nothing uses - not an error, just dead weight.
 const usedDiagrams = new Set<string>()
 for (const m of modules) {
   for (const l of m.lessons) {

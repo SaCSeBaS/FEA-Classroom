@@ -20,9 +20,9 @@ import {
 import type { Module } from '@/content/types'
 
 /**
- * `/learn` — the guided course (8 modules) up front, the advanced reference
+ * `/learn` - the guided course (8 modules) up front, the advanced reference
  * (13 modules) underneath as a clearly secondary section.
- * `/learn/:moduleId` — one module: its video, criterion, lessons and practice.
+ * `/learn/:moduleId` - one module: its video, criterion, lessons and practice.
  */
 export default function LearnIndexPage() {
   const { moduleId } = useParams()
@@ -42,7 +42,7 @@ function CourseIndex() {
   const { t, lang } = useI18n()
   const { isLessonDone } = useProgress()
 
-  // The first course module with something left to do — "continue" target.
+  // The first course module with something left to do - "continue" target.
   const current = courseModules.find((m) => m.lessons.some((l) => !isLessonDone(m.id, l.id)))
   const started = courseModules.some((m) => m.lessons.some((l) => isLessonDone(m.id, l.id)))
   const target = current && started ? nextLessonIn(current, isLessonDone).lesson : undefined
@@ -167,7 +167,7 @@ function CourseModuleCard({ module }: { module: Module }) {
               {t(ctaKey)}
               <span className="sr-only">
                 {' '}
-                — {moduleLabel(module, lang)}: {L(nextLesson.title)}
+                - {moduleLabel(module, lang)}: {L(nextLesson.title)}
               </span>
               <Icon name="arrow-right" size={15} />
             </Link>
@@ -292,7 +292,7 @@ function ModulePage({ module }: { module: Module }) {
           {nextLesson && (
             <Link to={lessonHref(module.id, nextLesson.id)} className="btn-primary px-5 py-2.5">
               {t(ctaKey)}
-              <span className="sr-only"> — {L(nextLesson.title)}</span>
+              <span className="sr-only"> - {L(nextLesson.title)}</span>
               <Icon name="arrow-right" size={17} />
             </Link>
           )}

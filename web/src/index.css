@@ -150,7 +150,7 @@
   font-size: 1.1em;
 }
 
-/* KaTeX renders in currentColor, so both themes come for free — but the
+/* KaTeX renders in currentColor, so both themes come for free - but the
    fraction/sqrt rules need the same treatment. */
 .katex .frac-line,
 .katex .overline-line,

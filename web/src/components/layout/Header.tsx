@@ -179,7 +179,7 @@ function MoreMenu() {
         className={[navLinkClass(active), 'inline-flex items-center gap-1'].join(' ')}
       >
         {t('course.nav.more')}
-        <span className="sr-only"> — {t('course.nav.moreLabel')}</span>
+        <span className="sr-only"> - {t('course.nav.moreLabel')}</span>
         <Icon
           name="chevron-down"
           size={15}

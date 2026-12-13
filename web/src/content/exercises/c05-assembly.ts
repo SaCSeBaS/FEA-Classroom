@@ -1,7 +1,7 @@
 import type { Exercise } from '../types'
 
 /**
- * Exercises for course module 5 (`assembly`). Ids are global — prefix them `c5-`.
+ * Exercises for course module 5 (`assembly`). Ids are global - prefix them `c5-`.
  * Every number was computed with exact fractions in Python and re-checked by
  * load balance and by the method of joints. Units: N, mm, MPa.
  */

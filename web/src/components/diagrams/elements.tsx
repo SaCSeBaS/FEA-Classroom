@@ -333,7 +333,7 @@ function ShellElement() {
         w(x)
       </Label>
 
-      {/* normal to the deformed midsurface — Kirchhoff */}
+      {/* normal to the deformed midsurface - Kirchhoff */}
       <line
         x1={324.2}
         y1={98}
@@ -344,7 +344,7 @@ function ShellElement() {
         strokeWidth={1.6}
         strokeDasharray="4 3"
       />
-      {/* the fibre as it actually rotates — Mindlin */}
+      {/* the fibre as it actually rotates - Mindlin */}
       <line
         x1={328.9}
         y1={100.6}
@@ -412,10 +412,10 @@ function ElementOrder() {
       )}
     >
       <Label x={105} y={22} className={C.solid} size={11} bold>
-        {d('Lineal — 4 nodos', 'Linear — 4 nodes')}
+        {d('Lineal - 4 nodos', 'Linear - 4 nodes')}
       </Label>
       <Label x={300} y={22} className={C.solid} size={11} bold>
-        {d('Cuadrático — 8 nodos', 'Quadratic — 8 nodes')}
+        {d('Cuadrático - 8 nodos', 'Quadratic - 8 nodes')}
       </Label>
 
       {/* ---------- geometry ---------- */}
@@ -512,7 +512,7 @@ function ElementOrder() {
         {d('ε lineal: sigue la solución', 'ε linear: tracks the solution')}
       </Label>
       <Label x={202} y={260} className={C.muted} size={9}>
-        {d('3 elementos en los dos casos — la curva gris es la solución exacta', 'three elements in both cases — the grey curve is the exact solution')}
+        {d('3 elementos en los dos casos - la curva gris es la solución exacta', 'three elements in both cases - the grey curve is the exact solution')}
       </Label>
     </Svg>
   )

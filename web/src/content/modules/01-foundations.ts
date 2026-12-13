@@ -48,7 +48,7 @@ export const foundations: Module = {
           kind: 'p',
           text: {
             es: 'Toda la mecánica de sólidos se reduce a una pregunta: **dado un cuerpo, un material, unas cargas y unos apoyos, ¿cómo se deforma y qué esfuerzos aparecen dentro?** La física que responde esa pregunta se conoce desde el siglo XIX. El problema nunca ha sido la física: ha sido la geometría.',
-            en: 'All of solid mechanics reduces to one question: **given a body, a material, some loads and some supports, how does it deform and what stresses appear inside?** The physics that answers this has been known since the nineteenth century. The physics was never the problem — the geometry was.',
+            en: 'All of solid mechanics reduces to one question: **given a body, a material, some loads and some supports, how does it deform and what stresses appear inside?** The physics that answers this has been known since the nineteenth century. The physics was never the problem - the geometry was.',
           },
         },
         {
@@ -113,7 +113,7 @@ export const foundations: Module = {
           tags: ['boundary-conditions', 'elasticity'],
           caption: {
             es: 'Izquierda: condición **esencial** (desplazamiento impuesto, un apoyo). Derecha: condición **natural** (tracción impuesta, una carga).',
-            en: 'Left: an **essential** condition (prescribed displacement — a support). Right: a **natural** condition (prescribed traction — a load).',
+            en: 'Left: an **essential** condition (prescribed displacement - a support). Right: a **natural** condition (prescribed traction - a load).',
           },
           vars: [
             { sym: '\\mathbf{u}', desc: { es: 'Campo de desplazamientos', en: 'Displacement field' }, unit: '\\mathrm{m}' },
@@ -134,8 +134,8 @@ export const foundations: Module = {
           tone: 'key',
           title: { es: 'Esto es todo el juego', en: 'This is the whole game' },
           text: {
-            es: 'Una ecuación de equilibrio en el interior, más condiciones en la frontera. Todo lo demás en este curso — mallas, funciones de forma, matrices de rigidez — existe únicamente para resolver ese par cuando la geometría es demasiado complicada para el lápiz.',
-            en: 'One equilibrium equation in the interior, plus conditions on the boundary. Everything else in this course — meshes, shape functions, stiffness matrices — exists purely to solve that pair when the geometry is too awkward for a pencil.',
+            es: 'Una ecuación de equilibrio en el interior, más condiciones en la frontera. Todo lo demás en este curso - mallas, funciones de forma, matrices de rigidez - existe únicamente para resolver ese par cuando la geometría es demasiado complicada para el lápiz.',
+            en: 'One equilibrium equation in the interior, plus conditions on the boundary. Everything else in this course - meshes, shape functions, stiffness matrices - exists purely to solve that pair when the geometry is too awkward for a pencil.',
           },
         },
 
@@ -183,8 +183,8 @@ export const foundations: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Ahora haz un agujero en esa barra. Añade un chaflán. Hazla de sección variable. Pon dos materiales. **La solución exacta desaparece** — no porque la física cambie, sino porque nadie sabe integrar esa ecuación sobre esa forma.',
-            en: 'Now put a hole in that bar. Add a fillet. Make the section vary. Bond two materials together. **The exact solution disappears** — not because the physics changed, but because nobody can integrate that equation over that shape.',
+            es: 'Ahora haz un agujero en esa barra. Añade un chaflán. Hazla de sección variable. Pon dos materiales. **La solución exacta desaparece** - no porque la física cambie, sino porque nadie sabe integrar esa ecuación sobre esa forma.',
+            en: 'Now put a hole in that bar. Add a fillet. Make the section vary. Bond two materials together. **The exact solution disappears** - not because the physics changed, but because nobody can integrate that equation over that shape.',
           },
         },
         {
@@ -265,7 +265,7 @@ export const foundations: Module = {
                 es: 'Aproxima la *solución* por trozos polinómicos sobre elementos',
                 en: 'Approximates the *solution* piecewise with polynomials over elements',
               },
-              { es: 'Sólidos y estructuras — el tema de este curso', en: 'Solids and structures — this course’s subject' },
+              { es: 'Sólidos y estructuras - el tema de este curso', en: 'Solids and structures - this course’s subject' },
             ],
           ],
         },
@@ -274,7 +274,7 @@ export const foundations: Module = {
           tone: 'note',
           text: {
             es: 'El MEF domina en mecánica de sólidos porque maneja geometrías irregulares y condiciones de frontera complicadas con naturalidad, que es exactamente donde fallan las diferencias finitas.',
-            en: 'FEM dominates solid mechanics because it handles irregular geometry and awkward boundary conditions naturally — exactly where finite differences struggle.',
+            en: 'FEM dominates solid mechanics because it handles irregular geometry and awkward boundary conditions naturally - exactly where finite differences struggle.',
           },
         },
 
@@ -310,7 +310,7 @@ export const foundations: Module = {
         {
           kind: 'callout',
           tone: 'warning',
-          title: { es: 'Basura entra, basura sale — en colores', en: 'Garbage in, garbage out — in colour' },
+          title: { es: 'Basura entra, basura sale - en colores', en: 'Garbage in, garbage out - in colour' },
           text: {
             es: 'La simulación es la única herramienta de ingeniería que hace que un error se vea profesional. Por eso en este curso cada análisis termina con una verificación, no con una imagen.',
             en: 'Simulation is the one engineering tool that makes a mistake look professional. That’s why in this course every analysis ends with a verification, not with a picture.',
@@ -372,8 +372,8 @@ export const foundations: Module = {
             {
               title: { es: 'Dividir el dominio', en: 'Divide the domain' },
               text: {
-                es: 'Se parte el cuerpo en trozos pequeños de forma simple — triángulos, cuadriláteros, tetraedros — llamados **elementos**. Se tocan únicamente en puntos compartidos llamados **nodos**. Al conjunto se le llama **malla**.',
-                en: 'The body is cut into small, simple-shaped pieces — triangles, quads, tetrahedra — called **elements**. They touch only at shared points called **nodes**. The collection is the **mesh**.',
+                es: 'Se parte el cuerpo en trozos pequeños de forma simple - triángulos, cuadriláteros, tetraedros - llamados **elementos**. Se tocan únicamente en puntos compartidos llamados **nodos**. Al conjunto se le llama **malla**.',
+                en: 'The body is cut into small, simple-shaped pieces - triangles, quads, tetrahedra - called **elements**. They touch only at shared points called **nodes**. The collection is the **mesh**.',
               },
             },
             {
@@ -436,8 +436,8 @@ export const foundations: Module = {
             {
               sym: '\\{u\\}',
               desc: {
-                es: 'Vector de desplazamientos nodales — **las incógnitas**',
-                en: 'Vector of nodal displacements — **the unknowns**',
+                es: 'Vector de desplazamientos nodales - **las incógnitas**',
+                en: 'Vector of nodal displacements - **the unknowns**',
               },
               unit: '\\mathrm{m}',
             },
@@ -452,8 +452,8 @@ export const foundations: Module = {
           kind: 'callout',
           tone: 'key',
           text: {
-            es: 'Fíjate en el orden en que se obtiene todo: el solver calcula **desplazamientos** primero. Los esfuerzos — lo que realmente te interesa — se derivan después, diferenciando los desplazamientos. Por eso los esfuerzos siempre son menos precisos que los desplazamientos en una misma malla.',
-            en: 'Notice the order in which things are obtained: the solver computes **displacements** first. Stresses — the thing you actually care about — are derived afterwards by differentiating the displacements. That’s why stresses are always less accurate than displacements on the same mesh.',
+            es: 'Fíjate en el orden en que se obtiene todo: el solver calcula **desplazamientos** primero. Los esfuerzos - lo que realmente te interesa - se derivan después, diferenciando los desplazamientos. Por eso los esfuerzos siempre son menos precisos que los desplazamientos en una misma malla.',
+            en: 'Notice the order in which things are obtained: the solver computes **displacements** first. Stresses - the thing you actually care about - are derived afterwards by differentiating the displacements. That’s why stresses are always less accurate than displacements on the same mesh.',
           },
         },
 
@@ -567,8 +567,8 @@ export const foundations: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Todo análisis, en cualquier software — Ansys, Abaqus, SolidWorks Simulation, Nastran, COMSOL — recorre las mismas tres etapas. Cambia la interfaz, no el método.',
-            en: 'Every analysis, in any software — Ansys, Abaqus, SolidWorks Simulation, Nastran, COMSOL — walks the same three stages. The interface changes; the method doesn’t.',
+            es: 'Todo análisis, en cualquier software - Ansys, Abaqus, SolidWorks Simulation, Nastran, COMSOL - recorre las mismas tres etapas. Cambia la interfaz, no el método.',
+            en: 'Every analysis, in any software - Ansys, Abaqus, SolidWorks Simulation, Nastran, COMSOL - walks the same three stages. The interface changes; the method doesn’t.',
           },
         },
         { kind: 'figure', diagram: 'fea-workflow', caption: {
@@ -690,8 +690,8 @@ export const foundations: Module = {
             {
               title: { es: 'Ahora sí, lee los esfuerzos', en: 'Now, finally, read the stresses' },
               text: {
-                es: 'Y pregúntate siempre si el máximo está en una singularidad — una arista viva o un punto de carga — en cuyo caso **ese número no significa nada** (Módulo 6).',
-                en: 'And always ask whether the maximum sits on a singularity — a sharp edge or a point load — in which case **that number means nothing** (Module 6).',
+                es: 'Y pregúntate siempre si el máximo está en una singularidad - una arista viva o un punto de carga - en cuyo caso **ese número no significa nada** (Módulo 6).',
+                en: 'And always ask whether the maximum sits on a singularity - a sharp edge or a point load - in which case **that number means nothing** (Module 6).',
               },
             },
             {
@@ -768,7 +768,7 @@ export const foundations: Module = {
             [
               { es: 'Sólido 3D', en: '3-D solid' },
               { es: '3', en: '3' },
-              { es: '$u, v, w$ — sin rotaciones', en: '$u, v, w$ — no rotations' },
+              { es: '$u, v, w$ - sin rotaciones', en: '$u, v, w$ - no rotations' },
             ],
             [
               { es: 'Cáscara (*shell*)', en: 'Shell' },
@@ -839,8 +839,8 @@ export const foundations: Module = {
           kind: 'callout',
           tone: 'tip',
           text: {
-            es: 'Antes de mallar fino toda una pieza, pregúntate si puedes idealizarla. Una chapa de 2 mm modelada con cáscaras en vez de sólidos puede pasar de 800 000 GDL a 30 000 — con **mejor** precisión en flexión, no peor. Lo veremos en el Módulo 4.',
-            en: 'Before finely meshing a whole part, ask whether you can idealise it. A 2 mm sheet modelled with shells instead of solids can drop from 800,000 DOF to 30,000 — with **better** bending accuracy, not worse. We’ll see this in Module 4.',
+            es: 'Antes de mallar fino toda una pieza, pregúntate si puedes idealizarla. Una chapa de 2 mm modelada con cáscaras en vez de sólidos puede pasar de 800 000 GDL a 30 000 - con **mejor** precisión en flexión, no peor. Lo veremos en el Módulo 4.',
+            en: 'Before finely meshing a whole part, ask whether you can idealise it. A 2 mm sheet modelled with shells instead of solids can drop from 800,000 DOF to 30,000 - with **better** bending accuracy, not worse. We’ll see this in Module 4.',
           },
         },
         {
@@ -848,8 +848,8 @@ export const foundations: Module = {
           tone: 'note',
           title: { es: 'Movimientos de cuerpo rígido', en: 'Rigid body motions' },
           text: {
-            es: 'Un cuerpo libre en 3D tiene 6 movimientos de cuerpo rígido: 3 traslaciones y 3 rotaciones. En 2D son 3. Tus restricciones deben eliminar **todos** ellos — ni uno menos (matriz singular) ni más de la cuenta (esfuerzos artificiales).',
-            en: 'A free body in 3-D has 6 rigid-body motions: 3 translations and 3 rotations. In 2-D there are 3. Your restraints must remove **all** of them — no fewer (singular matrix) and no more than necessary (artificial stresses).',
+            es: 'Un cuerpo libre en 3D tiene 6 movimientos de cuerpo rígido: 3 traslaciones y 3 rotaciones. En 2D son 3. Tus restricciones deben eliminar **todos** ellos - ni uno menos (matriz singular) ni más de la cuenta (esfuerzos artificiales).',
+            en: 'A free body in 3-D has 6 rigid-body motions: 3 translations and 3 rotations. In 2-D there are 3. Your restraints must remove **all** of them - no fewer (singular matrix) and no more than necessary (artificial stresses).',
           },
         },
       ],
@@ -879,8 +879,8 @@ export const foundations: Module = {
           },
         },
         { kind: 'figure', diagram: 'cae-design-cycle', caption: {
-          es: 'La simulación se sitúa antes del prototipo. Cuanto más tarde se detecta un problema de diseño, más cuesta corregirlo — la regla empírica habitual es un factor de diez por cada etapa.',
-          en: 'Simulation sits before the prototype. The later a design problem is found, the more it costs to fix — the usual rule of thumb is a factor of ten per stage.',
+          es: 'La simulación se sitúa antes del prototipo. Cuanto más tarde se detecta un problema de diseño, más cuesta corregirlo - la regla empírica habitual es un factor de diez por cada etapa.',
+          en: 'Simulation sits before the prototype. The later a design problem is found, the more it costs to fix - the usual rule of thumb is a factor of ten per stage.',
         } },
 
         { kind: 'h', text: { es: 'Las tres herramientas', en: 'The three tools' } },
@@ -935,12 +935,12 @@ export const foundations: Module = {
           kind: 'list',
           items: [
             {
-              es: '**Verificación** — ¿estoy resolviendo *bien* las ecuaciones? Es un asunto matemático: convergencia de malla, calidad de elementos, balance de reacciones. No necesita ningún ensayo.',
-              en: '**Verification** — am I solving the equations *right*? This is a mathematical matter: mesh convergence, element quality, reaction balance. It needs no physical test.',
+              es: '**Verificación** - ¿estoy resolviendo *bien* las ecuaciones? Es un asunto matemático: convergencia de malla, calidad de elementos, balance de reacciones. No necesita ningún ensayo.',
+              en: '**Verification** - am I solving the equations *right*? This is a mathematical matter: mesh convergence, element quality, reaction balance. It needs no physical test.',
             },
             {
-              es: '**Validación** — ¿estoy resolviendo las ecuaciones *correctas*? Es un asunto físico: ¿representa mi modelo la realidad? Solo se responde comparando con un ensayo.',
-              en: '**Validation** — am I solving the *right* equations? This is a physical matter: does my model represent reality? It can only be answered by comparing against a test.',
+              es: '**Validación** - ¿estoy resolviendo las ecuaciones *correctas*? Es un asunto físico: ¿representa mi modelo la realidad? Solo se responde comparando con un ensayo.',
+              en: '**Validation** - am I solving the *right* equations? This is a physical matter: does my model represent reality? It can only be answered by comparing against a test.',
             },
           ],
         },
@@ -973,8 +973,8 @@ export const foundations: Module = {
               en: '**The craft** (Modules 4, 5 and 13): choosing elements, meshing and verifying. This is what separates a credible result from a pretty one.',
             },
             {
-              es: '**Los análisis** (Módulos 6 a 12): estático, modal, no lineal, pandeo, térmico, fatiga y fluidos. Cada uno responde una pregunta distinta — las comparamos todas en [Tipos de análisis](/analysis-types).',
-              en: '**The analyses** (Modules 6 to 12): static, modal, nonlinear, buckling, thermal, fatigue and fluids. Each answers a different question — we compare them all in [Analysis types](/analysis-types).',
+              es: '**Los análisis** (Módulos 6 a 12): estático, modal, no lineal, pandeo, térmico, fatiga y fluidos. Cada uno responde una pregunta distinta - las comparamos todas en [Tipos de análisis](/analysis-types).',
+              en: '**The analyses** (Modules 6 to 12): static, modal, nonlinear, buckling, thermal, fatigue and fluids. Each answers a different question - we compare them all in [Analysis types](/analysis-types).',
             },
           ],
         },

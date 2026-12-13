@@ -1,4 +1,4 @@
-# Render Blueprint — deploys the FEA classroom as two free services.
+# Render Blueprint - deploys the FEA classroom as two free services.
 #
 #   aula-fea-web   Static Site   the classroom itself, served from Render's CDN.
 #                                Always instant, works offline once installed.
@@ -10,7 +10,7 @@
 # Deploy: push this repo to GitHub, then in Render choose
 # "New +" → "Blueprint" and point it at the repo.
 #
-# AFTER the first deploy, two values must be set by hand — they reference each
+# AFTER the first deploy, two values must be set by hand - they reference each
 # other's URLs, which don't exist until the services do:
 #   1. aula-fea-api  → Environment → GEMINI_API_KEY   = your key
 #   2. aula-fea-api  → Environment → ALLOWED_ORIGINS  = https://<web-url>
@@ -67,7 +67,7 @@ services:
       - key: NODE_VERSION
         value: "20"
       - key: GEMINI_API_KEY
-        sync: false # set in the Render dashboard — never commit this
+        sync: false # set in the Render dashboard - never commit this
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
       - key: ALLOWED_ORIGINS

@@ -24,12 +24,12 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png', 'robots.txt'],
       workbox: {
-        // The whole classroom is static — precache it so the course works offline.
+        // The whole classroom is static - precache it so the course works offline.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,json}'],
         // KaTeX fonts + the tutor index push past the 2 MiB default.
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: 'index.html',
-        // The library PDFs under /books/ are deliberately NOT precached — a
+        // The library PDFs under /books/ are deliberately NOT precached - a
         // few of them would dwarf the rest of the app and make the first
         // install painfully slow. They're cached on first open instead, so a
         // student has offline access to what they've actually read.
@@ -54,7 +54,7 @@ export default defineConfig({
         ],
       },
       manifest: {
-        name: 'Aula Virtual — Simulación y Análisis de Elementos Finitos',
+        name: 'Aula Virtual - Simulación y Análisis de Elementos Finitos',
         short_name: 'Aula FEA',
         description:
           'Curso guiado de 8 módulos de simulación y análisis por elementos finitos con SOLIDWORKS Simulation: laboratorio, verificación, evaluación, ejercicios, formulario, biblioteca y tutor con IA.',
@@ -82,7 +82,7 @@ export default defineConfig({
   build: {
     // The course *is* the payload: every lesson (course and reference tracks),
     // equation and exercise is bundled as data so the whole classroom works
-    // offline, which is a core requirement. Splitting it per-module wouldn't help much either —
+    // offline, which is a core requirement. Splitting it per-module wouldn't help much either -
     // search and the AI tutor both index the entire corpus. So rather than
     // chase a smaller first load, we make the big chunks cache well.
     chunkSizeWarningLimit: 2500,
@@ -93,7 +93,7 @@ export default defineConfig({
           if (id.includes('node_modules/minisearch')) return 'search'
           if (id.includes('node_modules/react')) return 'react'
           // Course content changes far more often than app code, and vice
-          // versa — separate chunks mean editing a lesson doesn't invalidate
+          // versa - separate chunks mean editing a lesson doesn't invalidate
           // the framework bundle in students' caches, and vice versa.
           if (id.includes('/src/content/')) return 'course-content'
           if (id.includes('/src/components/diagrams/')) return 'diagrams'

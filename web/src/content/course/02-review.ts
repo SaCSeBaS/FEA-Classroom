@@ -1,7 +1,7 @@
 import type { Module, VideoRef } from '../types'
 
 /**
- * Course module 2 — Fundamentals refresher.
+ * Course module 2 - Fundamentals refresher.
  *
  * Course track (report §03). Keep `track`, `number`, `criterion`, `competencies`
  * and `video` intact; lessons may be rewritten and extended freely.

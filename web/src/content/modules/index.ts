@@ -17,7 +17,7 @@ import { validation } from './13-validation'
 /**
  * The reference track: thirteen in-depth topic modules, in teaching order.
  *
- * `number` on each module must match its position here — the UI trusts this
+ * `number` on each module must match its position here - the UI trusts this
  * array for ordering within the track.
  */
 export const referenceModules: Module[] = [

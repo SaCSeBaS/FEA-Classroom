@@ -122,7 +122,7 @@ export default function ExerciseDetailPage() {
                 {exercise.given.map((g, i) => (
                   <tr key={i} className="border-b border-ink-100 last:border-0 dark:border-ink-800/70">
                     <th scope="row" className="w-px whitespace-nowrap px-4 py-2.5 text-left font-normal">
-                      {g.sym !== '-' ? <InlineMath tex={g.sym} /> : <span className="text-ink-400">—</span>}
+                      {g.sym !== '-' ? <InlineMath tex={g.sym} /> : <span className="text-ink-400">-</span>}
                     </th>
                     <td className="w-px whitespace-nowrap px-2 py-2.5 font-medium text-ink-900 dark:text-ink-100">
                       <InlineMath tex={g.value} />

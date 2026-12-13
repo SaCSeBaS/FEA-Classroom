@@ -15,7 +15,7 @@ export type IssueLevel = 'error' | 'warning' | 'info'
 
 export interface Issue {
   level: IssueLevel
-  /** Stable machine code — the tests assert on these, not on the prose. */
+  /** Stable machine code - the tests assert on these, not on the prose. */
   code: string
   /** Input the issue refers to, so the field can show it inline. */
   field?: string
@@ -38,7 +38,7 @@ export function outcome<R>(issues: Issue[], compute: () => R): Outcome<R> {
 }
 
 // ---------------------------------------------------------------------------
-// Validators — each pushes an `error` issue and returns false when it fails.
+// Validators - each pushes an `error` issue and returns false when it fails.
 // ---------------------------------------------------------------------------
 
 /** A short display name for an input, e.g. `$E$`. */

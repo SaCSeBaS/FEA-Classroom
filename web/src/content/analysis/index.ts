@@ -48,7 +48,7 @@ export const analysisTypes: AnalysisType[] = [
       { es: 'Como primer paso obligatorio antes de cualquier análisis más caro: si el lineal está mal, el no lineal también lo estará', en: 'As the mandatory first step before any costlier analysis: if the linear model is wrong, the nonlinear one will be too' },
     ],
     pitfalls: [
-      { es: 'Las tensiones en una esquina viva no convergen: crecen indefinidamente al refinar la malla. Nunca acotes un diseño con el valor en una singularidad; redondea el radio o lee a una distancia definida.', en: 'Stress at a sharp re-entrant corner never converges — it grows without limit as you refine. Never size a design from a singularity value; model the fillet or read at a defined offset.' },
+      { es: 'Las tensiones en una esquina viva no convergen: crecen indefinidamente al refinar la malla. Nunca acotes un diseño con el valor en una singularidad; redondea el radio o lee a una distancia definida.', en: 'Stress at a sharp re-entrant corner never converges - it grows without limit as you refine. Never size a design from a singularity value; model the fillet or read at a defined offset.' },
       { es: 'El von Mises es un escalar positivo y oculta el signo: una zona a compresión y otra a tracción se ven idénticas. Para fatiga, pandeo o materiales frágiles mira siempre las tensiones principales.', en: 'Von Mises is a positive scalar and hides sign: a compressive region and a tensile one look identical. For fatigue, buckling or brittle materials always look at principal stresses.' },
       { es: 'Un desplazamiento enorme y limpio suele significar que falta una restricción, no que la pieza sea flexible. Comprueba las reacciones: deben sumar exactamente la carga aplicada.', en: 'A huge, clean displacement usually means a missing restraint, not a flexible part. Check the reactions: they must sum exactly to the applied load.' },
       { es: 'Si el resultado supera el límite elástico, el análisis se ha invalidado a sí mismo: ha predicho tensiones que el material nunca podría soportar. Ese resultado no es "conservador", es incorrecto.', en: 'If the result exceeds yield, the analysis has invalidated itself: it predicted stresses the material could never carry. That result is not "conservative", it is wrong.' },
@@ -124,7 +124,7 @@ export const analysisTypes: AnalysisType[] = [
       en: 'Generalised eigenvalue problem',
     },
     inputs: [
-      { es: 'Rigidez (E, ν) y masa (densidad) — nada de cargas', en: 'Stiffness (E, ν) and mass (density) — no loads at all' },
+      { es: 'Rigidez (E, ν) y masa (densidad) - nada de cargas', en: 'Stiffness (E, ν) and mass (density) - no loads at all' },
       { es: 'Apoyos, o ningún apoyo si se busca el caso libre-libre', en: 'Supports, or none at all for the free–free case' },
       { es: 'Número de modos o rango de frecuencias a extraer', en: 'Number of modes or frequency range to extract' },
       { es: 'Masas concentradas de componentes no modelados', en: 'Lumped masses for components not explicitly modelled' },
@@ -146,7 +146,7 @@ export const analysisTypes: AnalysisType[] = [
       { es: 'Como diagnóstico de modelo: un análisis libre-libre debe dar exactamente seis modos a frecuencia casi nula', en: 'As a model check: a free–free run must produce exactly six near-zero modes' },
     ],
     pitfalls: [
-      { es: 'Las amplitudes de una forma modal están normalizadas y no tienen unidades físicas: nunca leas un valor de desplazamiento ni de tensión de un gráfico modal.', en: 'Mode shape magnitudes are normalised and have no physical units — never read a displacement or stress value off a modal plot.' },
+      { es: 'Las amplitudes de una forma modal están normalizadas y no tienen unidades físicas: nunca leas un valor de desplazamiento ni de tensión de un gráfico modal.', en: 'Mode shape magnitudes are normalised and have no physical units - never read a displacement or stress value off a modal plot.' },
       { es: 'Extraer veinte modos no garantiza nada: lo que importa es acumular al menos el 80-90 % de masa modal efectiva en cada dirección de excitación.', en: 'Extracting twenty modes guarantees nothing: what matters is accumulating at least 80–90 % of effective modal mass in every excited direction.' },
       { es: 'Modelar los apoyos como empotramientos perfectos sube artificialmente las frecuencias. Una base real tiene flexibilidad; si no la modelas, el margen frente a resonancia que calculas no existe.', en: 'Modelling supports as perfectly rigid pushes frequencies up artificially. A real foundation is flexible; without it, the resonance margin you compute does not exist.' },
       { es: 'Si aparecen frecuencias muy bajas pero no nulas (del orden de 10⁻³ Hz) con formas de cuerpo rígido, el modelo tiene una parte suelta o un apoyo casi inefectivo.', en: 'Very low but non-zero frequencies (order 10⁻³ Hz) with rigid-body shapes mean a part is floating free or a support is nearly ineffective.' },
@@ -197,7 +197,7 @@ export const analysisTypes: AnalysisType[] = [
       { es: 'Para cuantificar cuánto amplifica realmente una resonancia que el modal sólo ha señalado', en: 'To quantify how much a resonance that modal only flagged actually amplifies' },
     ],
     pitfalls: [
-      { es: 'El pico de resonancia vale aproximadamente 1/(2ζ): con ζ = 0,01 amplificas cincuenta veces y con ζ = 0,02 sólo veinticinco. El amortiguamiento es el parámetro que domina el resultado y casi siempre es el peor conocido — obténlo de un ensayo, no de un valor por defecto.', en: 'The resonant peak is roughly 1/(2ζ): ζ = 0.01 amplifies fifty times, ζ = 0.02 only twenty-five. Damping dominates the answer and is almost always the least known input — get it from test, not from a default.' },
+      { es: 'El pico de resonancia vale aproximadamente 1/(2ζ): con ζ = 0,01 amplificas cincuenta veces y con ζ = 0,02 sólo veinticinco. El amortiguamiento es el parámetro que domina el resultado y casi siempre es el peor conocido - obténlo de un ensayo, no de un valor por defecto.', en: 'The resonant peak is roughly 1/(2ζ): ζ = 0.01 amplifies fifty times, ζ = 0.02 only twenty-five. Damping dominates the answer and is almost always the least known input - get it from test, not from a default.' },
       { es: 'Un barrido con pocos puntos de frecuencia puede saltarse el pico por completo y devolver una respuesta tranquilizadora y falsa. Agrupa puntos alrededor de cada frecuencia natural.', en: 'A coarse frequency sweep can step straight over the peak and return a reassuring, false answer. Cluster points around every natural frequency.' },
       { es: 'Si resuelves por superposición modal, los modos por encima del rango de barrido también contribuyen estáticamente: activa la corrección por modos residuales o incluye modos hasta 1,5-2 veces la frecuencia máxima.', en: 'With modal superposition, modes above the sweep range still contribute statically: enable residual-mode correction, or extract modes up to 1.5–2 times the maximum frequency.' },
       { es: 'La fase importa: dos cargas de la misma amplitud desfasadas 180° pueden cancelarse o duplicarse. Introducir sólo amplitudes es una fuente silenciosa de error.', en: 'Phase matters: two equal-amplitude loads 180° apart can cancel or double. Entering amplitudes only is a silent source of error.' },
@@ -236,7 +236,7 @@ export const analysisTypes: AnalysisType[] = [
       { es: 'Señales listas para conteo rainflow en un cálculo de fatiga', en: 'Signals ready for rainflow counting in a fatigue calculation' },
     ],
     assumptions: [
-      { es: 'El esquema implícito es incondicionalmente estable (Newmark con γ=1/2, β=1/4), pero estable no es sinónimo de preciso', en: 'The implicit scheme is unconditionally stable (Newmark with γ=1/2, β=1/4) — but stable is not the same as accurate' },
+      { es: 'El esquema implícito es incondicionalmente estable (Newmark con γ=1/2, β=1/4), pero estable no es sinónimo de preciso', en: 'The implicit scheme is unconditionally stable (Newmark with γ=1/2, β=1/4) - but stable is not the same as accurate' },
       { es: 'El paso de tiempo resuelve la frecuencia más alta que realmente interesa, no todas las del modelo', en: 'The time step resolves the highest frequency of genuine interest, not every frequency in the model' },
       { es: 'Se factoriza y resuelve un sistema de ecuaciones completo en cada paso', en: 'A full system of equations is factorised and solved at every step' },
     ],
@@ -348,7 +348,7 @@ export const analysisTypes: AnalysisType[] = [
       { es: 'Carga de oleaje, ráfagas de viento y rugosidad de calzada', en: 'Wave loading, wind gusts and road roughness' },
     ],
     pitfalls: [
-      { es: 'Los resultados RMS son valores 1σ: la tensión se supera el 32 % del tiempo. Para dimensionar hay que usar 3σ (que se supera el 0,27 % del tiempo), y 3σ no es el máximo absoluto.', en: 'RMS results are 1σ values: the stress is exceeded 32 % of the time. Sizing requires 3σ (exceeded 0.27 % of the time) — and 3σ is still not an absolute maximum.' },
+      { es: 'Los resultados RMS son valores 1σ: la tensión se supera el 32 % del tiempo. Para dimensionar hay que usar 3σ (que se supera el 0,27 % del tiempo), y 3σ no es el máximo absoluto.', en: 'RMS results are 1σ values: the stress is exceeded 32 % of the time. Sizing requires 3σ (exceeded 0.27 % of the time) - and 3σ is still not an absolute maximum.' },
       { es: 'Las tensiones RMS son siempre positivas y han perdido el signo y la fase; no puedes combinarlas sumándolas entre direcciones. Usa la regla SRSS o la combinación que marque la norma.', en: 'RMS stresses are always positive and have lost sign and phase; you cannot add them across directions. Use SRSS or whatever combination rule the standard dictates.' },
       { es: 'Si la base modal no llega hasta la frecuencia máxima de la PSD, estás descartando energía real de la excitación. Extrae modos hasta al menos 1,5 veces esa frecuencia.', en: 'If the modal basis stops below the top of the PSD range, you are discarding real excitation energy. Extract modes to at least 1.5 times that frequency.' },
       { es: 'Una PSD de entrada mal convertida (g²/Hz frente a (m/s²)²/Hz) escala el resultado por un factor 96: comprueba siempre las unidades del espectro antes de creerte nada.', en: 'A mis-converted input PSD (g²/Hz versus (m/s²)²/Hz) scales the answer by a factor of 96: always check spectrum units before believing anything.' },
@@ -635,7 +635,7 @@ export const analysisTypes: AnalysisType[] = [
       { es: 'Diagrama de Haigh con el punto de operación de cada ciclo', en: 'Haigh diagram with the operating point of each cycle' },
     ],
     assumptions: [
-      { es: 'El daño se acumula linealmente y es independiente del orden de los bloques (que es justamente lo que falla en la realidad)', en: 'Damage accumulates linearly and is independent of block order — which is precisely what reality violates' },
+      { es: 'El daño se acumula linealmente y es independiente del orden de los bloques (que es justamente lo que falla en la realidad)', en: 'Damage accumulates linearly and is independent of block order - which is precisely what reality violates' },
       { es: 'La curva S-N del ensayo de probeta se transfiere al componente mediante factores de corrección', en: 'The specimen S–N curve transfers to the component through correction factors' },
       { es: 'Se analiza la iniciación de la grieta; la propagación es un análisis distinto (mecánica de la fractura)', en: 'This covers crack initiation; propagation is a separate analysis (fracture mechanics)' },
     ],

@@ -7,7 +7,7 @@ const COMBINING_MARKS = new RegExp('[\\u0300-\\u036f]', 'g')
 
 /**
  * Turns a heading into a URL-safe anchor id. Decomposing first means `Mallado`
- * and `Análisis` both reduce cleanly — accents are stripped rather than turned
+ * and `Análisis` both reduce cleanly - accents are stripped rather than turned
  * into separator dashes.
  */
 export function slugify(text: string): string {

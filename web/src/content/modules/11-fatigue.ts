@@ -132,16 +132,16 @@ export const fatigue: Module = {
         {
           kind: 'p',
           text: {
-            es: 'August Wöhler, hacia 1860, ensayó ejes de ferrocarril a amplitud constante hasta la rotura y graficó amplitud frente a número de ciclos. El resultado — la curva S-N o de Wöhler — sigue siendo la base del diseño a fatiga 165 años después.',
-            en: 'August Wöhler, around 1860, tested railway axles at constant amplitude to failure and plotted amplitude against number of cycles. The result — the S-N or Wöhler curve — is still the basis of fatigue design 165 years later.',
+            es: 'August Wöhler, hacia 1860, ensayó ejes de ferrocarril a amplitud constante hasta la rotura y graficó amplitud frente a número de ciclos. El resultado - la curva S-N o de Wöhler - sigue siendo la base del diseño a fatiga 165 años después.',
+            en: 'August Wöhler, around 1860, tested railway axles at constant amplitude to failure and plotted amplitude against number of cycles. The result - the S-N or Wöhler curve - is still the basis of fatigue design 165 years later.',
           },
         },
         {
           kind: 'figure',
           diagram: 'sn-curve',
           caption: {
-            es: 'Curva S-N en ejes logarítmicos. El acero presenta una rodilla hacia $10^6$–$10^7$ ciclos y se vuelve horizontal: ése es el límite de fatiga. El aluminio no tiene rodilla — la curva sigue bajando indefinidamente.',
-            en: 'An S-N curve on logarithmic axes. Steel shows a knee around $10^6$–$10^7$ cycles and goes flat: that is the endurance limit. Aluminium has no knee — the curve keeps falling indefinitely.',
+            es: 'Curva S-N en ejes logarítmicos. El acero presenta una rodilla hacia $10^6$–$10^7$ ciclos y se vuelve horizontal: ése es el límite de fatiga. El aluminio no tiene rodilla - la curva sigue bajando indefinidamente.',
+            en: 'An S-N curve on logarithmic axes. Steel shows a knee around $10^6$–$10^7$ cycles and goes flat: that is the endurance limit. Aluminium has no knee - the curve keeps falling indefinitely.',
           },
         },
         {
@@ -172,8 +172,8 @@ export const fatigue: Module = {
           tone: 'tip',
           title: { es: 'La consecuencia de diseño más útil del módulo', en: 'The module’s most useful design consequence' },
           text: {
-            es: 'Como la vida va con la potencia doce del esfuerzo, **las mejoras pequeñas en el esfuerzo dan mejoras enormes en vida**. Agrandar un radio de acuerdo para pasar de $K_t = 2.5$ a $K_t = 2.0$ — veinte minutos de trabajo en el CAD — puede multiplicar la vida por diez. Ningún cambio de material te da eso.',
-            en: 'Because life goes as the twelfth power of stress, **small stress improvements give enormous life improvements**. Enlarging a fillet to drop from $K_t = 2.5$ to $K_t = 2.0$ — twenty minutes of CAD — can multiply life by ten. No material change gives you that.',
+            es: 'Como la vida va con la potencia doce del esfuerzo, **las mejoras pequeñas en el esfuerzo dan mejoras enormes en vida**. Agrandar un radio de acuerdo para pasar de $K_t = 2.5$ a $K_t = 2.0$ - veinte minutos de trabajo en el CAD - puede multiplicar la vida por diez. Ningún cambio de material te da eso.',
+            en: 'Because life goes as the twelfth power of stress, **small stress improvements give enormous life improvements**. Enlarging a fillet to drop from $K_t = 2.5$ to $K_t = 2.0$ - twenty minutes of CAD - can multiply life by ten. No material change gives you that.',
           },
         },
 
@@ -291,15 +291,15 @@ export const fatigue: Module = {
           tone: 'tip',
           title: { es: 'Qué te da el MEF y qué tienes que poner tú', en: 'What FEM gives you and what you must supply' },
           text: {
-            es: 'El análisis por elementos finitos te da **una sola cosa** para fatiga: el campo de esfuerzos, es decir $\\sigma_a$ y $\\sigma_m$ en cada punto, idealmente ya con la concentración geométrica resuelta por la malla. Todo lo demás — la curva S-N, el acabado, el tamaño, la fiabilidad, el espectro de carga — lo pones tú. Un módulo de fatiga de un software comercial es, esencialmente, una hoja de cálculo muy ordenada aplicada punto a punto sobre el resultado estructural.',
-            en: 'Finite element analysis gives you **one thing** for fatigue: the stress field, i.e. $\\sigma_a$ and $\\sigma_m$ at every point, ideally with the geometric concentration already resolved by the mesh. Everything else — the S-N curve, the finish, the size, the reliability, the load spectrum — is on you. A commercial fatigue module is, essentially, a very tidy spreadsheet applied point by point to the structural result.',
+            es: 'El análisis por elementos finitos te da **una sola cosa** para fatiga: el campo de esfuerzos, es decir $\\sigma_a$ y $\\sigma_m$ en cada punto, idealmente ya con la concentración geométrica resuelta por la malla. Todo lo demás - la curva S-N, el acabado, el tamaño, la fiabilidad, el espectro de carga - lo pones tú. Un módulo de fatiga de un software comercial es, esencialmente, una hoja de cálculo muy ordenada aplicada punto a punto sobre el resultado estructural.',
+            en: 'Finite element analysis gives you **one thing** for fatigue: the stress field, i.e. $\\sigma_a$ and $\\sigma_m$ at every point, ideally with the geometric concentration already resolved by the mesh. Everything else - the S-N curve, the finish, the size, the reliability, the load spectrum - is on you. A commercial fatigue module is, essentially, a very tidy spreadsheet applied point by point to the structural result.',
           },
         },
         {
           kind: 'p',
           text: {
-            es: 'Todo lo anterior supone que la pieza permanece elástica en todo momento. Cuando el esfuerzo local supera la fluencia — lo que ocurre en cualquier entalle con carga apreciable — hace falta otro enfoque: [esfuerzo-vida frente a deformación-vida](/learn/fatigue/stress-life-strain-life).',
-            en: 'All of the above assumes the part stays elastic throughout. When local stress exceeds yield — which it does at any notch under appreciable load — another approach is needed: [stress-life versus strain-life](/learn/fatigue/stress-life-strain-life).',
+            es: 'Todo lo anterior supone que la pieza permanece elástica en todo momento. Cuando el esfuerzo local supera la fluencia - lo que ocurre en cualquier entalle con carga apreciable - hace falta otro enfoque: [esfuerzo-vida frente a deformación-vida](/learn/fatigue/stress-life-strain-life).',
+            en: 'All of the above assumes the part stays elastic throughout. When local stress exceeds yield - which it does at any notch under appreciable load - another approach is needed: [stress-life versus strain-life](/learn/fatigue/stress-life-strain-life).',
           },
         },
       ],
@@ -326,8 +326,8 @@ export const fatigue: Module = {
         {
           kind: 'p',
           text: {
-            es: 'El enfoque **esfuerzo-vida** de la sesión anterior tiene una hipótesis oculta que conviene hacer explícita: supone que el material permanece elástico. Es razonable cuando la vida supera unos $10^4$–$10^5$ ciclos, porque para durar tanto la amplitud debe ser pequeña. Pero por debajo de ahí, el material plastifica en cada ciclo, y una curva basada en esfuerzos deja de tener sentido físico — porque en régimen plástico el esfuerzo apenas cambia mientras la deformación se dispara.',
-            en: 'The **stress-life** approach from the previous session has a hidden assumption worth making explicit: it assumes the material stays elastic. That is reasonable when life exceeds some $10^4$–$10^5$ cycles, because surviving that long requires a small amplitude. Below that, the material yields every cycle, and a stress-based curve stops making physical sense — because in the plastic regime stress barely changes while strain runs away.',
+            es: 'El enfoque **esfuerzo-vida** de la sesión anterior tiene una hipótesis oculta que conviene hacer explícita: supone que el material permanece elástico. Es razonable cuando la vida supera unos $10^4$–$10^5$ ciclos, porque para durar tanto la amplitud debe ser pequeña. Pero por debajo de ahí, el material plastifica en cada ciclo, y una curva basada en esfuerzos deja de tener sentido físico - porque en régimen plástico el esfuerzo apenas cambia mientras la deformación se dispara.',
+            en: 'The **stress-life** approach from the previous session has a hidden assumption worth making explicit: it assumes the material stays elastic. That is reasonable when life exceeds some $10^4$–$10^5$ cycles, because surviving that long requires a small amplitude. Below that, the material yields every cycle, and a stress-based curve stops making physical sense - because in the plastic regime stress barely changes while strain runs away.',
           },
         },
         {
@@ -417,8 +417,8 @@ export const fatigue: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Aquí está el nudo práctico. Tu análisis de elementos finitos es **lineal elástico**: en el fondo de un entalle te devuelve, pongamos, 450 MPa, cuando el límite elástico del material son 380 MPa. Ese 450 no existe físicamente — el material habrá plastificado localmente y habrá redistribuido. La pregunta es: ¿cuáles son el esfuerzo y la deformación **reales** en ese punto?',
-            en: 'Here is the practical knot. Your finite element analysis is **linear elastic**: at a notch root it hands you, say, 450 MPa, when the material’s yield is 380 MPa. That 450 does not physically exist — the material will have yielded locally and redistributed. The question is: what are the **real** stress and strain at that point?',
+            es: 'Aquí está el nudo práctico. Tu análisis de elementos finitos es **lineal elástico**: en el fondo de un entalle te devuelve, pongamos, 450 MPa, cuando el límite elástico del material son 380 MPa. Ese 450 no existe físicamente - el material habrá plastificado localmente y habrá redistribuido. La pregunta es: ¿cuáles son el esfuerzo y la deformación **reales** en ese punto?',
+            en: 'Here is the practical knot. Your finite element analysis is **linear elastic**: at a notch root it hands you, say, 450 MPa, when the material’s yield is 380 MPa. That 450 does not physically exist - the material will have yielded locally and redistributed. The question is: what are the **real** stress and strain at that point?',
           },
         },
         {
@@ -458,8 +458,8 @@ export const fatigue: Module = {
           tex: '\\varepsilon_a = \\frac{\\sigma_a}{E} + \\left(\\frac{\\sigma_a}{K^{\\prime}}\\right)^{1/n^{\\prime}}',
           tags: ['fatigue', 'plasticity', 'material', 'cyclic'],
           caption: {
-            es: 'Primer término elástico, segundo plástico. $n^{\\prime}$ ronda 0.15–0.25 en metales. **Aviso:** usar la curva monótona en lugar de la cíclica es un error habitual y puede equivocar la vida por un orden de magnitud — un acero recocido se *endurece* cíclicamente, y uno muy trabajado en frío se *ablanda*.',
-            en: 'First term elastic, second plastic. $n^{\\prime}$ is around 0.15–0.25 in metals. **Warning:** using the monotonic curve instead of the cyclic one is a common error and can be an order of magnitude off in life — an annealed steel cyclically *hardens*, and a heavily cold-worked one *softens*.',
+            es: 'Primer término elástico, segundo plástico. $n^{\\prime}$ ronda 0.15–0.25 en metales. **Aviso:** usar la curva monótona en lugar de la cíclica es un error habitual y puede equivocar la vida por un orden de magnitud - un acero recocido se *endurece* cíclicamente, y uno muy trabajado en frío se *ablanda*.',
+            en: 'First term elastic, second plastic. $n^{\\prime}$ is around 0.15–0.25 in metals. **Warning:** using the monotonic curve instead of the cyclic one is a common error and can be an order of magnitude off in life - an annealed steel cyclically *hardens*, and a heavily cold-worked one *softens*.',
           },
           vars: [
             { sym: 'K^{\\prime}', desc: { es: 'Coeficiente de resistencia cíclica', en: 'Cyclic strength coefficient' }, unit: '\\mathrm{Pa}' },
@@ -515,8 +515,8 @@ export const fatigue: Module = {
           tex: 'K_f = 1 + q\\,(K_t - 1), \\qquad q = \\frac{1}{1 + \\sqrt{a}/\\sqrt{r}}',
           tags: ['fatigue', 'notch', 'design'],
           caption: {
-            es: '$q$ es la **sensibilidad al entalle**, entre 0 (el entalle no afecta nada) y 1 (afecta exactamente lo que dice $K_t$). Los materiales dúctiles y de grano grueso tienen $q$ bajo; los de alta resistencia, $q$ cercano a 1 — otro motivo por el que el acero duro no siempre gana.',
-            en: '$q$ is the **notch sensitivity**, between 0 (the notch does nothing) and 1 (it does exactly what $K_t$ says). Ductile, coarse-grained materials have low $q$; high-strength ones have $q$ near 1 — another reason hard steel does not always win.',
+            es: '$q$ es la **sensibilidad al entalle**, entre 0 (el entalle no afecta nada) y 1 (afecta exactamente lo que dice $K_t$). Los materiales dúctiles y de grano grueso tienen $q$ bajo; los de alta resistencia, $q$ cercano a 1 - otro motivo por el que el acero duro no siempre gana.',
+            en: '$q$ is the **notch sensitivity**, between 0 (the notch does nothing) and 1 (it does exactly what $K_t$ says). Ductile, coarse-grained materials have low $q$; high-strength ones have $q$ near 1 - another reason hard steel does not always win.',
           },
           vars: [
             { sym: 'K_f', desc: { es: 'Factor efectivo de concentración a fatiga', en: 'Effective fatigue concentration factor' }, unit: '-' },
@@ -528,15 +528,15 @@ export const fatigue: Module = {
         {
           kind: 'p',
           text: {
-            es: 'El efecto se nota sobre todo en **entalles pequeños**: cuanto menor es el radio $r$, menor es $q$ y más se aleja $K_f$ de $K_t$. En el límite de un radio nulo, $q \\to 0$ y $K_f \\to 1$ — lo cual es coherente con el hecho de que una grieta ya existente no se analiza con factores de concentración sino con mecánica de fractura.',
-            en: 'The effect shows up most in **small notches**: the smaller the radius $r$, the lower $q$ and the further $K_f$ departs from $K_t$. In the zero-radius limit, $q \\to 0$ and $K_f \\to 1$ — consistent with the fact that an existing crack is not analysed with concentration factors but with fracture mechanics.',
+            es: 'El efecto se nota sobre todo en **entalles pequeños**: cuanto menor es el radio $r$, menor es $q$ y más se aleja $K_f$ de $K_t$. En el límite de un radio nulo, $q \\to 0$ y $K_f \\to 1$ - lo cual es coherente con el hecho de que una grieta ya existente no se analiza con factores de concentración sino con mecánica de fractura.',
+            en: 'The effect shows up most in **small notches**: the smaller the radius $r$, the lower $q$ and the further $K_f$ departs from $K_t$. In the zero-radius limit, $q \\to 0$ and $K_f \\to 1$ - consistent with the fact that an existing crack is not analysed with concentration factors but with fracture mechanics.',
           },
         },
         {
           kind: 'p',
           text: {
-            es: 'En diseño, $K_f$ se aplica **dividiendo el límite de fatiga** en lugar de multiplicando el esfuerzo — las dos cosas son equivalentes matemáticamente, pero la primera deja claro que el entalle degrada la resistencia de la pieza, no la carga que recibe:',
-            en: 'In design, $K_f$ is applied by **dividing the endurance limit** rather than by multiplying the stress — mathematically equivalent, but the first makes clear that the notch degrades the part’s strength, not the load it receives:',
+            es: 'En diseño, $K_f$ se aplica **dividiendo el límite de fatiga** en lugar de multiplicando el esfuerzo - las dos cosas son equivalentes matemáticamente, pero la primera deja claro que el entalle degrada la resistencia de la pieza, no la carga que recibe:',
+            en: 'In design, $K_f$ is applied by **dividing the endurance limit** rather than by multiplying the stress - mathematically equivalent, but the first makes clear that the notch degrades the part’s strength, not the load it receives:',
           },
         },
         {
@@ -564,8 +564,8 @@ export const fatigue: Module = {
           tone: 'key',
           title: { es: 'Por qué esto importa tanto', en: 'Why this matters so much' },
           text: {
-            es: 'Usar directamente el esfuerzo elástico del MEF en una curva S-N cuando hay plastificación local puede subestimar la vida en un **factor de 20 o 30**. No es un error de seguridad — es conservador — pero es un error caro: te lleva a sobredimensionar piezas que estaban bien. Y en problemas de bajo número de ciclos, como los arranques térmicos del [Módulo 10](/learn/thermal/thermal-structural-coupling), el enfoque de deformación-vida no es una mejora opcional: es el único válido.',
-            en: 'Feeding the elastic FEM stress straight into an S-N curve when local yielding occurs can underpredict life by a **factor of 20 or 30**. It is not a safety error — it is conservative — but it is an expensive one: it leads you to oversize parts that were fine. And in low-cycle problems like the thermal start-ups of [Module 10](/learn/thermal/thermal-structural-coupling), strain-life is not an optional improvement: it is the only valid approach.',
+            es: 'Usar directamente el esfuerzo elástico del MEF en una curva S-N cuando hay plastificación local puede subestimar la vida en un **factor de 20 o 30**. No es un error de seguridad - es conservador - pero es un error caro: te lleva a sobredimensionar piezas que estaban bien. Y en problemas de bajo número de ciclos, como los arranques térmicos del [Módulo 10](/learn/thermal/thermal-structural-coupling), el enfoque de deformación-vida no es una mejora opcional: es el único válido.',
+            en: 'Feeding the elastic FEM stress straight into an S-N curve when local yielding occurs can underpredict life by a **factor of 20 or 30**. It is not a safety error - it is conservative - but it is an expensive one: it leads you to oversize parts that were fine. And in low-cycle problems like the thermal start-ups of [Module 10](/learn/thermal/thermal-structural-coupling), strain-life is not an optional improvement: it is the only valid approach.',
           },
         },
         {
@@ -661,8 +661,8 @@ export const fatigue: Module = {
             {
               title: { es: 'Entrar en la curva S-N', en: 'Enter the S-N curve' },
               text: {
-                es: 'Para cada bloque se lee $N_i$. Los bloques por debajo del límite de fatiga dan $N_i = \\infty$ y, formalmente, daño cero — con la salvedad que discutimos más abajo.',
-                en: 'For each block, read off $N_i$. Blocks below the endurance limit give $N_i = \\infty$ and, formally, zero damage — with the caveat discussed below.',
+                es: 'Para cada bloque se lee $N_i$. Los bloques por debajo del límite de fatiga dan $N_i = \\infty$ y, formalmente, daño cero - con la salvedad que discutimos más abajo.',
+                en: 'For each block, read off $N_i$. Blocks below the endurance limit give $N_i = \\infty$ and, formally, zero damage - with the caveat discussed below.',
               },
               tex: 'N_i = \\left(\\frac{\\sigma_{ar,i}}{a}\\right)^{1/b}',
             },
@@ -752,8 +752,8 @@ export const fatigue: Module = {
               en: 'It correctly captures **nested cycles**: a large excursion containing small oscillations counts as one large cycle *plus* the small ones, not as many medium ones.',
             },
             {
-              es: 'Métodos más ingenuos — contar cruces por cero, contar picos — **sobreestiman o subestiman gravemente** el daño. No los uses.',
-              en: 'Naive methods — counting zero crossings, counting peaks — **badly over- or underestimate** the damage. Do not use them.',
+              es: 'Métodos más ingenuos - contar cruces por cero, contar picos - **sobreestiman o subestiman gravemente** el daño. No los uses.',
+              en: 'Naive methods - counting zero crossings, counting peaks - **badly over- or underestimate** the damage. Do not use them.',
             },
             {
               es: 'En problemas multiaxiales hay un paso previo: reducir el estado tensional a un escalar con un criterio de plano crítico. Ahí empieza otra disciplina entera.',
@@ -774,8 +774,8 @@ export const fatigue: Module = {
             '    100         3     18    290   2140   3180    410\n' +
             '     50        44    260   4120  18600  21400   2900',
           caption: {
-            es: 'Una matriz rainflow real: casi todos los ciclos se concentran abajo a la izquierda, donde no hacen daño, mientras que las quince cuentas de la esquina superior derecha — amplitud alta **y** media de tracción — se llevan buena parte de la vida.',
-            en: 'A real rainflow matrix: nearly all the cycles crowd into the bottom left, where they do no damage, while the fifteen counts in the top right corner — high amplitude **and** tensile mean — consume much of the life.',
+            es: 'Una matriz rainflow real: casi todos los ciclos se concentran abajo a la izquierda, donde no hacen daño, mientras que las quince cuentas de la esquina superior derecha - amplitud alta **y** media de tracción - se llevan buena parte de la vida.',
+            en: 'A real rainflow matrix: nearly all the cycles crowd into the bottom left, where they do no damage, while the fifteen counts in the top right corner - high amplitude **and** tensile mean - consume much of the life.',
           },
         },
         {
@@ -863,8 +863,8 @@ export const fatigue: Module = {
           tex: '\\sigma_{\\mathrm{eq}} = \\left[\\frac{\\sum_i n_i\\,\\sigma_i^{\\,k}}{\\sum_i n_i}\\right]^{1/k}, \\qquad k = -\\frac{1}{b} \\approx 12\\ \\text{(aceros)}',
           tags: ['fatigue', 'damage', 'spectrum', 'testing'],
           caption: {
-            es: 'Una media ponderada **a la potencia doce**. Con un exponente tan alto, $\\sigma_{\\mathrm{eq}}$ queda muy cerca de la amplitud máxima del espectro y casi no se entera de los ciclos pequeños — que es exactamente el comportamiento físico que queríamos reproducir.',
-            en: 'A weighted mean **to the twelfth power**. With such a high exponent, $\\sigma_{\\mathrm{eq}}$ sits very close to the spectrum’s peak amplitude and barely notices the small cycles — which is exactly the physical behaviour we wanted to reproduce.',
+            es: 'Una media ponderada **a la potencia doce**. Con un exponente tan alto, $\\sigma_{\\mathrm{eq}}$ queda muy cerca de la amplitud máxima del espectro y casi no se entera de los ciclos pequeños - que es exactamente el comportamiento físico que queríamos reproducir.',
+            en: 'A weighted mean **to the twelfth power**. With such a high exponent, $\\sigma_{\\mathrm{eq}}$ sits very close to the spectrum’s peak amplitude and barely notices the small cycles - which is exactly the physical behaviour we wanted to reproduce.',
           },
           vars: [
             { sym: '\\sigma_{\\mathrm{eq}}', desc: { es: 'Amplitud constante de daño equivalente', en: 'Damage-equivalent constant amplitude' }, unit: '\\mathrm{Pa}' },
@@ -1031,7 +1031,7 @@ export const fatigue: Module = {
           title: { es: 'La comprobación de fluencia no es opcional', en: 'The yield check is not optional' },
           text: {
             es: 'Goodman y Gerber permiten combinaciones con $\\sigma_a + \\sigma_m > S_y$, es decir, piezas que plastifican en el primer ciclo y luego, formalmente, «cumplen fatiga». Hay que añadir **siempre** la línea de Langer: $n_y = S_y/(\\sigma_a+\\sigma_m)$. El factor de seguridad real de la pieza es el **menor** de los dos.',
-            en: 'Goodman and Gerber allow combinations with $\\sigma_a + \\sigma_m > S_y$ — that is, parts that yield on the first cycle and then, formally, “pass fatigue”. You must **always** add the Langer line: $n_y = S_y/(\\sigma_a+\\sigma_m)$. The part’s real safety factor is the **smaller** of the two.',
+            en: 'Goodman and Gerber allow combinations with $\\sigma_a + \\sigma_m > S_y$ - that is, parts that yield on the first cycle and then, formally, “pass fatigue”. You must **always** add the Langer line: $n_y = S_y/(\\sigma_a+\\sigma_m)$. The part’s real safety factor is the **smaller** of the two.',
           },
         },
 
@@ -1085,8 +1085,8 @@ export const fatigue: Module = {
             {
               title: { es: 'Dos casos de carga, no uno', en: 'Two load cases, not one' },
               text: {
-                es: 'Se resuelven los estados correspondientes a la carga máxima y a la mínima. La amplitud y la media se obtienen después, componente a componente del tensor — nunca a partir de un único análisis escalado.',
-                en: 'The states for peak and trough load are solved. Amplitude and mean are obtained afterwards, component by component of the tensor — never from a single scaled analysis.',
+                es: 'Se resuelven los estados correspondientes a la carga máxima y a la mínima. La amplitud y la media se obtienen después, componente a componente del tensor - nunca a partir de un único análisis escalado.',
+                en: 'The states for peak and trough load are solved. Amplitude and mean are obtained afterwards, component by component of the tensor - never from a single scaled analysis.',
               },
               tex: '\\{\\sigma_a\\} = \\tfrac{1}{2}\\left(\\{\\sigma_{\\max}\\}-\\{\\sigma_{\\min}\\}\\right), \\qquad \\{\\sigma_m\\} = \\tfrac{1}{2}\\left(\\{\\sigma_{\\max}\\}+\\{\\sigma_{\\min}\\}\\right)',
             },
@@ -1118,15 +1118,15 @@ export const fatigue: Module = {
           tone: 'warning',
           title: { es: 'El von Mises no tiene signo', en: 'Von Mises has no sign' },
           text: {
-            es: 'Si reduces el esfuerzo medio con von Mises, pierdes la distinción entre tracción y compresión — y esa distinción **es** todo el efecto que intentas capturar. Una media de $-150$ MPa y otra de $+150$ MPa darían el mismo von Mises y el mismo resultado de fatiga, cuando la primera alarga la vida y la segunda la acorta. Usa von Mises con signo (el del primer invariante), o directamente el esfuerzo hidrostático.',
-            en: 'If you reduce the mean stress with von Mises, you lose the tension-compression distinction — and that distinction **is** the whole effect you are trying to capture. A mean of $-150$ MPa and one of $+150$ MPa would give the same von Mises and the same fatigue result, when the first extends life and the second shortens it. Use signed von Mises (signed by the first invariant), or the hydrostatic stress directly.',
+            es: 'Si reduces el esfuerzo medio con von Mises, pierdes la distinción entre tracción y compresión - y esa distinción **es** todo el efecto que intentas capturar. Una media de $-150$ MPa y otra de $+150$ MPa darían el mismo von Mises y el mismo resultado de fatiga, cuando la primera alarga la vida y la segunda la acorta. Usa von Mises con signo (el del primer invariante), o directamente el esfuerzo hidrostático.',
+            en: 'If you reduce the mean stress with von Mises, you lose the tension-compression distinction - and that distinction **is** the whole effect you are trying to capture. A mean of $-150$ MPa and one of $+150$ MPa would give the same von Mises and the same fatigue result, when the first extends life and the second shortens it. Use signed von Mises (signed by the first invariant), or the hydrostatic stress directly.',
           },
         },
         {
           kind: 'p',
           text: {
-            es: 'Cuando el estado es multiaxial **y las direcciones principales giran durante el ciclo** — un eje con flexión y torsión simultáneas desfasadas, por ejemplo — ninguna reducción escalar funciona. Entonces hay que ir a métodos de **plano crítico**: se barren todos los planos posibles en cada punto, se calcula el daño en cada uno y se queda el peor. Es caro y es lo correcto.',
-            en: 'When the state is multiaxial **and the principal directions rotate during the cycle** — a shaft with simultaneous out-of-phase bending and torsion, say — no scalar reduction works. You must then go to **critical plane** methods: every possible plane at each point is swept, damage computed on each, and the worst kept. It is expensive and it is correct.',
+            es: 'Cuando el estado es multiaxial **y las direcciones principales giran durante el ciclo** - un eje con flexión y torsión simultáneas desfasadas, por ejemplo - ninguna reducción escalar funciona. Entonces hay que ir a métodos de **plano crítico**: se barren todos los planos posibles en cada punto, se calcula el daño en cada uno y se queda el peor. Es caro y es lo correcto.',
+            en: 'When the state is multiaxial **and the principal directions rotate during the cycle** - a shaft with simultaneous out-of-phase bending and torsion, say - no scalar reduction works. You must then go to **critical plane** methods: every possible plane at each point is swept, damage computed on each, and the worst kept. It is expensive and it is correct.',
           },
         },
         {
@@ -1140,7 +1140,7 @@ export const fatigue: Module = {
             [
               { es: '$R=-1$ (alternante)', en: '$R=-1$ (reversed)' },
               { es: '0', en: '0' },
-              { es: 'Ninguna — es el caso de referencia', en: 'None — the reference case' },
+              { es: 'Ninguna - es el caso de referencia', en: 'None - the reference case' },
             ],
             [
               { es: '$R=0$ (pulsante)', en: '$R=0$ (pulsating)' },
@@ -1150,7 +1150,7 @@ export const fatigue: Module = {
             [
               { es: '$R=0.5$', en: '$R=0.5$' },
               { es: '3', en: '3' },
-              { es: '$\\approx -47\\,\\%$ — la mitad de la capacidad', en: '$\\approx -47\\,\\%$ — half the capacity' },
+              { es: '$\\approx -47\\,\\%$ - la mitad de la capacidad', en: '$\\approx -47\\,\\%$ - half the capacity' },
             ],
             [
               { es: '$R=-2$ (compresión dominante)', en: '$R=-2$ (compression dominant)' },
@@ -1176,8 +1176,8 @@ export const fatigue: Module = {
           tone: 'tip',
           title: { es: 'Los esfuerzos residuales son esfuerzo medio', en: 'Residual stresses are mean stress' },
           text: {
-            es: 'Una soldadura deja residuales de tracción del orden del límite elástico. Eso es, a efectos de fatiga, un $\\sigma_m \\approx S_y$ permanente — razón por la que las normas de uniones soldadas (Eurocódigo 3, IIW) usan curvas de **rango de esfuerzo** que ya incorporan el efecto y no aplican corrección por media. Al revés, el granallado introduce compresión y regala vida. En ambos casos, el proceso de fabricación importa tanto como el cálculo.',
-            en: 'A weld leaves tensile residual stresses of the order of yield. For fatigue purposes that is a permanent $\\sigma_m \\approx S_y$ — which is why welded joint codes (Eurocode 3, IIW) use **stress range** curves that already bake in the effect and apply no mean correction. Conversely, shot peening introduces compression and gifts you life. In both cases the manufacturing process matters as much as the calculation.',
+            es: 'Una soldadura deja residuales de tracción del orden del límite elástico. Eso es, a efectos de fatiga, un $\\sigma_m \\approx S_y$ permanente - razón por la que las normas de uniones soldadas (Eurocódigo 3, IIW) usan curvas de **rango de esfuerzo** que ya incorporan el efecto y no aplican corrección por media. Al revés, el granallado introduce compresión y regala vida. En ambos casos, el proceso de fabricación importa tanto como el cálculo.',
+            en: 'A weld leaves tensile residual stresses of the order of yield. For fatigue purposes that is a permanent $\\sigma_m \\approx S_y$ - which is why welded joint codes (Eurocode 3, IIW) use **stress range** curves that already bake in the effect and apply no mean correction. Conversely, shot peening introduces compression and gifts you life. In both cases the manufacturing process matters as much as the calculation.',
           },
         },
       ],
@@ -1204,8 +1204,8 @@ export const fatigue: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Todo el módulo hasta aquí responde a la pregunta *¿cuánto tarda en aparecer una grieta?*. La mecánica de fractura responde a la otra mitad: **ya hay una grieta — ¿cuánto queda?** No es una pregunta académica: toda estructura soldada tiene defectos, toda pieza fundida tiene poros, y las técnicas de inspección no detectan nada por debajo de cierto tamaño.',
-            en: 'Everything in this module so far answers *how long until a crack appears?*. Fracture mechanics answers the other half: **there already is a crack — how long is left?** This is not academic: every welded structure has defects, every casting has porosity, and inspection techniques detect nothing below a certain size.',
+            es: 'Todo el módulo hasta aquí responde a la pregunta *¿cuánto tarda en aparecer una grieta?*. La mecánica de fractura responde a la otra mitad: **ya hay una grieta - ¿cuánto queda?** No es una pregunta académica: toda estructura soldada tiene defectos, toda pieza fundida tiene poros, y las técnicas de inspección no detectan nada por debajo de cierto tamaño.',
+            en: 'Everything in this module so far answers *how long until a crack appears?*. Fracture mechanics answers the other half: **there already is a crack - how long is left?** This is not academic: every welded structure has defects, every casting has porosity, and inspection techniques detect nothing below a certain size.',
           },
         },
         {
@@ -1230,8 +1230,8 @@ export const fatigue: Module = {
         {
           kind: 'p',
           text: {
-            es: 'El **Modo I** es el crítico por una razón física: es el único que separa las caras de la grieta, y una grieta solo crece si sus caras se separan. Además es el que requiere menos energía. Por eso una grieta sometida a carga mixta tiende a girar hasta orientarse perpendicular a la tracción principal máxima — si alguna vez has visto una grieta de fatiga que se curva, acabas de observar este fenómeno.',
-            en: '**Mode I** is the critical one for a physical reason: it is the only one that separates the crack faces, and a crack only grows if its faces separate. It is also the lowest-energy mode. That is why a crack under mixed loading tends to turn until it lies perpendicular to the maximum principal tension — if you have ever seen a fatigue crack curve, you have just watched this happen.',
+            es: 'El **Modo I** es el crítico por una razón física: es el único que separa las caras de la grieta, y una grieta solo crece si sus caras se separan. Además es el que requiere menos energía. Por eso una grieta sometida a carga mixta tiende a girar hasta orientarse perpendicular a la tracción principal máxima - si alguna vez has visto una grieta de fatiga que se curva, acabas de observar este fenómeno.',
+            en: '**Mode I** is the critical one for a physical reason: it is the only one that separates the crack faces, and a crack only grows if its faces separate. It is also the lowest-energy mode. That is why a crack under mixed loading tends to turn until it lies perpendicular to the maximum principal tension - if you have ever seen a fatigue crack curve, you have just watched this happen.',
           },
         },
 
@@ -1281,8 +1281,8 @@ export const fatigue: Module = {
           tex: 'a_c = \\frac{1}{\\pi}\\left(\\frac{K_{IC}}{Y\\,\\sigma_{\\max}}\\right)^{\\!2}',
           tags: ['fracture', 'design', 'inspection'],
           caption: {
-            es: 'Fíjate en el cuadrado: **duplicar el esfuerzo divide por cuatro el tamaño crítico de grieta**. Y en que $a_c$ depende de la tenacidad, no de la resistencia — un acero de alta resistencia suele tener baja tenacidad, y tolera grietas mucho más pequeñas.',
-            en: 'Note the square: **doubling the stress quarters the critical crack size**. And note that $a_c$ depends on toughness, not strength — a high-strength steel usually has low toughness and tolerates far smaller cracks.',
+            es: 'Fíjate en el cuadrado: **duplicar el esfuerzo divide por cuatro el tamaño crítico de grieta**. Y en que $a_c$ depende de la tenacidad, no de la resistencia - un acero de alta resistencia suele tener baja tenacidad, y tolera grietas mucho más pequeñas.',
+            en: 'Note the square: **doubling the stress quarters the critical crack size**. And note that $a_c$ depends on toughness, not strength - a high-strength steel usually has low toughness and tolerates far smaller cracks.',
           },
           vars: [
             { sym: 'K_{IC}', desc: { es: 'Tenacidad a fractura en deformación plana', en: 'Plane-strain fracture toughness' }, unit: '\\mathrm{Pa\\sqrt{m}}' },
@@ -1335,24 +1335,24 @@ export const fatigue: Module = {
         {
           kind: 'p',
           text: {
-            es: 'La ley de Paris solo describe la región central — en escala log-log, la recta intermedia de una curva con forma de S. Fuera de ella hay dos regímenes con sus propios umbrales:',
-            en: 'Paris’s law describes only the central region — on log-log axes, the straight middle of an S-shaped curve. Outside it lie two regimes with their own thresholds:',
+            es: 'La ley de Paris solo describe la región central - en escala log-log, la recta intermedia de una curva con forma de S. Fuera de ella hay dos regímenes con sus propios umbrales:',
+            en: 'Paris’s law describes only the central region - on log-log axes, the straight middle of an S-shaped curve. Outside it lie two regimes with their own thresholds:',
           },
         },
         {
           kind: 'list',
           items: [
             {
-              es: '**Región I — umbral.** Por debajo de $\\Delta K_{th}$ (≈ 5–7 MPa·√m en aceros a $R=0$) la grieta **no crece**. Es el equivalente en mecánica de fractura del límite de fatiga, y es lo que permite que una estructura con defectos pequeños tenga vida indefinida.',
-              en: '**Region I — threshold.** Below $\\Delta K_{th}$ (≈ 5–7 MPa·√m in steels at $R=0$) the crack **does not grow**. It is fracture mechanics’ equivalent of the endurance limit, and it is what lets a structure with small defects last indefinitely.',
+              es: '**Región I - umbral.** Por debajo de $\\Delta K_{th}$ (≈ 5–7 MPa·√m en aceros a $R=0$) la grieta **no crece**. Es el equivalente en mecánica de fractura del límite de fatiga, y es lo que permite que una estructura con defectos pequeños tenga vida indefinida.',
+              en: '**Region I - threshold.** Below $\\Delta K_{th}$ (≈ 5–7 MPa·√m in steels at $R=0$) the crack **does not grow**. It is fracture mechanics’ equivalent of the endurance limit, and it is what lets a structure with small defects last indefinitely.',
             },
             {
-              es: '**Región II — Paris.** Crecimiento estable y predecible. Es donde transcurre casi toda la vida de propagación y donde se hacen los cálculos.',
-              en: '**Region II — Paris.** Stable, predictable growth. Almost all of the propagation life happens here, and it is where the calculations are done.',
+              es: '**Región II - Paris.** Crecimiento estable y predecible. Es donde transcurre casi toda la vida de propagación y donde se hacen los cálculos.',
+              en: '**Region II - Paris.** Stable, predictable growth. Almost all of the propagation life happens here, and it is where the calculations are done.',
             },
             {
-              es: '**Región III — inestabilidad.** Al acercarse $K_{\\max}$ a $K_{IC}$ la velocidad se dispara y la rotura es inminente. Dura muy pocos ciclos.',
-              en: '**Region III — instability.** As $K_{\\max}$ approaches $K_{IC}$ the rate explodes and fracture is imminent. It lasts very few cycles.',
+              es: '**Región III - inestabilidad.** Al acercarse $K_{\\max}$ a $K_{IC}$ la velocidad se dispara y la rotura es inminente. Dura muy pocos ciclos.',
+              en: '**Region III - instability.** As $K_{\\max}$ approaches $K_{IC}$ the rate explodes and fracture is imminent. It lasts very few cycles.',
             },
           ],
         },
@@ -1383,16 +1383,16 @@ export const fatigue: Module = {
           tone: 'warning',
           title: { es: 'La malla en la punta de grieta', en: 'Meshing at the crack tip' },
           text: {
-            es: 'Si modelas una grieta en elementos finitos, no intentes capturar el esfuerzo refinando: **diverge, y nunca convergerá**. Lo que se hace es extraer $K$ por métodos energéticos — la integral $J$ o la técnica de cierre virtual de grieta — que convergen rápido y son insensibles a la malla. Para mejorar la representación local se usan **elementos singulares** (*quarter-point*), con los nodos intermedios desplazados a un cuarto del lado, que reproducen exactamente la singularidad $1/\\sqrt{r}$.',
-            en: 'If you model a crack in finite elements, do not try to capture the stress by refining: **it diverges and will never converge**. What you do is extract $K$ by energy methods — the $J$-integral or virtual crack closure — which converge fast and are mesh-insensitive. To improve the local representation, **quarter-point singular elements** are used, with mid-side nodes shifted to one quarter of the edge, reproducing the $1/\\sqrt{r}$ singularity exactly.',
+            es: 'Si modelas una grieta en elementos finitos, no intentes capturar el esfuerzo refinando: **diverge, y nunca convergerá**. Lo que se hace es extraer $K$ por métodos energéticos - la integral $J$ o la técnica de cierre virtual de grieta - que convergen rápido y son insensibles a la malla. Para mejorar la representación local se usan **elementos singulares** (*quarter-point*), con los nodos intermedios desplazados a un cuarto del lado, que reproducen exactamente la singularidad $1/\\sqrt{r}$.',
+            en: 'If you model a crack in finite elements, do not try to capture the stress by refining: **it diverges and will never converge**. What you do is extract $K$ by energy methods - the $J$-integral or virtual crack closure - which converge fast and are mesh-insensitive. To improve the local representation, **quarter-point singular elements** are used, with mid-side nodes shifted to one quarter of the edge, reproducing the $1/\\sqrt{r}$ singularity exactly.',
           },
         },
         { kind: 'h', text: { es: 'Hasta dónde vale la mecánica de fractura elástica', en: 'How far linear elastic fracture mechanics holds' } },
         {
           kind: 'p',
           text: {
-            es: 'Todo lo anterior supone material elástico. Pero el esfuerzo en la punta no es infinito en la realidad: el material plastifica en una pequeña zona. La mecánica de fractura **elástico-lineal** (MFEL) sigue siendo válida mientras esa zona sea pequeña frente a todas las dimensiones del problema — condición de *plasticidad confinada*.',
-            en: 'All of the above assumes elastic material. But the tip stress is not infinite in reality: the material yields in a small zone. **Linear elastic** fracture mechanics (LEFM) remains valid as long as that zone is small compared with every dimension of the problem — the *small-scale yielding* condition.',
+            es: 'Todo lo anterior supone material elástico. Pero el esfuerzo en la punta no es infinito en la realidad: el material plastifica en una pequeña zona. La mecánica de fractura **elástico-lineal** (MFEL) sigue siendo válida mientras esa zona sea pequeña frente a todas las dimensiones del problema - condición de *plasticidad confinada*.',
+            en: 'All of the above assumes elastic material. But the tip stress is not infinite in reality: the material yields in a small zone. **Linear elastic** fracture mechanics (LEFM) remains valid as long as that zone is small compared with every dimension of the problem - the *small-scale yielding* condition.',
           },
         },
         {
@@ -1402,8 +1402,8 @@ export const fatigue: Module = {
           tex: 'r_p = \\frac{1}{2\\pi}\\left(\\frac{K_I}{\\sigma_y}\\right)^{\\!2} \\qquad\\text{válida si}\\qquad B,\\ a,\\ (W-a) \\;\\ge\\; 2.5\\left(\\frac{K_{IC}}{\\sigma_y}\\right)^{\\!2}',
           tags: ['fracture', 'plasticity', 'validity'],
           caption: {
-            es: 'El criterio de la ASTM E399. Para un acero dúctil con $K_{IC}=150$ MPa·√m y $\\sigma_y = 350$ MPa exige un espesor de **460 mm** — por eso el $K_{IC}$ de los aceros dúctiles casi nunca se mide de verdad, y se recurre a la integral $J$ o al CTOD.',
-            en: 'The ASTM E399 criterion. For a ductile steel with $K_{IC}=150$ MPa·√m and $\\sigma_y = 350$ MPa it demands a thickness of **460 mm** — which is why the $K_{IC}$ of ductile steels is almost never genuinely measured, and the $J$-integral or CTOD is used instead.',
+            es: 'El criterio de la ASTM E399. Para un acero dúctil con $K_{IC}=150$ MPa·√m y $\\sigma_y = 350$ MPa exige un espesor de **460 mm** - por eso el $K_{IC}$ de los aceros dúctiles casi nunca se mide de verdad, y se recurre a la integral $J$ o al CTOD.',
+            en: 'The ASTM E399 criterion. For a ductile steel with $K_{IC}=150$ MPa·√m and $\\sigma_y = 350$ MPa it demands a thickness of **460 mm** - which is why the $K_{IC}$ of ductile steels is almost never genuinely measured, and the $J$-integral or CTOD is used instead.',
           },
           vars: [
             { sym: 'r_p', desc: { es: 'Radio de la zona plástica en la punta', en: 'Plastic zone radius at the tip' }, unit: '\\mathrm{m}' },
@@ -1416,7 +1416,7 @@ export const fatigue: Module = {
           title: { es: 'El espesor cambia la tenacidad', en: 'Thickness changes the toughness' },
           text: {
             es: 'La tenacidad **no es una constante del material a secas**: depende del estado tensional. En una chapa fina domina la tensión plana, la zona plástica es grande y la tenacidad aparente es alta; al aumentar el espesor se pasa a deformación plana, la plasticidad queda confinada y la tenacidad **cae** hasta un valor mínimo, que es el $K_{IC}$ tabulado. Por eso una chapa de 3 mm tolera mucho mejor una grieta que la misma aleación en 50 mm de espesor, y por eso los valores de catálogo son siempre el caso desfavorable.',
-            en: 'Toughness **is not simply a material constant**: it depends on the stress state. In thin sheet, plane stress dominates, the plastic zone is large and apparent toughness is high; as thickness grows you move to plane strain, plasticity becomes confined and toughness **falls** to a minimum — the tabulated $K_{IC}$. That is why a 3 mm sheet tolerates a crack far better than the same alloy at 50 mm, and why catalogue values are always the unfavourable case.',
+            en: 'Toughness **is not simply a material constant**: it depends on the stress state. In thin sheet, plane stress dominates, the plastic zone is large and apparent toughness is high; as thickness grows you move to plane strain, plasticity becomes confined and toughness **falls** to a minimum - the tabulated $K_{IC}$. That is why a 3 mm sheet tolerates a crack far better than the same alloy at 50 mm, and why catalogue values are always the unfavourable case.',
           },
         },
         {
@@ -1424,8 +1424,8 @@ export const fatigue: Module = {
           tone: 'key',
           title: { es: 'Cómo encaja todo el módulo', en: 'How the whole module fits together' },
           text: {
-            es: 'Vida total = **iniciación** + **propagación**. En componentes pulidos y poco cargados, la iniciación es el 90 % de la vida y se calcula con S-N o deformación-vida. En estructuras soldadas, grandes o con defectos de fabricación, la iniciación es prácticamente cero — la grieta ya está ahí — y toda la vida es propagación, que se calcula con Paris. Saber en cuál de los dos mundos estás es la primera decisión de cualquier análisis de durabilidad.',
-            en: 'Total life = **initiation** + **propagation**. In polished, lightly loaded components, initiation is 90 % of life and is computed with S-N or strain-life. In welded, large or defect-bearing structures, initiation is essentially zero — the crack is already there — and all of life is propagation, computed with Paris. Knowing which of those two worlds you are in is the first decision of any durability analysis.',
+            es: 'Vida total = **iniciación** + **propagación**. En componentes pulidos y poco cargados, la iniciación es el 90 % de la vida y se calcula con S-N o deformación-vida. En estructuras soldadas, grandes o con defectos de fabricación, la iniciación es prácticamente cero - la grieta ya está ahí - y toda la vida es propagación, que se calcula con Paris. Saber en cuál de los dos mundos estás es la primera decisión de cualquier análisis de durabilidad.',
+            en: 'Total life = **initiation** + **propagation**. In polished, lightly loaded components, initiation is 90 % of life and is computed with S-N or strain-life. In welded, large or defect-bearing structures, initiation is essentially zero - the crack is already there - and all of life is propagation, computed with Paris. Knowing which of those two worlds you are in is the first decision of any durability analysis.',
           },
         },
       ],

@@ -283,7 +283,7 @@ function CantileverFbd() {
 
       <line x1={200} y1={14} x2={200} y2={146} className={C.ghost} stroke="currentColor" strokeWidth={1} />
 
-      {/* Right: free-body diagram — the wall is replaced by what it does. */}
+      {/* Right: free-body diagram - the wall is replaced by what it does. */}
       <rect x={250} y={60} width={140} height={12} className={C.solid} fill="currentColor" fillOpacity={0.1} stroke="currentColor" strokeWidth={1.4} />
       <Arrow x1={386} y1={24} x2={386} y2={58} className={C.load} width={2} head={8} />
       <Label x={380} y={16} anchor="end" className={C.load} size={10} bold>

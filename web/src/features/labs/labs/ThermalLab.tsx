@@ -111,7 +111,7 @@ export default function ThermalLab({ mode, caption }: LabProps) {
 
   if (tab === 'wall') {
     // ======================================================================
-    // Tab 1 — layered plane wall
+    // Tab 1 - layered plane wall
     // ======================================================================
     const layers: WallLayer[] = [1, 2, 3].slice(0, nLayers).map((i) => ({
       k: w.num[`k${i}` as 'k1'],
@@ -189,8 +189,8 @@ export default function ThermalLab({ mode, caption }: LabProps) {
       ]),
       { key: 'Ti', label: Lz({ es: 'Temperatura interior', en: 'Inside temperature' }), sym: 'T_i', value: w.num.Ti, unit: '°C' },
       { key: 'To', label: Lz({ es: 'Temperatura exterior', en: 'Outside temperature' }), sym: 'T_o', value: w.num.To, unit: '°C' },
-      { key: 'hi', label: Lz({ es: 'Coeficiente interior', en: 'Inside coefficient' }), sym: 'h_i', value: convIn ? w.num.hi : '—', unit: 'W/(m²·K)' },
-      { key: 'ho', label: Lz({ es: 'Coeficiente exterior', en: 'Outside coefficient' }), sym: 'h_o', value: convOut ? w.num.ho : '—', unit: 'W/(m²·K)' },
+      { key: 'hi', label: Lz({ es: 'Coeficiente interior', en: 'Inside coefficient' }), sym: 'h_i', value: convIn ? w.num.hi : '-', unit: 'W/(m²·K)' },
+      { key: 'ho', label: Lz({ es: 'Coeficiente exterior', en: 'Outside coefficient' }), sym: 'h_o', value: convOut ? w.num.ho : '-', unit: 'W/(m²·K)' },
     ]
     const resultRows: ResultRow[] = r
       ? [
@@ -355,7 +355,7 @@ export default function ThermalLab({ mode, caption }: LabProps) {
     }
   } else if (tab === 'bar') {
     // ======================================================================
-    // Tab 2 — fully restrained bar
+    // Tab 2 - fully restrained bar
     // ======================================================================
     const out = restrainedBar({ E: b.num.E, alpha: b.num.alpha, dT: b.num.dT, L: b.num.L, sy: b.num.sy })
     const r = out.ok ? out.result : null
@@ -389,7 +389,7 @@ export default function ThermalLab({ mode, caption }: LabProps) {
     ]
     const resultRows: ResultRow[] = r
       ? [
-          { key: 'eps', label: Lz({ es: 'Deformación térmica libre', en: 'Free thermal strain' }), sym: '\\alpha\\,\\Delta T', value: r.strain, unit: '—' },
+          { key: 'eps', label: Lz({ es: 'Deformación térmica libre', en: 'Free thermal strain' }), sym: '\\alpha\\,\\Delta T', value: r.strain, unit: '-' },
           { key: 'free', label: Lz({ es: 'Alargamiento libre que impiden los muros', en: 'Free elongation the walls prevent' }), sym: '\\alpha\\,\\Delta T\\,L', value: r.freeExpansion, unit: 'mm' },
           {
             key: 'sigma',
@@ -400,7 +400,7 @@ export default function ThermalLab({ mode, caption }: LabProps) {
             strong: true,
             note: r.stress < 0 ? Lz({ es: 'compresión', en: 'compression' }) : r.stress > 0 ? Lz({ es: 'tracción', en: 'tension' }) : undefined,
           },
-          { key: 'ratio', label: Lz({ es: 'Relación con la fluencia', en: 'Ratio to yield' }), sym: '|\\sigma|/\\sigma_y', value: r.ratio, unit: '—' },
+          { key: 'ratio', label: Lz({ es: 'Relación con la fluencia', en: 'Ratio to yield' }), sym: '|\\sigma|/\\sigma_y', value: r.ratio, unit: '-' },
         ]
       : []
     results = r ? (
@@ -498,7 +498,7 @@ export default function ThermalLab({ mode, caption }: LabProps) {
     }
   } else {
     // ======================================================================
-    // Tab 3 — failure criteria
+    // Tab 3 - failure criteria
     // ======================================================================
     const out = failure({ sx: f.num.sx, sy: f.num.sy, txy: f.num.txy, material, Sy: f.num.Sy, Sut: f.num.Sut, Suc: f.num.Suc })
     const r = out.ok ? out.result : null
@@ -565,8 +565,8 @@ export default function ThermalLab({ mode, caption }: LabProps) {
       ? r.criteria.flatMap((c) => [
           { key: `${c.id}-eq`, label: `${Lz(CRITERION_NAME[c.id])}: ${Lz({ es: 'esfuerzo equivalente', en: 'equivalent stress' })}`, sym: '\\sigma_{eq}', value: c.equivalent, unit: 'MPa' },
           { key: `${c.id}-S`, label: `${Lz(CRITERION_NAME[c.id])}: ${Lz({ es: 'resistencia', en: 'strength' })}`, sym: 'S', value: c.strength, unit: 'MPa' },
-          { key: `${c.id}-n`, label: `${Lz(CRITERION_NAME[c.id])}: n`, sym: 'n', value: c.factor, unit: '—' },
-          { key: `${c.id}-m`, label: `${Lz(CRITERION_NAME[c.id])}: ${Lz({ es: 'margen', en: 'margin' })}`, sym: 'n-1', value: c.margin, unit: '—' },
+          { key: `${c.id}-n`, label: `${Lz(CRITERION_NAME[c.id])}: n`, sym: 'n', value: c.factor, unit: '-' },
+          { key: `${c.id}-m`, label: `${Lz(CRITERION_NAME[c.id])}: ${Lz({ es: 'margen', en: 'margin' })}`, sym: 'n-1', value: c.margin, unit: '-' },
         ])
       : []
     results = r ? (

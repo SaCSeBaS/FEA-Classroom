@@ -1,7 +1,7 @@
 import type { Module, VideoRef } from '../types'
 
 /**
- * Course module 4 — One-dimensional (1D) bar analysis.
+ * Course module 4 - One-dimensional (1D) bar analysis.
  *
  * Course track (report §03). Keep `track`, `number`, `criterion`, `competencies`
  * and `video` intact; lessons may be rewritten and extended freely.

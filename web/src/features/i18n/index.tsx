@@ -37,7 +37,7 @@ interface I18nValue {
 const I18nContext = createContext<I18nValue | null>(null)
 
 /**
- * `initialLang` pins the starting language — for server-side rendering in the
+ * `initialLang` pins the starting language - for server-side rendering in the
  * check and review scripts, where there is no browser to read it from.
  */
 export function I18nProvider({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) {
@@ -86,7 +86,7 @@ export function useI18n(): I18nValue {
   return ctx
 }
 
-/** The language the user is *not* currently reading — for the toggle label. */
+/** The language the user is *not* currently reading - for the toggle label. */
 export function otherLang(lang: Lang): Lang {
   return lang === 'es' ? 'en' : 'es'
 }

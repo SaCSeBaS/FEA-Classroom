@@ -1,7 +1,7 @@
 import type { Exercise } from '../types'
 
 /**
- * Exercises for course module 4 (`bar-1d`). Ids are global — prefix them `c4-`.
+ * Exercises for course module 4 (`bar-1d`). Ids are global - prefix them `c4-`.
  * Every number was computed with exact fractions in Python and re-checked by
  * equilibrium. Units: N, mm, MPa.
  */

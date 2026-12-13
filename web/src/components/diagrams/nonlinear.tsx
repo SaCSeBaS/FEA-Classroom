@@ -243,7 +243,7 @@ function ArcLength() {
   const uB = 1.809 // local min
   const fA = F(uA)
 
-  // Point on the far rising branch at the same load — where the structure snaps to.
+  // Point on the far rising branch at the same load - where the structure snaps to.
   let uSnap = 2.4
   for (let i = 0; i < 60; i++) uSnap -= (F(uSnap) - fA) / (a - 2 * b * uSnap + 3 * c * uSnap * uSnap)
 

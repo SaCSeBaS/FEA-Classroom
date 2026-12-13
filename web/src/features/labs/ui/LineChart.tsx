@@ -21,7 +21,7 @@ export interface ChartSeries {
   lines: [number, number][][]
   marker?: MarkerShape
   dashed?: boolean
-  /** Draw the polylines as steps? No — kept simple: straight segments. */
+  /** Draw the polylines as steps? No - kept simple: straight segments. */
 }
 
 export const toneClass: Record<SeriesTone, string> = {

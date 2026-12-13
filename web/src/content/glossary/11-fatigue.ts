@@ -56,8 +56,8 @@ export const fatigueGlossary: GlossaryEntry[] = [
     moduleId: 'fatigue',
     term: { es: 'Límite de fatiga', en: 'Endurance limit' },
     definition: {
-      es: 'Amplitud por debajo de la cual un acero sobrevive indefinidamente — la parte horizontal de la curva S-N tras la rodilla. **El aluminio y la mayoría de los no férreos no lo tienen**: su curva sigue bajando sin cota.',
-      en: 'The amplitude below which a steel survives indefinitely — the flat part of the S-N curve past the knee. **Aluminium and most non-ferrous alloys do not have one**: their curve keeps falling without bound.',
+      es: 'Amplitud por debajo de la cual un acero sobrevive indefinidamente - la parte horizontal de la curva S-N tras la rodilla. **El aluminio y la mayoría de los no férreos no lo tienen**: su curva sigue bajando sin cota.',
+      en: 'The amplitude below which a steel survives indefinitely - the flat part of the S-N curve past the knee. **Aluminium and most non-ferrous alloys do not have one**: their curve keeps falling without bound.',
     },
     see: ['sn-curve', 'fatigue'],
   },

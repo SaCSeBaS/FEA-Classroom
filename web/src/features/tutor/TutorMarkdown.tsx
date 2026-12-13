@@ -8,7 +8,7 @@ import { DisplayMath } from '@/components/content/Math'
  * Deliberately small rather than pulling in a markdown library: the system
  * prompt constrains output to headings, lists, emphasis, links, fenced code and
  * LaTeX, and inline parsing is already shared with the course content renderer
- * — so a tutor answer and a lesson paragraph format identically.
+ * - so a tutor answer and a lesson paragraph format identically.
  *
  * Written to tolerate *incomplete* input, because it re-renders on every
  * streamed token: an unterminated `$$` or fence simply renders as the text
@@ -50,7 +50,7 @@ function parseBlocks(src: string): Node[] {
         body.push(lines[i])
         i++
       }
-      i++ // consume the closing fence (absent if still streaming — fine)
+      i++ // consume the closing fence (absent if still streaming - fine)
       nodes.push({ kind: 'code', lang, code: body.join('\n') })
       continue
     }

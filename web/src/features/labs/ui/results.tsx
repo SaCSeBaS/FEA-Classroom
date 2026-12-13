@@ -62,7 +62,7 @@ const levelStyle: Record<IssueLevel, { icon: IconName; wrap: string; key: 'labs.
   info: { icon: 'info', wrap: 'border-l-ink-400 bg-ink-50 text-ink-800 dark:border-l-ink-500 dark:bg-ink-800/50 dark:text-ink-200', key: 'labs.info' },
 }
 
-/** Issues with an icon and a text label per level — never colour alone. Live region. */
+/** Issues with an icon and a text label per level - never colour alone. Live region. */
 export function IssueList({ issues, showEmpty = true }: { issues: Issue[]; showEmpty?: boolean }) {
   const { t, L } = useI18n()
   const order: IssueLevel[] = ['error', 'warning', 'info']

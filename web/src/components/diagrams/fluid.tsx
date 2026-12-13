@@ -48,7 +48,7 @@ function NavierStokesControlVolume() {
         {d('dV', 'dV')}
       </Label>
 
-      {/* Mass / momentum flux through the vertical faces — the convective term. */}
+      {/* Mass / momentum flux through the vertical faces - the convective term. */}
       <Arrow x1={104} y1={74} x2={147} y2={74} className={C.accent} width={1.8} head={8} />
       <Arrow x1={273} y1={74} x2={320} y2={74} className={C.accent} width={1.8} head={8} />
       <Label x={104} y={63} className={C.accent} size={10} anchor="start" bold>
@@ -124,8 +124,8 @@ function NavierStokesControlVolume() {
       </Label>
       <Label x={210} y={226} className={C.accent} size={10} bold>
         {d(
-          'Sólo el segundo término es no lineal — y en él está toda la dificultad del CFD',
-          'Only the second term is nonlinear — and all of CFD’s difficulty lives in it',
+          'Sólo el segundo término es no lineal - y en él está toda la dificultad del CFD',
+          'Only the second term is nonlinear - and all of CFD’s difficulty lives in it',
         )}
       </Label>
     </Svg>
@@ -294,7 +294,7 @@ function TurbulenceModels() {
         </g>
       ))}
 
-      {/* RANS — only the smooth mean flow survives. */}
+      {/* RANS - only the smooth mean flow survives. */}
       <g className={C.accent} stroke="currentColor" strokeWidth={1.4} fill="none">
         {[66, 82, 98, 114].map((y) => (
           <path key={y} d={`M20 ${y} L120 ${y}`} />
@@ -307,7 +307,7 @@ function TurbulenceModels() {
         {d('flujo medio', 'mean flow')}
       </Label>
 
-      {/* LES — large eddies drawn, subgrid as faint texture. */}
+      {/* LES - large eddies drawn, subgrid as faint texture. */}
       <g transform="translate(147 48)">
         {small.map(([x, y, r], i) => (
           <circle key={`s${i}`} cx={x} cy={y} r={r} className={C.ghost} fill="currentColor" fillOpacity={0.5} />
@@ -330,7 +330,7 @@ function TurbulenceModels() {
         {d('subescala modelada', 'subgrid modelled')}
       </Label>
 
-      {/* DNS — every scale drawn. */}
+      {/* DNS - every scale drawn. */}
       <g transform="translate(284 48)">
         {eddies.map(([x, y, r], i) => (
           <circle
@@ -618,8 +618,8 @@ function FsiCoupling() {
       </Label>
       <Label x={210} y={228} className={C.load} size={9}>
         {d(
-          'si ρfluido / ρsólido ≳ 1, el esquema particionado explícito diverge — usa sub-iteraciones o monolítico',
-          'if ρfluid / ρsolid ≳ 1 the explicit partitioned scheme diverges — use sub-iterations or a monolithic solver',
+          'si ρfluido / ρsólido ≳ 1, el esquema particionado explícito diverge - usa sub-iteraciones o monolítico',
+          'if ρfluid / ρsolid ≳ 1 the explicit partitioned scheme diverges - use sub-iterations or a monolithic solver',
         )}
       </Label>
     </Svg>

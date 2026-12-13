@@ -27,7 +27,7 @@ export const bucklingGlossary: GlossaryEntry[] = [
     term: { es: 'Factor de longitud efectiva ($K$)', en: 'Effective length factor ($K$)' },
     definition: {
       es: 'Coeficiente que convierte una columna con apoyos cualesquiera en una biarticulada equivalente de longitud $KL$. Va de 0.5 (biempotrada) a 2.0 (voladizo), un factor de 16 en carga crítica.',
-      en: 'The coefficient turning a column with any supports into an equivalent pin-ended one of length $KL$. It ranges from 0.5 (fixed–fixed) to 2.0 (cantilever) — a factor of 16 in critical load.',
+      en: 'The coefficient turning a column with any supports into an equivalent pin-ended one of length $KL$. It ranges from 0.5 (fixed–fixed) to 2.0 (cantilever) - a factor of 16 in critical load.',
     },
     see: ['critical-load', 'slenderness-ratio'],
   },
@@ -46,8 +46,8 @@ export const bucklingGlossary: GlossaryEntry[] = [
     moduleId: 'buckling',
     term: { es: 'Matriz de rigidez geométrica', en: 'Geometric stiffness matrix' },
     definition: {
-      es: 'Matriz $[K_\\sigma]$ que recoge el efecto del estado de esfuerzos sobre la rigidez transversal. La compresión resta rigidez y la tracción la suma — el mismo fenómeno que afina una cuerda de guitarra al tensarla.',
-      en: 'The matrix $[K_\\sigma]$ capturing how the stress state alters transverse stiffness. Compression subtracts stiffness and tension adds it — the same effect that raises a guitar string’s pitch when tightened.',
+      es: 'Matriz $[K_\\sigma]$ que recoge el efecto del estado de esfuerzos sobre la rigidez transversal. La compresión resta rigidez y la tracción la suma - el mismo fenómeno que afina una cuerda de guitarra al tensarla.',
+      en: 'The matrix $[K_\\sigma]$ capturing how the stress state alters transverse stiffness. Compression subtracts stiffness and tension adds it - the same effect that raises a guitar string’s pitch when tightened.',
     },
     see: ['eigenvalue-buckling', 'stiffness-matrix'],
   },

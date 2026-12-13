@@ -36,8 +36,8 @@ export const validationGlossary: GlossaryEntry[] = [
     moduleId: 'validation',
     term: { es: 'Error de discretización', en: 'Discretisation error' },
     definition: {
-      es: 'Diferencia entre la solución exacta del modelo matemático y la que una malla finita puede representar. Se comporta como $e_h \\approx C h^{p}$, así que se reduce refinando **de forma predecible** — y por tanto se puede extrapolar y acotar.',
-      en: 'The gap between the exact solution of the mathematical model and what a finite mesh can represent. It behaves as $e_h \\approx C h^{p}$, so refinement reduces it **predictably** — and it can therefore be extrapolated and bounded.',
+      es: 'Diferencia entre la solución exacta del modelo matemático y la que una malla finita puede representar. Se comporta como $e_h \\approx C h^{p}$, así que se reduce refinando **de forma predecible** - y por tanto se puede extrapolar y acotar.',
+      en: 'The gap between the exact solution of the mathematical model and what a finite mesh can represent. It behaves as $e_h \\approx C h^{p}$, so refinement reduces it **predictably** - and it can therefore be extrapolated and bounded.',
     },
     see: ['observed-order-of-accuracy', 'richardson-extrapolation'],
   },
@@ -76,8 +76,8 @@ export const validationGlossary: GlossaryEntry[] = [
     moduleId: 'validation',
     term: { es: 'Orden de convergencia observado', en: 'Observed order of accuracy' },
     definition: {
-      es: 'Exponente $p$ obtenido de tres mallas sistemáticas, $p = \\ln[(f_3-f_2)/(f_2-f_1)]/\\ln r$. Si se aleja mucho del orden teórico del elemento, es una señal de alarma — singularidad, malla no sistemática o punto de lectura desplazado — no un resultado que reportar.',
-      en: 'The exponent $p$ obtained from three systematic meshes, $p = \\ln[(f_3-f_2)/(f_2-f_1)]/\\ln r$. If it departs far from the element’s theoretical order it is a warning sign — a singularity, a non-systematic mesh, or a moved reading point — not a result to report.',
+      es: 'Exponente $p$ obtenido de tres mallas sistemáticas, $p = \\ln[(f_3-f_2)/(f_2-f_1)]/\\ln r$. Si se aleja mucho del orden teórico del elemento, es una señal de alarma - singularidad, malla no sistemática o punto de lectura desplazado - no un resultado que reportar.',
+      en: 'The exponent $p$ obtained from three systematic meshes, $p = \\ln[(f_3-f_2)/(f_2-f_1)]/\\ln r$. If it departs far from the element’s theoretical order it is a warning sign - a singularity, a non-systematic mesh, or a moved reading point - not a result to report.',
     },
     see: ['richardson-extrapolation', 'discretisation-error'],
   },

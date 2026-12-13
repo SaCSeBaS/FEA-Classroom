@@ -51,7 +51,7 @@ function ModeShapes() {
           120,
         )
 
-        // Interior zero crossings — the "nodes" of the mode.
+        // Interior zero crossings - the "nodes" of the mode.
         const zeros: number[] = []
         let prev = shape(0.001)
         for (let i = 1; i <= 400; i++) {

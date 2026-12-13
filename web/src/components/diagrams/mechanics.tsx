@@ -145,7 +145,7 @@ function StressCube() {
 }
 
 /**
- * Normal strain versus shear strain — and the factor of two that separates
+ * Normal strain versus shear strain - and the factor of two that separates
  * engineering shear strain from the tensor component.
  */
 function StrainDeformation() {
@@ -448,9 +448,9 @@ function YieldSurfaces() {
   )
 
   const legend: { c: string; es: string; en: string }[] = [
-    { c: C.accent, es: 'von Mises — dúctil', en: 'von Mises — ductile' },
-    { c: C.warm, es: 'Tresca — conservador', en: 'Tresca — conservative' },
-    { c: C.load, es: 'Mohr–Coulomb — frágil', en: 'Mohr–Coulomb — brittle' },
+    { c: C.accent, es: 'von Mises - dúctil', en: 'von Mises - ductile' },
+    { c: C.warm, es: 'Tresca - conservador', en: 'Tresca - conservative' },
+    { c: C.load, es: 'Mohr–Coulomb - frágil', en: 'Mohr–Coulomb - brittle' },
   ]
 
   return (
@@ -539,7 +539,7 @@ function YieldSurfaces() {
   )
 }
 
-/** When a 3-D problem collapses to 2-D — and which way it collapses. */
+/** When a 3-D problem collapses to 2-D - and which way it collapses. */
 function PlaneStressStrain() {
   const d = useDgText()
   return (
@@ -609,7 +609,7 @@ function PlaneStressStrain() {
         σzz = τxz = τyz = 0
       </Label>
       <Label x={100} y={216} className={C.muted} size={9}>
-        {d('εzz ≠ 0 — la chapa adelgaza libremente', 'εzz ≠ 0 — the sheet is free to thin')}
+        {d('εzz ≠ 0 - la chapa adelgaza libremente', 'εzz ≠ 0 - the sheet is free to thin')}
       </Label>
 
       {/* ================= plane strain ================= */}

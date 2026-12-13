@@ -78,7 +78,7 @@ export default function BenchmarkCard({ benchmark: b }: { benchmark: Benchmark }
         </figure>
       </div>
 
-      {/* Reference values: always visible — they are what the student compares against. */}
+      {/* Reference values: always visible - they are what the student compares against. */}
       <section className="border-t border-ink-200 px-4 py-4 dark:border-ink-800 sm:px-5">
         <SubHeading>{t(isStandard ? 'verif.b.target' : 'verif.b.results')}</SubHeading>
         <div className="scrollbar-thin mt-2 overflow-x-auto rounded-lg border border-ink-200 dark:border-ink-800">

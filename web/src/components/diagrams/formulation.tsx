@@ -25,7 +25,7 @@ function q4map(
 /**
  * Strong versus weak form. The point of the figure is the bottom row: the weak
  * form only ever integrates the first derivative, so a derivative that jumps at
- * the nodes is perfectly admissible — which is exactly what FEM needs.
+ * the nodes is perfectly admissible - which is exactly what FEM needs.
  */
 function StrongWeakForm() {
   const d = useDgText()
@@ -167,7 +167,7 @@ function ShapeFunctions1D() {
     >
       {/* ---------------- linear element ---------------- */}
       <Label x={202} y={16} className={C.solid} size={11} bold>
-        {d('Elemento lineal — 2 nodos', 'Linear element — 2 nodes')}
+        {d('Elemento lineal - 2 nodos', 'Linear element - 2 nodes')}
       </Label>
       {axis(base1)}
       <line x1={X(-1)} y1={base1 - unit} x2={X(1)} y2={base1} className={C.accent} stroke="currentColor" strokeWidth={2} />
@@ -189,7 +189,7 @@ function ShapeFunctions1D() {
 
       {/* ---------------- quadratic element ---------------- */}
       <Label x={202} y={158} className={C.solid} size={11} bold>
-        {d('Elemento cuadrático — 3 nodos', 'Quadratic element — 3 nodes')}
+        {d('Elemento cuadrático - 3 nodos', 'Quadratic element - 3 nodes')}
       </Label>
       {axis(base2)}
       <path
@@ -545,7 +545,7 @@ function IsoparametricMapping() {
         {d('Elemento real', 'Real element')}
       </Label>
       <Label x={316} y={230} className={C.muted} size={9}>
-        {d('x, y — distorsionado', 'x, y — distorted')}
+        {d('x, y - distorsionado', 'x, y - distorted')}
       </Label>
 
       <Label x={201} y={20} className={C.muted} size={9}>

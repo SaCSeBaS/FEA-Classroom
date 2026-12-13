@@ -71,7 +71,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [pref])
 
   const setPref = useCallback((next: ThemePref) => setPrefState(next), [])
-  // Toggling pins the opposite of what's on screen — never bounces back to `system`.
+  // Toggling pins the opposite of what's on screen - never bounces back to `system`.
   const toggle = useCallback(() => setPrefState(resolved === 'dark' ? 'light' : 'dark'), [resolved])
 
   const value = useMemo<ThemeValue>(

@@ -25,8 +25,8 @@ export const mechanicsExercises: Exercise[] = [
         kind: 'callout',
         tone: 'note',
         text: {
-          es: 'Es un estado **plano**, así que el tercer esfuerzo principal es $\\sigma_z = 0$ — pero sigue existiendo y hay que incluirlo al ordenar $\\sigma_1 \\ge \\sigma_2 \\ge \\sigma_3$. Olvidarlo es el error más habitual de este cálculo.',
-          en: 'This is a **plane** state, so the third principal stress is $\\sigma_z = 0$ — but it still exists and must be included when ordering $\\sigma_1 \\ge \\sigma_2 \\ge \\sigma_3$. Forgetting it is the most common slip in this calculation.',
+          es: 'Es un estado **plano**, así que el tercer esfuerzo principal es $\\sigma_z = 0$ - pero sigue existiendo y hay que incluirlo al ordenar $\\sigma_1 \\ge \\sigma_2 \\ge \\sigma_3$. Olvidarlo es el error más habitual de este cálculo.',
+          en: 'This is a **plane** state, so the third principal stress is $\\sigma_z = 0$ - but it still exists and must be included when ordering $\\sigma_1 \\ge \\sigma_2 \\ge \\sigma_3$. Forgetting it is the most common slip in this calculation.',
         },
       },
     ],
@@ -195,8 +195,8 @@ export const mechanicsExercises: Exercise[] = [
       {
         title: { es: 'La lección para el MEF', en: 'The lesson for FEM' },
         text: {
-          es: 'Mira el denominador: $(1-2\\nu)$. Con $\\nu = 0.33$ el factor es 1.48, manejable. Con $\\nu = 0.49$ sube a 17. Con $\\nu = 0.4999$ llega a **1667**. Ese es exactamente el mecanismo del bloqueo volumétrico: cuando el material no puede cambiar de volumen, cualquier restricción cinemática — incluida la que impone un elemento lineal — lo vuelve artificialmente rígido. Es también la razón por la que [deformación plana no es lo mismo que esfuerzo plano](/learn/mechanics/plane-stress-strain): la deformación plana es un confinamiento.',
-          en: 'Look at the denominator: $(1-2\\nu)$. With $\\nu = 0.33$ the factor is 1.48, manageable. With $\\nu = 0.49$ it rises to 17. With $\\nu = 0.4999$ it reaches **1667**. That is exactly the mechanism of volumetric locking: when a material cannot change volume, any kinematic restriction — including the one a linear element imposes — makes it artificially stiff. It is also why [plane strain is not the same as plane stress](/learn/mechanics/plane-stress-strain): plane strain *is* a confinement.',
+          es: 'Mira el denominador: $(1-2\\nu)$. Con $\\nu = 0.33$ el factor es 1.48, manejable. Con $\\nu = 0.49$ sube a 17. Con $\\nu = 0.4999$ llega a **1667**. Ese es exactamente el mecanismo del bloqueo volumétrico: cuando el material no puede cambiar de volumen, cualquier restricción cinemática - incluida la que impone un elemento lineal - lo vuelve artificialmente rígido. Es también la razón por la que [deformación plana no es lo mismo que esfuerzo plano](/learn/mechanics/plane-stress-strain): la deformación plana es un confinamiento.',
+          en: 'Look at the denominator: $(1-2\\nu)$. With $\\nu = 0.33$ the factor is 1.48, manageable. With $\\nu = 0.49$ it rises to 17. With $\\nu = 0.4999$ it reaches **1667**. That is exactly the mechanism of volumetric locking: when a material cannot change volume, any kinematic restriction - including the one a linear element imposes - makes it artificially stiff. It is also why [plane strain is not the same as plane stress](/learn/mechanics/plane-stress-strain): plane strain *is* a confinement.',
         },
       },
     ],
@@ -231,8 +231,8 @@ export const mechanicsExercises: Exercise[] = [
         kind: 'callout',
         tone: 'note',
         text: {
-          es: 'Este es el caso donde las normas de recipientes a presión se juegan su margen. La diferencia entre los dos criterios aquí es del 15.5 % — la máxima posible — y es exactamente la razón por la que ASME VIII se escribió sobre Tresca.',
-          en: 'This is the case where pressure-vessel codes spend their margin. The gap between the two criteria here is 15.5 % — the largest it can ever be — and it is exactly why ASME VIII was written on Tresca.',
+          es: 'Este es el caso donde las normas de recipientes a presión se juegan su margen. La diferencia entre los dos criterios aquí es del 15.5 % - la máxima posible - y es exactamente la razón por la que ASME VIII se escribió sobre Tresca.',
+          en: 'This is the case where pressure-vessel codes spend their margin. The gap between the two criteria here is 15.5 % - the largest it can ever be - and it is exactly why ASME VIII was written on Tresca.',
         },
       },
     ],
@@ -266,8 +266,8 @@ export const mechanicsExercises: Exercise[] = [
       {
         title: { es: 'Esfuerzo longitudinal', en: 'Longitudinal stress' },
         text: {
-          es: 'Del equilibrio de una tapa: la presión empuja sobre $\\pi D^2/4$ y la resiste el anillo de pared $\\pi D t$. Sale exactamente la mitad del circunferencial — por eso los cilindros revientan por una grieta **longitudinal**, no anular.',
-          en: 'From equilibrium of one cap: pressure pushes on $\\pi D^2/4$ and is resisted by the wall ring $\\pi D t$. It comes out exactly half the hoop stress — which is why cylinders burst along a **longitudinal** crack, not a circumferential one.',
+          es: 'Del equilibrio de una tapa: la presión empuja sobre $\\pi D^2/4$ y la resiste el anillo de pared $\\pi D t$. Sale exactamente la mitad del circunferencial - por eso los cilindros revientan por una grieta **longitudinal**, no anular.',
+          en: 'From equilibrium of one cap: pressure pushes on $\\pi D^2/4$ and is resisted by the wall ring $\\pi D t$. It comes out exactly half the hoop stress - which is why cylinders burst along a **longitudinal** crack, not a circumferential one.',
         },
         tex: '\\sigma_L = \\frac{pD}{4t} = 100\\ \\mathrm{MPa}',
       },
@@ -367,7 +367,7 @@ export const mechanicsExercises: Exercise[] = [
       },
       {
         es: 'Cuidado con la dirección de la carga: una idealización plana exige que la carga esté contenida en el plano de la malla. Una carga perpendicular al plano no es un problema plano, es flexión de placa.',
-        en: 'Watch the load direction: a plane idealisation requires the load to lie in the mesh plane. A load perpendicular to the plane is not a plane problem — it is plate bending.',
+        en: 'Watch the load direction: a plane idealisation requires the load to lie in the mesh plane. A load perpendicular to the plane is not a plane problem - it is plate bending.',
       },
       {
         es: 'El contacto hertziano entre cilindros largos es el ejemplo canónico de un caso en el que el confinamiento es real: el material adyacente a lo largo del eje sí impide la deformación longitudinal.',
@@ -375,8 +375,8 @@ export const mechanicsExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '**1. Esfuerzo plano** — espesor pequeño y libre; $\\sigma_{zz}=0$ pero $\\varepsilon_{zz}\\ne0$ (adelgaza junto al agujero). **2. Deformación plana** — larga y de sección constante; $\\varepsilon_{zz}=0$ pero $\\sigma_{zz}=\\nu(\\sigma_{xx}+\\sigma_{yy})\\ne0$. Vale en el centro, no junto a los estribos. **3. Deformación plana** o axisimétrica con deformación plana impuesta; es el problema clásico de Lamé. **4. 3D** — los ocho agujeros rompen la revolución; solo sería axisimétrico si el apriete fuera una presión uniforme continua y no hubiera agujeros. **5. Deformación plana** — el caso canónico del contacto de rodillos largos; el confinamiento longitudinal es real. **6. Axisimétrico** — geometría y carga de revolución; además permite mallar finísimo el fondo de la entalla a un costo ridículo. **7. Ninguna de las tres: 3D** (o cáscara) — la carga es perpendicular al plano de la chapa, luego es un problema de flexión de placa, no un estado plano. El criterio general: **la idealización plana exige que la geometría, la carga y la restricción cumplan la hipótesis a la vez, no solo la geometría.**',
-      en: '**1. Plane stress** — small, free thickness; $\\sigma_{zz}=0$ but $\\varepsilon_{zz}\\ne0$ (it thins next to the hole). **2. Plane strain** — long with constant section; $\\varepsilon_{zz}=0$ but $\\sigma_{zz}=\\nu(\\sigma_{xx}+\\sigma_{yy})\\ne0$. Valid at midspan, not beside the abutments. **3. Plane strain**, or axisymmetric with plane strain imposed; it is the classic Lamé problem. **4. 3-D** — the eight holes break the revolution; it would only be axisymmetric if the tightening were a continuous uniform pressure and the holes were absent. **5. Plane strain** — the canonical long-roller contact case; the longitudinal confinement is genuine. **6. Axisymmetric** — geometry and load of revolution; it also lets you mesh the notch root extremely finely for almost nothing. **7. None of the three: 3-D** (or shell) — the load is perpendicular to the sheet plane, so it is a plate bending problem, not a plane state. The general rule: **a plane idealisation requires geometry, loading and restraint to satisfy the assumption together, not geometry alone.**',
+      es: '**1. Esfuerzo plano** - espesor pequeño y libre; $\\sigma_{zz}=0$ pero $\\varepsilon_{zz}\\ne0$ (adelgaza junto al agujero). **2. Deformación plana** - larga y de sección constante; $\\varepsilon_{zz}=0$ pero $\\sigma_{zz}=\\nu(\\sigma_{xx}+\\sigma_{yy})\\ne0$. Vale en el centro, no junto a los estribos. **3. Deformación plana** o axisimétrica con deformación plana impuesta; es el problema clásico de Lamé. **4. 3D** - los ocho agujeros rompen la revolución; solo sería axisimétrico si el apriete fuera una presión uniforme continua y no hubiera agujeros. **5. Deformación plana** - el caso canónico del contacto de rodillos largos; el confinamiento longitudinal es real. **6. Axisimétrico** - geometría y carga de revolución; además permite mallar finísimo el fondo de la entalla a un costo ridículo. **7. Ninguna de las tres: 3D** (o cáscara) - la carga es perpendicular al plano de la chapa, luego es un problema de flexión de placa, no un estado plano. El criterio general: **la idealización plana exige que la geometría, la carga y la restricción cumplan la hipótesis a la vez, no solo la geometría.**',
+      en: '**1. Plane stress** - small, free thickness; $\\sigma_{zz}=0$ but $\\varepsilon_{zz}\\ne0$ (it thins next to the hole). **2. Plane strain** - long with constant section; $\\varepsilon_{zz}=0$ but $\\sigma_{zz}=\\nu(\\sigma_{xx}+\\sigma_{yy})\\ne0$. Valid at midspan, not beside the abutments. **3. Plane strain**, or axisymmetric with plane strain imposed; it is the classic Lamé problem. **4. 3-D** - the eight holes break the revolution; it would only be axisymmetric if the tightening were a continuous uniform pressure and the holes were absent. **5. Plane strain** - the canonical long-roller contact case; the longitudinal confinement is genuine. **6. Axisymmetric** - geometry and load of revolution; it also lets you mesh the notch root extremely finely for almost nothing. **7. None of the three: 3-D** (or shell) - the load is perpendicular to the sheet plane, so it is a plate bending problem, not a plane state. The general rule: **a plane idealisation requires geometry, loading and restraint to satisfy the assumption together, not geometry alone.**',
     },
   },
 
@@ -404,8 +404,8 @@ export const mechanicsExercises: Exercise[] = [
         kind: 'callout',
         tone: 'warning',
         text: {
-          es: 'Dos trampas en este ejercicio. La primera: la galga a 45° **no** mide $\\gamma_{xy}$ directamente. La segunda: una superficie libre está en **esfuerzo plano**, no en deformación plana — la galga mide $\\varepsilon_{xx}$ y $\\varepsilon_{yy}$, pero $\\varepsilon_{zz}\\ne 0$ y no puedes ignorarlo al convertir a esfuerzos.',
-          en: 'Two traps here. First: the 45° gauge does **not** measure $\\gamma_{xy}$ directly. Second: a free surface is in **plane stress**, not plane strain — the rosette measures $\\varepsilon_{xx}$ and $\\varepsilon_{yy}$, but $\\varepsilon_{zz}\\ne 0$ and you cannot ignore it when converting to stresses.',
+          es: 'Dos trampas en este ejercicio. La primera: la galga a 45° **no** mide $\\gamma_{xy}$ directamente. La segunda: una superficie libre está en **esfuerzo plano**, no en deformación plana - la galga mide $\\varepsilon_{xx}$ y $\\varepsilon_{yy}$, pero $\\varepsilon_{zz}\\ne 0$ y no puedes ignorarlo al convertir a esfuerzos.',
+          en: 'Two traps here. First: the 45° gauge does **not** measure $\\gamma_{xy}$ directly. Second: a free surface is in **plane stress**, not plane strain - the rosette measures $\\varepsilon_{xx}$ and $\\varepsilon_{yy}$, but $\\varepsilon_{zz}\\ne 0$ and you cannot ignore it when converting to stresses.',
         },
       },
     ],
@@ -439,8 +439,8 @@ export const mechanicsExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '$\\gamma_{xy} = 2(240) - (620 - 180) = 40\\,\\mu\\varepsilon$. Centro de deformaciones $= 220\\,\\mu\\varepsilon$, radio $= \\sqrt{400^2 + 20^2} = 400.5\\,\\mu\\varepsilon$, luego $\\varepsilon_1 = 620.5$ y $\\varepsilon_2 = -180.5\\,\\mu\\varepsilon$ (prácticamente los valores de las galgas: la roseta estaba casi alineada con los ejes principales, $\\theta_p = 1.4^\\circ$). Esfuerzos: $\\sigma_1 = \\frac{200\\,000}{0.91}(620.5 - 54.2)\\times10^{-6} = 124.5$ MPa y $\\sigma_2 = \\frac{200\\,000}{0.91}(-180.5 + 186.2)\\times10^{-6} = 1.3$ MPa, con $\\sigma_3 = 0$. De ahí $\\sigma_{vm} = 123.9$ MPa. El MEF predice 168 MPa: un error del **+36 %**, demasiado para considerar validado el modelo. Las causas habituales, en orden de probabilidad: condiciones de frontera demasiado rígidas (un empotramiento total donde hay un atornillado real), la carga aplicada no coincide con la del ensayo, o la galga no está exactamente donde se leyó el resultado en el modelo — en un gradiente fuerte, 3 mm de desplazamiento del punto de lectura explican fácilmente un 30 %.',
-      en: '$\\gamma_{xy} = 2(240) - (620 - 180) = 40\\,\\mu\\varepsilon$. Strain centre $= 220\\,\\mu\\varepsilon$, radius $= \\sqrt{400^2 + 20^2} = 400.5\\,\\mu\\varepsilon$, hence $\\varepsilon_1 = 620.5$ and $\\varepsilon_2 = -180.5\\,\\mu\\varepsilon$ (essentially the gauge readings: the rosette was almost aligned with the principal axes, $\\theta_p = 1.4^\\circ$). Stresses: $\\sigma_1 = \\frac{200\\,000}{0.91}(620.5 - 54.2)\\times10^{-6} = 124.5$ MPa and $\\sigma_2 = \\frac{200\\,000}{0.91}(-180.5 + 186.2)\\times10^{-6} = 1.3$ MPa, with $\\sigma_3 = 0$. Therefore $\\sigma_{vm} = 123.9$ MPa. FEM predicts 168 MPa: a **+36 %** error, too large to call the model validated. The usual causes, in order of likelihood: over-stiff boundary conditions (a full fixed support where the real joint is bolted), applied load not matching the test, or the gauge not sitting exactly where the result was probed in the model — in a steep gradient, moving the probe 3 mm easily explains 30 %.',
+      es: '$\\gamma_{xy} = 2(240) - (620 - 180) = 40\\,\\mu\\varepsilon$. Centro de deformaciones $= 220\\,\\mu\\varepsilon$, radio $= \\sqrt{400^2 + 20^2} = 400.5\\,\\mu\\varepsilon$, luego $\\varepsilon_1 = 620.5$ y $\\varepsilon_2 = -180.5\\,\\mu\\varepsilon$ (prácticamente los valores de las galgas: la roseta estaba casi alineada con los ejes principales, $\\theta_p = 1.4^\\circ$). Esfuerzos: $\\sigma_1 = \\frac{200\\,000}{0.91}(620.5 - 54.2)\\times10^{-6} = 124.5$ MPa y $\\sigma_2 = \\frac{200\\,000}{0.91}(-180.5 + 186.2)\\times10^{-6} = 1.3$ MPa, con $\\sigma_3 = 0$. De ahí $\\sigma_{vm} = 123.9$ MPa. El MEF predice 168 MPa: un error del **+36 %**, demasiado para considerar validado el modelo. Las causas habituales, en orden de probabilidad: condiciones de frontera demasiado rígidas (un empotramiento total donde hay un atornillado real), la carga aplicada no coincide con la del ensayo, o la galga no está exactamente donde se leyó el resultado en el modelo - en un gradiente fuerte, 3 mm de desplazamiento del punto de lectura explican fácilmente un 30 %.',
+      en: '$\\gamma_{xy} = 2(240) - (620 - 180) = 40\\,\\mu\\varepsilon$. Strain centre $= 220\\,\\mu\\varepsilon$, radius $= \\sqrt{400^2 + 20^2} = 400.5\\,\\mu\\varepsilon$, hence $\\varepsilon_1 = 620.5$ and $\\varepsilon_2 = -180.5\\,\\mu\\varepsilon$ (essentially the gauge readings: the rosette was almost aligned with the principal axes, $\\theta_p = 1.4^\\circ$). Stresses: $\\sigma_1 = \\frac{200\\,000}{0.91}(620.5 - 54.2)\\times10^{-6} = 124.5$ MPa and $\\sigma_2 = \\frac{200\\,000}{0.91}(-180.5 + 186.2)\\times10^{-6} = 1.3$ MPa, with $\\sigma_3 = 0$. Therefore $\\sigma_{vm} = 123.9$ MPa. FEM predicts 168 MPa: a **+36 %** error, too large to call the model validated. The usual causes, in order of likelihood: over-stiff boundary conditions (a full fixed support where the real joint is bolted), applied load not matching the test, or the gauge not sitting exactly where the result was probed in the model - in a steep gradient, moving the probe 3 mm easily explains 30 %.',
     },
   },
 ]

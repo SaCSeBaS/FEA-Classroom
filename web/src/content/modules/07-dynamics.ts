@@ -64,8 +64,8 @@ export const dynamics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'La vibración libre de un sistema elástico es armónica, así que proponemos $\\{u(t)\\} = \\{\\phi\\}\\sin(\\omega t)$ — una **forma fija** $\\{\\phi\\}$ que oscila con una amplitud que cambia en el tiempo. Derivando dos veces, $\\{\\ddot{u}\\} = -\\omega^2\\{\\phi\\}\\sin(\\omega t)$, y sustituyendo:',
-            en: 'Free vibration of an elastic system is harmonic, so we propose $\\{u(t)\\} = \\{\\phi\\}\\sin(\\omega t)$ — a **fixed shape** $\\{\\phi\\}$ oscillating with a time-varying amplitude. Differentiating twice, $\\{\\ddot{u}\\} = -\\omega^2\\{\\phi\\}\\sin(\\omega t)$, and substituting:',
+            es: 'La vibración libre de un sistema elástico es armónica, así que proponemos $\\{u(t)\\} = \\{\\phi\\}\\sin(\\omega t)$ - una **forma fija** $\\{\\phi\\}$ que oscila con una amplitud que cambia en el tiempo. Derivando dos veces, $\\{\\ddot{u}\\} = -\\omega^2\\{\\phi\\}\\sin(\\omega t)$, y sustituyendo:',
+            en: 'Free vibration of an elastic system is harmonic, so we propose $\\{u(t)\\} = \\{\\phi\\}\\sin(\\omega t)$ - a **fixed shape** $\\{\\phi\\}$ oscillating with a time-varying amplitude. Differentiating twice, $\\{\\ddot{u}\\} = -\\omega^2\\{\\phi\\}\\sin(\\omega t)$, and substituting:',
           },
         },
         {
@@ -97,8 +97,8 @@ export const dynamics: Module = {
           tex: '\\det\\!\\left([K] - \\omega^{2}[M]\\right) = 0',
           tags: ['dynamics', 'modal', 'eigenvalue'],
           caption: {
-            es: 'Un polinomio de grado $n$ en $\\omega^2$, donde $n$ es el número de grados de libertad. Un modelo con un millón de GDL tiene un millón de frecuencias naturales — por eso nunca se calculan todas.',
-            en: 'A degree-$n$ polynomial in $\\omega^2$, where $n$ is the number of degrees of freedom. A million-DOF model has a million natural frequencies — which is why you never compute them all.',
+            es: 'Un polinomio de grado $n$ en $\\omega^2$, donde $n$ es el número de grados de libertad. Un modelo con un millón de GDL tiene un millón de frecuencias naturales - por eso nunca se calculan todas.',
+            en: 'A degree-$n$ polynomial in $\\omega^2$, where $n$ is the number of degrees of freedom. A million-DOF model has a million natural frequencies - which is why you never compute them all.',
           },
         },
         {
@@ -108,8 +108,8 @@ export const dynamics: Module = {
           tex: 'f_i = \\frac{\\omega_i}{2\\pi}',
           tags: ['dynamics', 'modal'],
           caption: {
-            es: 'El solver trabaja internamente en $\\mathrm{rad/s}$ y casi siempre te reporta $\\mathrm{Hz}$. Confundirlos introduce un factor $2\\pi \\approx 6.28$ — un error sorprendentemente frecuente en cálculos a mano.',
-            en: 'The solver works internally in $\\mathrm{rad/s}$ and nearly always reports $\\mathrm{Hz}$. Mixing them up introduces a factor of $2\\pi \\approx 6.28$ — a surprisingly common slip in hand checks.',
+            es: 'El solver trabaja internamente en $\\mathrm{rad/s}$ y casi siempre te reporta $\\mathrm{Hz}$. Confundirlos introduce un factor $2\\pi \\approx 6.28$ - un error sorprendentemente frecuente en cálculos a mano.',
+            en: 'The solver works internally in $\\mathrm{rad/s}$ and nearly always reports $\\mathrm{Hz}$. Mixing them up introduces a factor of $2\\pi \\approx 6.28$ - a surprisingly common slip in hand checks.',
           },
           vars: [
             { sym: 'f_i', desc: { es: 'Frecuencia natural en ciclos por segundo', en: 'Natural frequency in cycles per second' }, unit: '\\mathrm{Hz}' },
@@ -121,7 +121,7 @@ export const dynamics: Module = {
           title: { es: 'Qué calcula un análisis modal', en: 'What a modal analysis computes' },
           text: {
             es: 'Un par por cada modo: un **autovalor** $\\omega_i^2$, que da la frecuencia, y un **autovector** $\\{\\phi_i\\}$, que da la forma. Solo necesita $[K]$ y $[M]$. No necesita cargas, y por tanto **no puede darte esfuerzos reales**.',
-            en: 'One pair per mode: an **eigenvalue** $\\omega_i^2$, giving the frequency, and an **eigenvector** $\\{\\phi_i\\}$, giving the shape. It needs only $[K]$ and $[M]$. It needs no loads — and therefore **cannot give you real stresses**.',
+            en: 'One pair per mode: an **eigenvalue** $\\omega_i^2$, giving the frequency, and an **eigenvector** $\\{\\phi_i\\}$, giving the shape. It needs only $[K]$ and $[M]$. It needs no loads - and therefore **cannot give you real stresses**.',
           },
         },
         {
@@ -152,8 +152,8 @@ export const dynamics: Module = {
           tone: 'warning',
           title: { es: 'Nunca dimensiones con un resultado modal', en: 'Never size a part from a modal result' },
           text: {
-            es: 'Los esfuerzos modales son reales *como patrón* — te dicen **dónde** se concentra la deformación en ese modo — pero su valor numérico es arbitrario. Para obtener un esfuerzo con unidades hace falta una excitación: [respuesta armónica](/learn/dynamics/harmonic-response), [transitorio](/learn/dynamics/transient-dynamics) o [espectro](/learn/dynamics/response-spectrum-random).',
-            en: 'Modal stresses are real *as a pattern* — they tell you **where** strain concentrates in that mode — but their numerical value is arbitrary. To get a stress with units you need an excitation: [harmonic response](/learn/dynamics/harmonic-response), [transient](/learn/dynamics/transient-dynamics) or [spectrum](/learn/dynamics/response-spectrum-random).',
+            es: 'Los esfuerzos modales son reales *como patrón* - te dicen **dónde** se concentra la deformación en ese modo - pero su valor numérico es arbitrario. Para obtener un esfuerzo con unidades hace falta una excitación: [respuesta armónica](/learn/dynamics/harmonic-response), [transitorio](/learn/dynamics/transient-dynamics) o [espectro](/learn/dynamics/response-spectrum-random).',
+            en: 'Modal stresses are real *as a pattern* - they tell you **where** strain concentrates in that mode - but their numerical value is arbitrary. To get a stress with units you need an excitation: [harmonic response](/learn/dynamics/harmonic-response), [transient](/learn/dynamics/transient-dynamics) or [spectrum](/learn/dynamics/response-spectrum-random).',
           },
         },
         {
@@ -207,8 +207,8 @@ export const dynamics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'En 3D hay exactamente seis movimientos de cuerpo rígido — tres traslaciones y tres rotaciones — así que un modelo libre-libre debe producir **seis modos de frecuencia prácticamente nula** antes del primer modo elástico. Numéricamente nunca salen cero exacto; salen valores diminutos que arrastran el error de redondeo.',
-            en: 'In 3-D there are exactly six rigid-body motions — three translations and three rotations — so a free-free model must produce **six near-zero modes** before the first elastic one. Numerically they are never exactly zero; they come out as tiny values carrying round-off error.',
+            es: 'En 3D hay exactamente seis movimientos de cuerpo rígido - tres traslaciones y tres rotaciones - así que un modelo libre-libre debe producir **seis modos de frecuencia prácticamente nula** antes del primer modo elástico. Numéricamente nunca salen cero exacto; salen valores diminutos que arrastran el error de redondeo.',
+            en: 'In 3-D there are exactly six rigid-body motions - three translations and three rotations - so a free-free model must produce **six near-zero modes** before the first elastic one. Numerically they are never exactly zero; they come out as tiny values carrying round-off error.',
           },
         },
         {
@@ -224,7 +224,7 @@ export const dynamics: Module = {
             ],
             [
               { es: '**Más** de 6 modos casi nulos', en: '**More** than 6 near-zero modes' },
-              { es: 'Hay partes desconectadas. Cada cuerpo suelto añade otros 6 — el fallo de malla o de contacto más común', en: 'There are disconnected parts. Each loose body adds another 6 — the commonest mesh or contact failure' },
+              { es: 'Hay partes desconectadas. Cada cuerpo suelto añade otros 6 - el fallo de malla o de contacto más común', en: 'There are disconnected parts. Each loose body adds another 6 - the commonest mesh or contact failure' },
             ],
             [
               { es: 'Modos con frecuencia *negativa* o imaginaria', en: 'Modes with *negative* or imaginary frequency' },
@@ -232,7 +232,7 @@ export const dynamics: Module = {
             ],
             [
               { es: 'Modos elásticos a una frecuencia absurdamente baja', en: 'Elastic modes at an absurdly low frequency' },
-              { es: 'Casi siempre un problema de unidades en $E$ o en $\\rho$ — revisa antes de buscar nada más', en: 'Nearly always a unit problem in $E$ or $\\rho$ — check that before looking anywhere else' },
+              { es: 'Casi siempre un problema de unidades en $E$ o en $\\rho$ - revisa antes de buscar nada más', en: 'Nearly always a unit problem in $E$ or $\\rho$ - check that before looking anywhere else' },
             ],
           ],
           caption: {
@@ -304,8 +304,8 @@ export const dynamics: Module = {
             [{ es: '5–9', en: '5–9' }, { es: '180–410', en: '180–410' }, { es: '7.1', en: '7.1' }, { es: '90.5', en: '90.5' }, { es: 'Aquí se puede parar', en: 'You can stop here' }],
           ],
           caption: {
-            es: 'Tabla de masa participativa típica. El criterio de la industria — y lo que exigen los códigos sísmicos — es acumular al menos el **80–90 %** de la masa en cada dirección de interés.',
-            en: 'A typical participating-mass table. The industry criterion — and what seismic codes require — is to accumulate at least **80–90 %** of the mass in each direction of interest.',
+            es: 'Tabla de masa participativa típica. El criterio de la industria - y lo que exigen los códigos sísmicos - es acumular al menos el **80–90 %** de la masa en cada dirección de interés.',
+            en: 'A typical participating-mass table. The industry criterion - and what seismic codes require - is to accumulate at least **80–90 %** of the mass in each direction of interest.',
           },
         },
         {
@@ -321,8 +321,8 @@ export const dynamics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'La razón de ser del análisis modal es anticipar la **resonancia**. Si una excitación periódica — un motor desequilibrado, un ventilador, el paso de personas, un álabe pasando — coincide con una frecuencia natural, la respuesta se amplifica enormemente y lo único que la limita es el amortiguamiento.',
-            en: 'The whole point of modal analysis is to anticipate **resonance**. If a periodic excitation — an unbalanced motor, a fan, footfall, a passing blade — coincides with a natural frequency, the response is hugely amplified and the only thing limiting it is damping.',
+            es: 'La razón de ser del análisis modal es anticipar la **resonancia**. Si una excitación periódica - un motor desequilibrado, un ventilador, el paso de personas, un álabe pasando - coincide con una frecuencia natural, la respuesta se amplifica enormemente y lo único que la limita es el amortiguamiento.',
+            en: 'The whole point of modal analysis is to anticipate **resonance**. If a periodic excitation - an unbalanced motor, a fan, footfall, a passing blade - coincides with a natural frequency, the response is hugely amplified and the only thing limiting it is damping.',
           },
         },
         {
@@ -352,8 +352,8 @@ export const dynamics: Module = {
           tone: 'key',
           title: { es: 'El modal es un cribado, no un resultado', en: 'Modal is a screening tool, not a result' },
           text: {
-            es: 'Un análisis modal te dice **dónde mirar**: qué frecuencias son peligrosas y qué zonas se deforman en esos modos. No te dice cuánto se mueve ni cuánto esfuerzo aparece. Es rápido, barato y obligatorio antes de cualquier análisis dinámico — pero siempre es el primer paso, nunca el último.',
-            en: 'A modal analysis tells you **where to look**: which frequencies are dangerous and which regions deform in those modes. It does not tell you how much it moves or how much stress appears. It is fast, cheap and mandatory before any dynamic analysis — but it is always the first step, never the last.',
+            es: 'Un análisis modal te dice **dónde mirar**: qué frecuencias son peligrosas y qué zonas se deforman en esos modos. No te dice cuánto se mueve ni cuánto esfuerzo aparece. Es rápido, barato y obligatorio antes de cualquier análisis dinámico - pero siempre es el primer paso, nunca el último.',
+            en: 'A modal analysis tells you **where to look**: which frequencies are dangerous and which regions deform in those modes. It does not tell you how much it moves or how much stress appears. It is fast, cheap and mandatory before any dynamic analysis - but it is always the first step, never the last.',
           },
         },
       ],
@@ -547,8 +547,8 @@ export const dynamics: Module = {
           tex: '\\{u(t)\\} = \\sum_{i=1}^{m} \\{\\phi_i\\}\\, q_i(t), \\qquad m \\ll n',
           tags: ['dynamics', 'modal', 'superposition'],
           caption: {
-            es: 'La respuesta se escribe como combinación de unos pocos modos. El sistema de $n$ ecuaciones acopladas se convierte en $m$ osciladores independientes de un grado de libertad — gracias a la ortogonalidad.',
-            en: 'The response is written as a combination of a few modes. The system of $n$ coupled equations becomes $m$ independent single-DOF oscillators — thanks to orthogonality.',
+            es: 'La respuesta se escribe como combinación de unos pocos modos. El sistema de $n$ ecuaciones acopladas se convierte en $m$ osciladores independientes de un grado de libertad - gracias a la ortogonalidad.',
+            en: 'The response is written as a combination of a few modes. The system of $n$ coupled equations becomes $m$ independent single-DOF oscillators - thanks to orthogonality.',
           },
           vars: [
             { sym: 'q_i', desc: { es: 'Coordenada modal: cuánto participa el modo $i$ en cada instante', en: 'Modal coordinate: how much mode $i$ participates at each instant' }, unit: '-' },
@@ -863,8 +863,8 @@ export const dynamics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Por último, un detalle que explica muchos resultados ruidosos: los esquemas con $\\gamma > \\tfrac{1}{2}$ — o las variantes HHT-$\\alpha$ y Bossak — introducen **disipación numérica** deliberada. Su función es matar las oscilaciones espurias de alta frecuencia que no significan nada físico pero sí estropean la convergencia del contacto.',
-            en: 'Finally, a detail that explains many noisy results: schemes with $\\gamma > \\tfrac{1}{2}$ — or the HHT-$\\alpha$ and Bossak variants — introduce deliberate **numerical dissipation**. Its job is to kill spurious high-frequency oscillations that mean nothing physically but do wreck contact convergence.',
+            es: 'Por último, un detalle que explica muchos resultados ruidosos: los esquemas con $\\gamma > \\tfrac{1}{2}$ - o las variantes HHT-$\\alpha$ y Bossak - introducen **disipación numérica** deliberada. Su función es matar las oscilaciones espurias de alta frecuencia que no significan nada físico pero sí estropean la convergencia del contacto.',
+            en: 'Finally, a detail that explains many noisy results: schemes with $\\gamma > \\tfrac{1}{2}$ - or the HHT-$\\alpha$ and Bossak variants - introduce deliberate **numerical dissipation**. Its job is to kill spurious high-frequency oscillations that mean nothing physically but do wreck contact convergence.',
           },
         },
         {
@@ -961,8 +961,8 @@ export const dynamics: Module = {
           tex: 'R \\;\\approx\\; \\sqrt{\\sum_{i=1}^{m} R_i^{2}}',
           tags: ['dynamics', 'spectrum', 'combination'],
           caption: {
-            es: 'Raíz cuadrada de la suma de los cuadrados. Válida cuando las frecuencias están bien separadas (más de un 10 %). Si hay modos próximos — muy habitual en estructuras simétricas — hay que usar **CQC**, que incluye los términos cruzados.',
-            en: 'Square root of the sum of squares. Valid when frequencies are well separated (more than 10 % apart). If modes are closely spaced — very common in symmetric structures — you must use **CQC**, which includes the cross terms.',
+            es: 'Raíz cuadrada de la suma de los cuadrados. Válida cuando las frecuencias están bien separadas (más de un 10 %). Si hay modos próximos - muy habitual en estructuras simétricas - hay que usar **CQC**, que incluye los términos cruzados.',
+            en: 'Square root of the sum of squares. Valid when frequencies are well separated (more than 10 % apart). If modes are closely spaced - very common in symmetric structures - you must use **CQC**, which includes the cross terms.',
           },
           vars: [
             { sym: 'R_i', desc: { es: 'Contribución del modo $i$ a la magnitud de interés', en: 'Contribution of mode $i$ to the quantity of interest' }, unit: '-' },
@@ -981,8 +981,8 @@ export const dynamics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Cuándo usar SRSS y cuándo CQC no es una cuestión de gusto. La regla operativa es sencilla: si dos frecuencias consecutivas difieren menos de un **10 %**, están acopladas y SRSS las subestima. En estructuras simétricas — torres, recipientes, bancadas — los modos aparecen casi siempre en parejas muy próximas, así que **CQC debería ser tu opción por defecto**. SRSS es el caso particular de CQC cuando no hay modos próximos.',
-            en: 'Choosing SRSS or CQC is not a matter of taste. The working rule is simple: if two consecutive frequencies differ by less than **10 %** they are coupled, and SRSS underestimates them. In symmetric structures — towers, vessels, skids — modes nearly always arrive in closely spaced pairs, so **CQC should be your default**. SRSS is simply the special case of CQC when no modes are close.',
+            es: 'Cuándo usar SRSS y cuándo CQC no es una cuestión de gusto. La regla operativa es sencilla: si dos frecuencias consecutivas difieren menos de un **10 %**, están acopladas y SRSS las subestima. En estructuras simétricas - torres, recipientes, bancadas - los modos aparecen casi siempre en parejas muy próximas, así que **CQC debería ser tu opción por defecto**. SRSS es el caso particular de CQC cuando no hay modos próximos.',
+            en: 'Choosing SRSS or CQC is not a matter of taste. The working rule is simple: if two consecutive frequencies differ by less than **10 %** they are coupled, and SRSS underestimates them. In symmetric structures - towers, vessels, skids - modes nearly always arrive in closely spaced pairs, so **CQC should be your default**. SRSS is simply the special case of CQC when no modes are close.',
           },
         },
         {
@@ -990,8 +990,8 @@ export const dynamics: Module = {
           tone: 'tip',
           title: { es: 'Las tres direcciones, y cómo se combinan', en: 'The three directions, and how they combine' },
           text: {
-            es: 'Un sismo no actúa en una sola dirección. Se corren tres análisis — $X$, $Y$ y $Z$ — y después se combinan entre sí, normalmente con SRSS direccional o con la regla **100–30–30** que usan muchas normativas: el 100 % de una dirección más el 30 % de cada una de las otras dos, probando las tres permutaciones. No es lo mismo que la combinación modal dentro de cada dirección; son dos niveles distintos de combinación.',
-            en: 'An earthquake does not act in a single direction. You run three analyses — $X$, $Y$ and $Z$ — and then combine them, usually with directional SRSS or the **100–30–30** rule many codes use: 100 % of one direction plus 30 % of each of the other two, trying all three permutations. This is not the same as modal combination within each direction; they are two distinct levels of combination.',
+            es: 'Un sismo no actúa en una sola dirección. Se corren tres análisis - $X$, $Y$ y $Z$ - y después se combinan entre sí, normalmente con SRSS direccional o con la regla **100–30–30** que usan muchas normativas: el 100 % de una dirección más el 30 % de cada una de las otras dos, probando las tres permutaciones. No es lo mismo que la combinación modal dentro de cada dirección; son dos niveles distintos de combinación.',
+            en: 'An earthquake does not act in a single direction. You run three analyses - $X$, $Y$ and $Z$ - and then combine them, usually with directional SRSS or the **100–30–30** rule many codes use: 100 % of one direction plus 30 % of each of the other two, trying all three permutations. This is not the same as modal combination within each direction; they are two distinct levels of combination.',
           },
         },
 
@@ -1026,8 +1026,8 @@ export const dynamics: Module = {
           tex: '\\sigma_u = \\sqrt{\\int_0^{\\infty} G_u(f)\\,\\dd f}',
           tags: ['dynamics', 'random', 'psd', 'statistics'],
           caption: {
-            es: 'El área bajo la PSD de respuesta es la varianza. Su raíz es la desviación típica $\\sigma$ — el valor RMS. **Esto es lo que tu solver reporta como resultado de un análisis aleatorio: un valor $1\\sigma$.**',
-            en: 'The area under the response PSD is the variance. Its square root is the standard deviation $\\sigma$ — the RMS value. **This is what your solver reports as the result of a random analysis: a $1\\sigma$ value.**',
+            es: 'El área bajo la PSD de respuesta es la varianza. Su raíz es la desviación típica $\\sigma$ - el valor RMS. **Esto es lo que tu solver reporta como resultado de un análisis aleatorio: un valor $1\\sigma$.**',
+            en: 'The area under the response PSD is the variance. Its square root is the standard deviation $\\sigma$ - the RMS value. **This is what your solver reports as the result of a random analysis: a $1\\sigma$ value.**',
           },
           vars: [
             { sym: '\\sigma_u', desc: { es: 'Desviación típica (RMS) de la respuesta', en: 'Standard deviation (RMS) of the response' }, unit: '\\mathrm{m}' },
@@ -1130,8 +1130,8 @@ export const dynamics: Module = {
           tone: 'tip',
           title: { es: 'Qué dice Miles sobre el diseño', en: 'What Miles tells you about design' },
           text: {
-            es: 'Mira la fórmula: la respuesta crece con $\\sqrt{f_n}$ y con $\\sqrt{Q}$. Subir la frecuencia natural de un equipo **no siempre lo salva** — si la PSD es plana, subir $f_n$ empeora las cosas. Lo que siempre ayuda es sacar la resonancia de la zona de PSD alta, o añadir amortiguamiento.',
-            en: 'Look at the formula: the response grows as $\\sqrt{f_n}$ and as $\\sqrt{Q}$. Raising a unit’s natural frequency **does not always save it** — with a flat PSD, raising $f_n$ makes things worse. What always helps is moving the resonance out of the high-PSD band, or adding damping.',
+            es: 'Mira la fórmula: la respuesta crece con $\\sqrt{f_n}$ y con $\\sqrt{Q}$. Subir la frecuencia natural de un equipo **no siempre lo salva** - si la PSD es plana, subir $f_n$ empeora las cosas. Lo que siempre ayuda es sacar la resonancia de la zona de PSD alta, o añadir amortiguamiento.',
+            en: 'Look at the formula: the response grows as $\\sqrt{f_n}$ and as $\\sqrt{Q}$. Raising a unit’s natural frequency **does not always save it** - with a flat PSD, raising $f_n$ makes things worse. What always helps is moving the resonance out of the high-PSD band, or adding damping.',
           },
         },
         {
@@ -1174,8 +1174,8 @@ export const dynamics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'La diferencia entre ambos esquemas cabe en una frase: **el implícito resuelve un sistema de ecuaciones en cada paso; el explícito no resuelve ninguno.** Todo lo demás — coste, estabilidad, tipo de problema, tamaño del paso — es consecuencia de eso.',
-            en: 'The difference between the two schemes fits in one sentence: **implicit solves a system of equations at every step; explicit solves none.** Everything else — cost, stability, problem type, step size — follows from that.',
+            es: 'La diferencia entre ambos esquemas cabe en una frase: **el implícito resuelve un sistema de ecuaciones en cada paso; el explícito no resuelve ninguno.** Todo lo demás - coste, estabilidad, tipo de problema, tamaño del paso - es consecuencia de eso.',
+            en: 'The difference between the two schemes fits in one sentence: **implicit solves a system of equations at every step; explicit solves none.** Everything else - cost, stability, problem type, step size - follows from that.',
           },
         },
         {
@@ -1222,8 +1222,8 @@ export const dynamics: Module = {
           tex: 'c = \\sqrt{\\frac{E}{\\rho}}',
           tags: ['dynamics', 'explicit', 'wave'],
           caption: {
-            es: 'En acero, $c \\approx 5\\,100$ m/s. En aluminio, $\\approx 5\\,100$ m/s también. En un elastómero puede bajar a $50$ m/s — lo que, curiosamente, **relaja** mucho el paso de tiempo.',
-            en: 'In steel, $c \\approx 5{,}100$ m/s. In aluminium, also $\\approx 5{,}100$ m/s. In an elastomer it can drop to $50$ m/s — which, curiously, **relaxes** the time step enormously.',
+            es: 'En acero, $c \\approx 5\\,100$ m/s. En aluminio, $\\approx 5\\,100$ m/s también. En un elastómero puede bajar a $50$ m/s - lo que, curiosamente, **relaja** mucho el paso de tiempo.',
+            en: 'In steel, $c \\approx 5{,}100$ m/s. In aluminium, also $\\approx 5{,}100$ m/s. In an elastomer it can drop to $50$ m/s - which, curiously, **relaxes** the time step enormously.',
           },
           vars: [
             { sym: 'c', desc: { es: 'Velocidad de propagación de ondas longitudinales', en: 'Longitudinal wave propagation speed' }, unit: '\\mathrm{m/s}' },
@@ -1573,8 +1573,8 @@ export const dynamics: Module = {
           tone: 'note',
           title: { es: 'Rayleigh en no lineal y en explícito', en: 'Rayleigh in nonlinear and explicit analysis' },
           text: {
-            es: 'En un análisis no lineal no hay modos, así que el amortiguamiento modal no existe como opción: te quedas con Rayleigh. Y ahí $[K]$ es la rigidez **tangente**, que cambia en cada paso — si la estructura plastifica, la rigidez baja y con ella el amortiguamiento proporcional a $\\beta$. En explícito, además, el término $\\beta$ **reduce el paso de tiempo estable**, a veces drásticamente. Por eso en explícito se usa casi siempre solo $\\alpha$, o amortiguamiento de volumen (*bulk viscosity*).',
-            en: 'In a nonlinear analysis there are no modes, so modal damping is not on the menu: you are left with Rayleigh. And there $[K]$ is the **tangent** stiffness, which changes every step — if the structure yields, stiffness falls and so does the $\\beta$-proportional damping. In explicit, moreover, the $\\beta$ term **reduces the stable time step**, sometimes drastically. That is why explicit runs nearly always use $\\alpha$ alone, or bulk viscosity.',
+            es: 'En un análisis no lineal no hay modos, así que el amortiguamiento modal no existe como opción: te quedas con Rayleigh. Y ahí $[K]$ es la rigidez **tangente**, que cambia en cada paso - si la estructura plastifica, la rigidez baja y con ella el amortiguamiento proporcional a $\\beta$. En explícito, además, el término $\\beta$ **reduce el paso de tiempo estable**, a veces drásticamente. Por eso en explícito se usa casi siempre solo $\\alpha$, o amortiguamiento de volumen (*bulk viscosity*).',
+            en: 'In a nonlinear analysis there are no modes, so modal damping is not on the menu: you are left with Rayleigh. And there $[K]$ is the **tangent** stiffness, which changes every step - if the structure yields, stiffness falls and so does the $\\beta$-proportional damping. In explicit, moreover, the $\\beta$ term **reduces the stable time step**, sometimes drastically. That is why explicit runs nearly always use $\\alpha$ alone, or bulk viscosity.',
           },
         },
         {
@@ -1622,8 +1622,8 @@ export const dynamics: Module = {
           tone: 'key',
           title: { es: 'Qué hacer cuando no tienes ningún dato', en: 'What to do when you have no data at all' },
           text: {
-            es: 'Lo honesto no es elegir el valor «correcto», porque no lo sabes: es hacer un **estudio de sensibilidad**. Corre con $\\zeta = 1\\%$ y con $\\zeta = 5\\%$ y presenta el rango de respuesta. Si la conclusión de diseño no cambia, el amortiguamiento no es crítico y puedes seguir. Si cambia, acabas de descubrir que necesitas un ensayo — y eso también es un resultado de ingeniería.',
-            en: 'The honest move is not to pick the “right” value, because you do not know it: it is to run a **sensitivity study**. Run with $\\zeta = 1\\%$ and with $\\zeta = 5\\%$ and present the response range. If the design conclusion does not change, damping is not critical and you can move on. If it does change, you have just discovered you need a test — and that is an engineering result too.',
+            es: 'Lo honesto no es elegir el valor «correcto», porque no lo sabes: es hacer un **estudio de sensibilidad**. Corre con $\\zeta = 1\\%$ y con $\\zeta = 5\\%$ y presenta el rango de respuesta. Si la conclusión de diseño no cambia, el amortiguamiento no es crítico y puedes seguir. Si cambia, acabas de descubrir que necesitas un ensayo - y eso también es un resultado de ingeniería.',
+            en: 'The honest move is not to pick the “right” value, because you do not know it: it is to run a **sensitivity study**. Run with $\\zeta = 1\\%$ and with $\\zeta = 5\\%$ and present the response range. If the design conclusion does not change, damping is not critical and you can move on. If it does change, you have just discovered you need a test - and that is an engineering result too.',
           },
         },
       ],

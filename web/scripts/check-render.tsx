@@ -4,8 +4,8 @@
  * `tsc` proves the content has the right *shape*; this proves it actually
  * renders. It walks every diagram component, every lesson, every exercise,
  * every quiz and the evaluation page, and renders them to static HTML, so a
- * runtime throw — an out-of-bounds index in a hand-drawn SVG, a malformed
- * inline link, a KaTeX macro that blows up — surfaces here instead of as a blank page in front of a student.
+ * runtime throw - an out-of-bounds index in a hand-drawn SVG, a malformed
+ * inline link, a KaTeX macro that blows up - surfaces here instead of as a blank page in front of a student.
  *
  *   npm run check:render
  *
@@ -45,12 +45,12 @@ function tryRender(label: string, node: ReactNode, minLength = 1, location = '/'
     }
   } catch (err) {
     const message = err instanceof Error ? err.message.split('\n')[0] : String(err)
-    failures.push(`${label}: threw — ${message}`)
+    failures.push(`${label}: threw - ${message}`)
   }
 }
 
 // ---------------------------------------------------------------------------
-// Diagrams — the highest-risk surface: ~50 hand-drawn SVG components.
+// Diagrams - the highest-risk surface: ~50 hand-drawn SVG components.
 // ---------------------------------------------------------------------------
 
 const diagramIds = new Set<DiagramId>()
@@ -85,7 +85,7 @@ for (const m of modules) {
 console.log(`Rendered ${lessonCount} lessons.`)
 
 // ---------------------------------------------------------------------------
-// Exercises — statements and worked solutions
+// Exercises - statements and worked solutions
 // ---------------------------------------------------------------------------
 
 for (const ex of exercises) {

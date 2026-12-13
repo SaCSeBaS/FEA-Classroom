@@ -6,7 +6,7 @@ dev-dist/
 # Generated review aid (npm run diagrams)
 diagram-sheet.html
 
-# Secrets — the Gemini key lives here locally and in Render's dashboard in
+# Secrets - the Gemini key lives here locally and in Render's dashboard in
 # production. It must never reach the repo or the client bundle.
 .env
 .env.*

@@ -51,7 +51,7 @@ export interface QuizResultsData {
 const EMPTY: QuizResultsData = { v: 1, quizzes: {} }
 
 // ---------------------------------------------------------------------------
-// Parsing — anything unexpected is dropped, never thrown
+// Parsing - anything unexpected is dropped, never thrown
 // ---------------------------------------------------------------------------
 
 function parseScore(v: unknown): ScoreRecord | undefined {
@@ -168,7 +168,7 @@ export function evaluateAnswer(q: QuizQuestion, value: string): boolean | null {
 }
 
 // ---------------------------------------------------------------------------
-// Status — always computed against the quiz as it is *now*
+// Status - always computed against the quiz as it is *now*
 // ---------------------------------------------------------------------------
 
 /** Saved answers that still match the current questions. */

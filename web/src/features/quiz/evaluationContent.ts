@@ -278,7 +278,7 @@ export const essentialItemIds: string[] = milestoneStages.flatMap((s) =>
 )
 
 // ---------------------------------------------------------------------------
-// Rubric (report §13) — a proposal the teacher can adjust
+// Rubric (report §13) - a proposal the teacher can adjust
 // ---------------------------------------------------------------------------
 
 export interface RubricCriterion {

@@ -1,7 +1,7 @@
 import type { Module, VideoRef } from '../types'
 
 /**
- * Course module 1 — Introduction to the Finite Element Method.
+ * Course module 1 - Introduction to the Finite Element Method.
  *
  * Course track (report §03). Keep `track`, `number`, `criterion`, `competencies`
  * and `video` intact; lessons may be rewritten and extended freely.
@@ -543,7 +543,7 @@ export const intro: Module = {
             [{ es: '2', en: '2' }, { es: '0.13714', en: '0.13714' }, { es: '1.07 %', en: '1.07 %' }],
             [{ es: '4', en: '4' }, { es: '0.13824', en: '0.13824' }, { es: '0.28 %', en: '0.28 %' }],
             [{ es: '8', en: '8' }, { es: '0.13853', en: '0.13853' }, { es: '0.07 %', en: '0.07 %' }],
-            [{ es: 'Exacto', en: 'Exact' }, { es: '0.13863', en: '0.13863' }, { es: '—', en: '—' }],
+            [{ es: 'Exacto', en: 'Exact' }, { es: '0.13863', en: '0.13863' }, { es: '-', en: '-' }],
           ],
           caption: {
             es: 'Calculado a mano con tramos de área constante (área del punto medio). La aproximación siempre queda un poco por debajo: la barra modelada es ligeramente más rígida que la real.',
@@ -1014,7 +1014,7 @@ export const intro: Module = {
             { es: 'Cambio respecto al anterior', en: 'Change from previous' },
           ],
           rows: [
-            [{ es: '20', en: '20' }, { es: '120', en: '120' }, { es: '0.700', en: '0.700' }, { es: '12.5 %', en: '12.5 %' }, { es: '—', en: '—' }],
+            [{ es: '20', en: '20' }, { es: '120', en: '120' }, { es: '0.700', en: '0.700' }, { es: '12.5 %', en: '12.5 %' }, { es: '-', en: '-' }],
             [{ es: '10', en: '10' }, { es: '540', en: '540' }, { es: '0.770', en: '0.770' }, { es: '3.75 %', en: '3.75 %' }, { es: '9.1 %', en: '9.1 %' }],
             [{ es: '5', en: '5' }, { es: '3 200', en: '3 200' }, { es: '0.792', en: '0.792' }, { es: '1.00 %', en: '1.00 %' }, { es: '2.8 %', en: '2.8 %' }],
             [{ es: '2.5', en: '2.5' }, { es: '18 500', en: '18 500' }, { es: '0.799', en: '0.799' }, { es: '0.125 %', en: '0.125 %' }, { es: '0.9 %', en: '0.9 %' }],

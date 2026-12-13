@@ -106,8 +106,8 @@ export const mechanicsGlossary: GlossaryEntry[] = [
     moduleId: 'mechanics',
     term: { es: 'Esfuerzo de von Mises', en: 'von Mises stress' },
     definition: {
-      es: 'Escalar derivado de la parte desviadora que se compara directamente con el límite elástico. Es el contorno por defecto de todo post-procesador porque describe bien los metales dúctiles — pero **pierde el signo**, así que no sirve para materiales frágiles.',
-      en: 'A scalar derived from the deviatoric part, compared directly against the yield strength. It is every post-processor’s default contour because it describes ductile metals well — but it **loses the sign**, so it is useless for brittle materials.',
+      es: 'Escalar derivado de la parte desviadora que se compara directamente con el límite elástico. Es el contorno por defecto de todo post-procesador porque describe bien los metales dúctiles - pero **pierde el signo**, así que no sirve para materiales frágiles.',
+      en: 'A scalar derived from the deviatoric part, compared directly against the yield strength. It is every post-processor’s default contour because it describes ductile metals well - but it **loses the sign**, so it is useless for brittle materials.',
     },
     see: ['deviatoric-stress', 'tresca-criterion', 'mohr-coulomb-criterion'],
   },
@@ -126,8 +126,8 @@ export const mechanicsGlossary: GlossaryEntry[] = [
     moduleId: 'mechanics',
     term: { es: 'Criterio de Mohr–Coulomb', en: 'Mohr–Coulomb criterion' },
     definition: {
-      es: 'Criterio de falla para materiales friccionales — roca, suelo, hormigón, fundición — en los que la resistencia **crece con la presión de confinamiento**. Se define con la cohesión $c$ y el ángulo de fricción $\\phi$, o equivalentemente con $S_{ut}$ y $S_{uc}$.',
-      en: 'A failure criterion for frictional materials — rock, soil, concrete, cast iron — whose strength **grows with confining pressure**. Defined by cohesion $c$ and friction angle $\\phi$, or equivalently by $S_{ut}$ and $S_{uc}$.',
+      es: 'Criterio de falla para materiales friccionales - roca, suelo, hormigón, fundición - en los que la resistencia **crece con la presión de confinamiento**. Se define con la cohesión $c$ y el ángulo de fricción $\\phi$, o equivalentemente con $S_{ut}$ y $S_{uc}$.',
+      en: 'A failure criterion for frictional materials - rock, soil, concrete, cast iron - whose strength **grows with confining pressure**. Defined by cohesion $c$ and friction angle $\\phi$, or equivalently by $S_{ut}$ and $S_{uc}$.',
     },
     see: ['von-mises-stress', 'principal-stress'],
   },
@@ -136,8 +136,8 @@ export const mechanicsGlossary: GlossaryEntry[] = [
     moduleId: 'mechanics',
     term: { es: 'Esfuerzo plano', en: 'Plane stress' },
     definition: {
-      es: 'Idealización 2D de un cuerpo **delgado** cargado en su plano: $\\sigma_{zz} = \\tau_{xz} = \\tau_{yz} = 0$ porque las caras son superficies libres. La deformación fuera del plano sí existe — la chapa adelgaza.',
-      en: 'A 2-D idealisation of a **thin** body loaded in its plane: $\\sigma_{zz} = \\tau_{xz} = \\tau_{yz} = 0$ because the faces are free surfaces. Out-of-plane strain does exist — the sheet thins.',
+      es: 'Idealización 2D de un cuerpo **delgado** cargado en su plano: $\\sigma_{zz} = \\tau_{xz} = \\tau_{yz} = 0$ porque las caras son superficies libres. La deformación fuera del plano sí existe - la chapa adelgaza.',
+      en: 'A 2-D idealisation of a **thin** body loaded in its plane: $\\sigma_{zz} = \\tau_{xz} = \\tau_{yz} = 0$ because the faces are free surfaces. Out-of-plane strain does exist - the sheet thins.',
     },
     see: ['plane-strain', 'constitutive-matrix'],
   },

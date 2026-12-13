@@ -61,7 +61,7 @@ export const fluidExercises: Exercise[] = [
     },
     steps: [
       {
-        title: { es: 'Caso 1 — agua en tubería', en: 'Case 1 — water in a pipe' },
+        title: { es: 'Caso 1 - agua en tubería', en: 'Case 1 - water in a pipe' },
         text: {
           es: 'En flujo interno la longitud característica es el **diámetro**. El criterio de transición en tubería es $\\mathrm{Re}_D > 4000$.',
           en: 'In internal flow the characteristic length is the **diameter**. The pipe transition criterion is $\\mathrm{Re}_D > 4000$.',
@@ -76,7 +76,7 @@ export const fluidExercises: Exercise[] = [
         },
       },
       {
-        title: { es: 'Caso 2 — aceite en la misma tubería', en: 'Case 2 — oil in the same pipe' },
+        title: { es: 'Caso 2 - aceite en la misma tubería', en: 'Case 2 - oil in the same pipe' },
         text: {
           es: 'Misma geometría y misma velocidad, pero la viscosidad es casi **290 veces mayor**. El efecto sobre el régimen es dramático.',
           en: 'Same geometry and same velocity, but the viscosity is almost **290 times larger**. The effect on the regime is dramatic.',
@@ -86,12 +86,12 @@ export const fluidExercises: Exercise[] = [
       {
         title: { es: 'Interpretación del caso 2', en: 'Reading case 2' },
         text: {
-          es: '$184 \\ll 2300$: **laminar**. Aquí **no debes activar ningún modelo de turbulencia** — hacerlo añadiría una viscosidad turbulenta espuria y sobreestimaría la pérdida de carga. La lección es que el régimen no lo fija la geometría ni la velocidad por separado: lo fija la combinación, y el fluido pesa tanto como el resto.',
-          en: '$184 \\ll 2300$: **laminar**. Here you must **not** switch on a turbulence model — doing so would add a spurious eddy viscosity and overestimate the pressure drop. The lesson is that the regime is set neither by geometry nor by velocity alone: it is the combination, and the fluid matters as much as anything else.',
+          es: '$184 \\ll 2300$: **laminar**. Aquí **no debes activar ningún modelo de turbulencia** - hacerlo añadiría una viscosidad turbulenta espuria y sobreestimaría la pérdida de carga. La lección es que el régimen no lo fija la geometría ni la velocidad por separado: lo fija la combinación, y el fluido pesa tanto como el resto.',
+          en: '$184 \\ll 2300$: **laminar**. Here you must **not** switch on a turbulence model - doing so would add a spurious eddy viscosity and overestimate the pressure drop. The lesson is that the regime is set neither by geometry nor by velocity alone: it is the combination, and the fluid matters as much as anything else.',
         },
       },
       {
-        title: { es: 'Caso 3 — aire sobre placa plana', en: 'Case 3 — air over a flat plate' },
+        title: { es: 'Caso 3 - aire sobre placa plana', en: 'Case 3 - air over a flat plate' },
         text: {
           es: 'En flujo externo sobre placa, la longitud característica es la **distancia al borde de ataque**, no la longitud total. El criterio de transición es $\\mathrm{Re}_x \\approx 5\\times10^{5}$.',
           en: 'In external flow over a plate, the characteristic length is the **distance from the leading edge**, not the total length. The transition criterion is $\\mathrm{Re}_x \\approx 5\\times10^{5}$.',
@@ -99,7 +99,7 @@ export const fluidExercises: Exercise[] = [
         tex: '\\mathrm{Re}_x = \\frac{U_\\infty x}{\\nu} = \\frac{30 \\times 0.20}{1.51\\times10^{-5}} = 3.97\\times10^{5}',
       },
       {
-        title: { es: 'Interpretación del caso 3 — el caso incómodo', en: 'Reading case 3 — the awkward one' },
+        title: { es: 'Interpretación del caso 3 - el caso incómodo', en: 'Reading case 3 - the awkward one' },
         text: {
           es: '$3.97\\times10^{5}$ está **justo por debajo** del crítico: es un punto de **transición**, exactamente la franja que ningún modelo RANS estándar predice bien. Un $k$-$\\varepsilon$ o un SST sin modelo de transición asumirá turbulencia desde el borde de ataque y sobreestimará la fricción; un cálculo laminar la subestimará. Si el resultado que buscas es el arrastre, necesitas un modelo de transición ($\\gamma$-$\\mathrm{Re}_\\theta$) o declarar la limitación en el informe.',
           en: '$3.97\\times10^{5}$ sits **just below** critical: this is a **transitional** point, exactly the band no standard RANS model predicts well. A $k$-$\\varepsilon$ or SST without a transition model will assume turbulence from the leading edge and overestimate friction; a laminar run will underestimate it. If drag is what you are after, you need a transition model ($\\gamma$-$\\mathrm{Re}_\\theta$) or you must declare the limitation in the report.',
@@ -190,23 +190,23 @@ export const fluidExercises: Exercise[] = [
         title: { es: 'Distancia al centroide de la primera celda', en: 'First cell centroid distance' },
         text: {
           es: 'Invertimos la definición de $y^+$ con el objetivo $y^+ = 1$. Éste es el valor que el solver usará, **no** la altura de la celda.',
-          en: 'Invert the definition of $y^+$ with the target $y^+ = 1$. This is the value the solver uses — **not** the cell height.',
+          en: 'Invert the definition of $y^+$ with the target $y^+ = 1$. This is the value the solver uses - **not** the cell height.',
         },
         tex: 'y = \\frac{y^{+}\\nu}{u_\\tau} = \\frac{1 \\times 1.5\\times10^{-5}}{0.976} = 1.54\\times10^{-5}\\ \\mathrm{m} = 15.4\\ \\mu\\mathrm{m}',
       },
       {
         title: { es: 'Altura de la primera celda', en: 'First cell height' },
         text: {
-          es: 'El centroide de una celda prismática está a media altura, así que la celda debe medir el doble. **Éste es el número que se introduce en el mallador.** Olvidar este factor 2 es el error más repetido del CFD: tendrías $y^+ \\approx 0.5$ (caro, pero inofensivo) o $y^+ \\approx 2$ (aceptable), según en qué dirección lo cometas — pero cometido sobre un objetivo de $y^+ = 30$, te deja en plena capa de transición.',
-          en: 'A prism cell’s centroid sits at half its height, so the cell must be twice as tall. **This is the number you type into the mesher.** Forgetting this factor of 2 is the most repeated error in CFD: it leaves you at $y^+ \\approx 0.5$ (expensive but harmless) or $y^+ \\approx 2$ (acceptable) depending on which way you err — but made on a $y^+ = 30$ target, it drops you squarely into the buffer layer.',
+          es: 'El centroide de una celda prismática está a media altura, así que la celda debe medir el doble. **Éste es el número que se introduce en el mallador.** Olvidar este factor 2 es el error más repetido del CFD: tendrías $y^+ \\approx 0.5$ (caro, pero inofensivo) o $y^+ \\approx 2$ (aceptable), según en qué dirección lo cometas - pero cometido sobre un objetivo de $y^+ = 30$, te deja en plena capa de transición.',
+          en: 'A prism cell’s centroid sits at half its height, so the cell must be twice as tall. **This is the number you type into the mesher.** Forgetting this factor of 2 is the most repeated error in CFD: it leaves you at $y^+ \\approx 0.5$ (expensive but harmless) or $y^+ \\approx 2$ (acceptable) depending on which way you err - but made on a $y^+ = 30$ target, it drops you squarely into the buffer layer.',
         },
         tex: '\\Delta y_1 = 2y = 3.07\\times10^{-5}\\ \\mathrm{m} = 0.031\\ \\mathrm{mm}',
       },
       {
         title: { es: 'Espesor de la capa límite a cubrir', en: 'Boundary layer thickness to cover' },
         text: {
-          es: 'La pila de inflación debe llegar al menos hasta aquí. Observa la escala del problema: la primera celda mide 0.031 mm y la capa límite 29 mm — **tres órdenes de magnitud**. Por eso hace falta crecimiento geométrico.',
-          en: 'The inflation stack must reach at least this far. Note the scale of the problem: the first cell is 0.031 mm and the boundary layer 29 mm — **three orders of magnitude**. That is why geometric growth is needed.',
+          es: 'La pila de inflación debe llegar al menos hasta aquí. Observa la escala del problema: la primera celda mide 0.031 mm y la capa límite 29 mm - **tres órdenes de magnitud**. Por eso hace falta crecimiento geométrico.',
+          en: 'The inflation stack must reach at least this far. Note the scale of the problem: the first cell is 0.031 mm and the boundary layer 29 mm - **three orders of magnitude**. That is why geometric growth is needed.',
         },
         tex: '\\delta \\approx \\frac{0.37\\,L}{\\mathrm{Re}_L^{1/5}} = \\frac{0.37 \\times 1.5}{19.04} = 0.0291\\ \\mathrm{m} = 29.1\\ \\mathrm{mm}',
       },
@@ -302,7 +302,7 @@ export const fluidExercises: Exercise[] = [
         title: { es: 'Malla B', en: 'Mesh B' },
         text: {
           es: 'Centroide en $y = 0.15$ mm. Cae de lleno en la **capa de transición** ($5 < y^+ < 30$). Aquí no vale ni $u^+ = y^+$ ni la ley logarítmica: el solver aplicará una de las dos y estará equivocado. **Esta malla es inutilizable**, y lo más perverso es que es *más fina* que la C, que sí sirve.',
-          en: 'Centroid at $y = 0.15$ mm. It falls squarely in the **buffer layer** ($5 < y^+ < 30$). Neither $u^+ = y^+$ nor the log law holds here: the solver will apply one of them and be wrong. **This mesh is unusable** — and the perverse part is that it is *finer* than C, which works.',
+          en: 'Centroid at $y = 0.15$ mm. It falls squarely in the **buffer layer** ($5 < y^+ < 30$). Neither $u^+ = y^+$ nor the log law holds here: the solver will apply one of them and be wrong. **This mesh is unusable** - and the perverse part is that it is *finer* than C, which works.',
         },
         tex: 'y^{+}_B = 6.51\\times10^{4} \\times 1.5\\times10^{-4} = 9.8 \\quad \\times',
       },
@@ -407,8 +407,8 @@ export const fluidExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '**1.** $N_2 = 2\\times10^{7} \\times 100^{9/4} = 2\\times10^{7} \\times 3.16\\times10^{4} = 6.3\\times10^{11}$ celdas, unas 630 000 millones. **2.** $6.3\\times10^{11} \\times 200$ B $= 1.3\\times10^{14}$ B $\\approx$ **126 TB por instantánea**, y una DNS necesita miles de instantáneas para extraer estadísticas. **3.** El costo total crece como $\\mathrm{Re}^{11/4}$, es decir $100^{2.75} = 10^{5.5} \\approx 3\\times10^{5}$: **unas 300 000 veces** más caro. **4.** «Una DNS de este conducto necesitaría $6\\times10^{11}$ celdas y unos 126 TB sólo para guardar un instante; está fuera de alcance en varios órdenes de magnitud. Con un RANS SST de $5\\times10^{6}$ celdas — cinco órdenes de magnitud menos — obtenemos el campo medio, que es lo que la pregunta de diseño necesita; si hiciera falta el contenido transitorio, lo razonable sería un DES, no una DNS.»',
-      en: '**1.** $N_2 = 2\\times10^{7} \\times 100^{9/4} = 2\\times10^{7} \\times 3.16\\times10^{4} = 6.3\\times10^{11}$ cells, about 630 billion. **2.** $6.3\\times10^{11} \\times 200$ B $= 1.3\\times10^{14}$ B $\\approx$ **126 TB per snapshot**, and a DNS needs thousands of snapshots to extract statistics. **3.** Total cost grows as $\\mathrm{Re}^{11/4}$, i.e. $100^{2.75} = 10^{5.5} \\approx 3\\times10^{5}$: **about 300,000 times** more expensive. **4.** “A DNS of this duct would need $6\\times10^{11}$ cells and roughly 126 TB just to store one instant; it is out of reach by several orders of magnitude. A SST RANS with $5\\times10^{6}$ cells — five orders of magnitude fewer — gives us the mean field, which is what the design question needs; if unsteady content were required, the sensible route is DES, not DNS.”',
+      es: '**1.** $N_2 = 2\\times10^{7} \\times 100^{9/4} = 2\\times10^{7} \\times 3.16\\times10^{4} = 6.3\\times10^{11}$ celdas, unas 630 000 millones. **2.** $6.3\\times10^{11} \\times 200$ B $= 1.3\\times10^{14}$ B $\\approx$ **126 TB por instantánea**, y una DNS necesita miles de instantáneas para extraer estadísticas. **3.** El costo total crece como $\\mathrm{Re}^{11/4}$, es decir $100^{2.75} = 10^{5.5} \\approx 3\\times10^{5}$: **unas 300 000 veces** más caro. **4.** «Una DNS de este conducto necesitaría $6\\times10^{11}$ celdas y unos 126 TB sólo para guardar un instante; está fuera de alcance en varios órdenes de magnitud. Con un RANS SST de $5\\times10^{6}$ celdas - cinco órdenes de magnitud menos - obtenemos el campo medio, que es lo que la pregunta de diseño necesita; si hiciera falta el contenido transitorio, lo razonable sería un DES, no una DNS.»',
+      en: '**1.** $N_2 = 2\\times10^{7} \\times 100^{9/4} = 2\\times10^{7} \\times 3.16\\times10^{4} = 6.3\\times10^{11}$ cells, about 630 billion. **2.** $6.3\\times10^{11} \\times 200$ B $= 1.3\\times10^{14}$ B $\\approx$ **126 TB per snapshot**, and a DNS needs thousands of snapshots to extract statistics. **3.** Total cost grows as $\\mathrm{Re}^{11/4}$, i.e. $100^{2.75} = 10^{5.5} \\approx 3\\times10^{5}$: **about 300,000 times** more expensive. **4.** “A DNS of this duct would need $6\\times10^{11}$ cells and roughly 126 TB just to store one instant; it is out of reach by several orders of magnitude. A SST RANS with $5\\times10^{6}$ cells - five orders of magnitude fewer - gives us the mean field, which is what the design question needs; if unsteady content were required, the sensible route is DES, not DNS.”',
     },
   },
 
@@ -478,8 +478,8 @@ export const fluidExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '**1. Unidireccional.** $0.02/300 = 0.007\\,\\%$, muy por debajo del 1 %; la geometría que ve el fluido no cambia. Masa añadida: $\\rho_f/\\rho_s = 1.5\\times10^{-4}$, despreciable. **2. Bidireccional, con riesgo alto de masa añadida.** $\\rho_f/\\rho_s = 0.37$ y $L/h = 80$ dan una razón de masa añadida muy superior a 1: el esquema particionado explícito divergirá. Hay que usar sub-iteraciones con relajación de Aitken o formulación monolítica. **3. Bidireccional, pese al criterio de desplazamiento.** $f_s = \\mathrm{St}\\,U/D = 0.21 \\times 4.5 / 0.12 = 7.9$ Hz, a menos de un 10 % de la frecuencia natural de 7.2 Hz: estás en zona de *lock-in* y la amplitud crecerá muy por encima de los 1.5 mm estáticos. Masa añadida despreciable (aire sobre acero). **4. Bidireccional, obligatoriamente.** El desplazamiento es el 80 % del paso de flujo: el sólido **define** la geometría del fluido. Además requiere malla móvil con remallado o capas deslizantes, y contacto cuando la lengüeta cierra. Masa añadida moderada: refrigerante denso sobre una lámina de 0.25 mm — conviene activar sub-iteraciones desde el principio.',
-      en: '**1. One-way.** $0.02/300 = 0.007\\,\\%$, far below 1 %; the geometry the fluid sees does not change. Added mass: $\\rho_f/\\rho_s = 1.5\\times10^{-4}$, negligible. **2. Two-way, with high added-mass risk.** $\\rho_f/\\rho_s = 0.37$ and $L/h = 80$ give an added-mass ratio well above 1: the explicit partitioned scheme will diverge. Use sub-iterations with Aitken relaxation, or a monolithic formulation. **3. Two-way, despite the displacement criterion.** $f_s = \\mathrm{St}\\,U/D = 0.21 \\times 4.5 / 0.12 = 7.9$ Hz, within 10 % of the 7.2 Hz natural frequency: you are in the lock-in band and the amplitude will grow far beyond the static 1.5 mm. Added mass negligible (air on steel). **4. Two-way, unavoidably.** The displacement is 80 % of the flow passage: the solid **defines** the fluid geometry. It also needs a moving mesh with remeshing or sliding layers, plus contact when the reed closes. Added mass moderate: a dense refrigerant on a 0.25 mm blade — switch sub-iterations on from the start.',
+      es: '**1. Unidireccional.** $0.02/300 = 0.007\\,\\%$, muy por debajo del 1 %; la geometría que ve el fluido no cambia. Masa añadida: $\\rho_f/\\rho_s = 1.5\\times10^{-4}$, despreciable. **2. Bidireccional, con riesgo alto de masa añadida.** $\\rho_f/\\rho_s = 0.37$ y $L/h = 80$ dan una razón de masa añadida muy superior a 1: el esquema particionado explícito divergirá. Hay que usar sub-iteraciones con relajación de Aitken o formulación monolítica. **3. Bidireccional, pese al criterio de desplazamiento.** $f_s = \\mathrm{St}\\,U/D = 0.21 \\times 4.5 / 0.12 = 7.9$ Hz, a menos de un 10 % de la frecuencia natural de 7.2 Hz: estás en zona de *lock-in* y la amplitud crecerá muy por encima de los 1.5 mm estáticos. Masa añadida despreciable (aire sobre acero). **4. Bidireccional, obligatoriamente.** El desplazamiento es el 80 % del paso de flujo: el sólido **define** la geometría del fluido. Además requiere malla móvil con remallado o capas deslizantes, y contacto cuando la lengüeta cierra. Masa añadida moderada: refrigerante denso sobre una lámina de 0.25 mm - conviene activar sub-iteraciones desde el principio.',
+      en: '**1. One-way.** $0.02/300 = 0.007\\,\\%$, far below 1 %; the geometry the fluid sees does not change. Added mass: $\\rho_f/\\rho_s = 1.5\\times10^{-4}$, negligible. **2. Two-way, with high added-mass risk.** $\\rho_f/\\rho_s = 0.37$ and $L/h = 80$ give an added-mass ratio well above 1: the explicit partitioned scheme will diverge. Use sub-iterations with Aitken relaxation, or a monolithic formulation. **3. Two-way, despite the displacement criterion.** $f_s = \\mathrm{St}\\,U/D = 0.21 \\times 4.5 / 0.12 = 7.9$ Hz, within 10 % of the 7.2 Hz natural frequency: you are in the lock-in band and the amplitude will grow far beyond the static 1.5 mm. Added mass negligible (air on steel). **4. Two-way, unavoidably.** The displacement is 80 % of the flow passage: the solid **defines** the fluid geometry. It also needs a moving mesh with remeshing or sliding layers, plus contact when the reed closes. Added mass moderate: a dense refrigerant on a 0.25 mm blade - switch sub-iterations on from the start.',
     },
   },
 ]

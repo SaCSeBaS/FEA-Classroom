@@ -2,7 +2,7 @@ import type { GlossaryEntry } from '../types'
 
 /**
  * Vocabulary of the mathematical formulation. These are the words that appear
- * in solver manuals and error messages — knowing them in both languages is the
+ * in solver manuals and error messages - knowing them in both languages is the
  * difference between reading a log and guessing at it.
  */
 export const formulationGlossary: GlossaryEntry[] = [
@@ -21,8 +21,8 @@ export const formulationGlossary: GlossaryEntry[] = [
     moduleId: 'formulation',
     term: { es: 'Forma débil', en: 'Weak form' },
     definition: {
-      es: 'Enunciado integral equivalente a la forma fuerte, obtenido multiplicando el residuo por una función de peso e integrando por partes. Sólo exige continuidad $C^0$ — la función continua entre elementos, su derivada puede saltar — y absorbe las condiciones naturales. Es el principio de los trabajos virtuales.',
-      en: 'An integral statement equivalent to the strong form, obtained by multiplying the residual by a weight function and integrating by parts. It only requires $C^0$ continuity — the function continuous across elements, its derivative free to jump — and absorbs the natural conditions. It is the principle of virtual work.',
+      es: 'Enunciado integral equivalente a la forma fuerte, obtenido multiplicando el residuo por una función de peso e integrando por partes. Sólo exige continuidad $C^0$ - la función continua entre elementos, su derivada puede saltar - y absorbe las condiciones naturales. Es el principio de los trabajos virtuales.',
+      en: 'An integral statement equivalent to the strong form, obtained by multiplying the residual by a weight function and integrating by parts. It only requires $C^0$ continuity - the function continuous across elements, its derivative free to jump - and absorbs the natural conditions. It is the principle of virtual work.',
     },
     see: ['strong-form', 'weight-function', 'shape-function'],
   },

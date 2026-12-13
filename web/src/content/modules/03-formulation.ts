@@ -82,14 +82,14 @@ export const formulation: Module = {
             { sym: '\\vec{\\varepsilon}', desc: { es: 'Tensor de deformaciones infinitesimales', en: 'Infinitesimal strain tensor' }, unit: '-' },
             { sym: '\\mat{D}', desc: { es: 'Matriz constitutiva del material (Módulo 2)', en: 'Material constitutive matrix (Module 2)' }, unit: '\\mathrm{Pa}' },
             { sym: '\\vec{b}', desc: { es: 'Fuerza de cuerpo por unidad de volumen', en: 'Body force per unit volume' }, unit: '\\mathrm{N/m^3}' },
-            { sym: '\\vec{u}', desc: { es: 'Campo de desplazamientos — la incógnita', en: 'Displacement field — the unknown' }, unit: '\\mathrm{m}' },
+            { sym: '\\vec{u}', desc: { es: 'Campo de desplazamientos - la incógnita', en: 'Displacement field - the unknown' }, unit: '\\mathrm{m}' },
           ],
         },
         {
           kind: 'p',
           text: {
             es: 'Sustituyendo la cinemática en la constitutiva y ésta en el equilibrio se obtiene una sola ecuación vectorial en $\\vec{u}$, la **ecuación de Navier**:',
-            en: 'Substituting kinematics into the constitutive law and that into equilibrium gives a single vector equation in $\\vec{u}$ — the **Navier equation**:',
+            en: 'Substituting kinematics into the constitutive law and that into equilibrium gives a single vector equation in $\\vec{u}$ - the **Navier equation**:',
           },
         },
         {
@@ -213,8 +213,8 @@ export const formulation: Module = {
           tone: 'key',
           title: { es: 'Los nombres no son arbitrarios', en: 'The names are not arbitrary' },
           text: {
-            es: 'Se llaman **naturales** porque, al pasar a la forma débil, aparecen *solas* dentro de la formulación: no hay que imponerlas, salen del propio desarrollo. Las **esenciales**, en cambio, hay que imponerlas a mano sobre el espacio de funciones admisibles. Esa asimetría explica medio comportamiento de tu software — por ejemplo, por qué una cara libre no necesita que definas nada.',
-            en: 'They are called **natural** because, when you move to the weak form, they appear *by themselves* inside the formulation: you never impose them, they fall out of the derivation. **Essential** conditions, by contrast, must be imposed by hand on the space of admissible functions. That asymmetry explains half of your software’s behaviour — for instance, why a free face needs no definition at all.',
+            es: 'Se llaman **naturales** porque, al pasar a la forma débil, aparecen *solas* dentro de la formulación: no hay que imponerlas, salen del propio desarrollo. Las **esenciales**, en cambio, hay que imponerlas a mano sobre el espacio de funciones admisibles. Esa asimetría explica medio comportamiento de tu software - por ejemplo, por qué una cara libre no necesita que definas nada.',
+            en: 'They are called **natural** because, when you move to the weak form, they appear *by themselves* inside the formulation: you never impose them, they fall out of the derivation. **Essential** conditions, by contrast, must be imposed by hand on the space of admissible functions. That asymmetry explains half of your software’s behaviour - for instance, why a free face needs no definition at all.',
           },
         },
 
@@ -234,12 +234,12 @@ export const formulation: Module = {
               en: 'At each boundary point you may impose **either the essential or the natural** condition, but **never both**: fixing displacement *and* force at the same point over-determines the problem. Do it in a solver and it will either ignore one or fail.',
             },
             {
-              es: 'Hace falta **al menos una condición esencial** por cada movimiento de cuerpo rígido. Sin ella la solución queda indeterminada salvo una traslación — matemáticamente, el operador tiene núcleo no trivial.',
-              en: 'You need **at least one essential condition** per rigid-body motion. Without it the solution is undetermined up to a translation — mathematically, the operator has a non-trivial null space.',
+              es: 'Hace falta **al menos una condición esencial** por cada movimiento de cuerpo rígido. Sin ella la solución queda indeterminada salvo una traslación - matemáticamente, el operador tiene núcleo no trivial.',
+              en: 'You need **at least one essential condition** per rigid-body motion. Without it the solution is undetermined up to a translation - mathematically, the operator has a non-trivial null space.',
             },
             {
               es: 'Si **todas** las condiciones son naturales (problema de Neumann puro), la solución existe sólo si las cargas están en equilibrio global, y aun así es única salvo movimiento de cuerpo rígido.',
-              en: 'If **all** conditions are natural (a pure Neumann problem), a solution exists only if the loads are in global equilibrium — and even then it is unique only up to rigid-body motion.',
+              en: 'If **all** conditions are natural (a pure Neumann problem), a solution exists only if the loads are in global equilibrium - and even then it is unique only up to rigid-body motion.',
             },
           ],
         },
@@ -268,8 +268,8 @@ export const formulation: Module = {
           tex: '-\\frac{\\dd}{\\dd x}\\!\\left(k(x)\\,\\frac{\\dd \\phi}{\\dd x}\\right) = f(x) \\qquad\\text{o, en 3D,}\\qquad -\\nabla\\cdot\\left(k\\,\\nabla\\phi\\right) = f',
           tags: ['field-problem', 'strong-form', 'pde'],
           caption: {
-            es: 'Un flujo proporcional a un gradiente, que se conserva. Cambia el nombre de $\\phi$, de $k$ y de $f$ según la física; la matemática — y el código — son idénticos.',
-            en: 'A flux proportional to a gradient, which is conserved. The names of $\\phi$, $k$ and $f$ change with the physics; the mathematics — and the code — are identical.',
+            es: 'Un flujo proporcional a un gradiente, que se conserva. Cambia el nombre de $\\phi$, de $k$ y de $f$ según la física; la matemática - y el código - son idénticos.',
+            en: 'A flux proportional to a gradient, which is conserved. The names of $\\phi$, $k$ and $f$ change with the physics; the mathematics - and the code - are identical.',
           },
           vars: [
             { sym: '\\phi', desc: { es: 'Variable de campo: desplazamiento, temperatura, potencial', en: 'Field variable: displacement, temperature, potential' }, unit: '-' },
@@ -342,12 +342,12 @@ export const formulation: Module = {
           ordered: true,
           items: [
             {
-              es: '**Continuidad.** La ecuación contiene $u\'\'$. Tu función aproximada tiene que ser derivable dos veces en *todo* el dominio. Una interpolación lineal a trozos — justo lo que el MEF quiere usar — tiene un pico en cada nodo: su segunda derivada no existe ahí. Queda descalificada de entrada.',
-              en: '**Continuity.** The equation contains $u\'\'$. Your approximate function must be twice differentiable across the *whole* domain. A piecewise-linear interpolation — exactly what FEM wants to use — has a kink at every node: its second derivative does not exist there. Disqualified from the start.',
+              es: '**Continuidad.** La ecuación contiene $u\'\'$. Tu función aproximada tiene que ser derivable dos veces en *todo* el dominio. Una interpolación lineal a trozos - justo lo que el MEF quiere usar - tiene un pico en cada nodo: su segunda derivada no existe ahí. Queda descalificada de entrada.',
+              en: '**Continuity.** The equation contains $u\'\'$. Your approximate function must be twice differentiable across the *whole* domain. A piecewise-linear interpolation - exactly what FEM wants to use - has a kink at every node: its second derivative does not exist there. Disqualified from the start.',
             },
             {
               es: '**Exigencia puntual.** Pedir que se cumpla en cada uno de los infinitos puntos del dominio es imposible con un número finito de incógnitas. Hay que relajar «en todo punto» a algo más débil, pero que siga siendo equivalente.',
-              en: '**Pointwise demand.** Asking it to hold at every one of infinitely many points is impossible with finitely many unknowns. “Everywhere” has to be relaxed to something weaker — yet still equivalent.',
+              en: '**Pointwise demand.** Asking it to hold at every one of infinitely many points is impossible with finitely many unknowns. “Everywhere” has to be relaxed to something weaker - yet still equivalent.',
             },
           ],
         },
@@ -395,8 +395,8 @@ export const formulation: Module = {
         {
           kind: 'p',
           text: {
-            es: 'La forma fuerte pide que el residuo sea cero en cada punto. La forma débil pide algo más modesto: que el residuo sea cero **en promedio ponderado**, para una familia suficientemente rica de pesos. Resulta que, si la familia de pesos es *arbitraria*, ambas exigencias son **exactamente equivalentes** — no se pierde nada.',
-            en: 'The strong form demands the residual vanish at every point. The weak form asks something more modest: that the residual vanish **in a weighted average sense**, for a rich enough family of weights. It turns out that if the family of weights is *arbitrary*, both demands are **exactly equivalent** — nothing is lost.',
+            es: 'La forma fuerte pide que el residuo sea cero en cada punto. La forma débil pide algo más modesto: que el residuo sea cero **en promedio ponderado**, para una familia suficientemente rica de pesos. Resulta que, si la familia de pesos es *arbitraria*, ambas exigencias son **exactamente equivalentes** - no se pierde nada.',
+            en: 'The strong form demands the residual vanish at every point. The weak form asks something more modest: that the residual vanish **in a weighted average sense**, for a rich enough family of weights. It turns out that if the family of weights is *arbitrary*, both demands are **exactly equivalent** - nothing is lost.',
           },
         },
 
@@ -415,8 +415,8 @@ export const formulation: Module = {
             {
               title: { es: 'Multiplicar por una función de peso e integrar', en: 'Multiply by a weight function and integrate' },
               text: {
-                es: 'Elegimos una función $w(x)$ **arbitraria**, salvo una condición: debe anularse donde el desplazamiento está impuesto. Multiplicamos e integramos sobre todo el dominio. Si esto vale para *toda* $w$ admisible, entonces $R \\equiv 0$ — es el lema fundamental del cálculo variacional.',
-                en: 'Pick an **arbitrary** function $w(x)$, subject to one condition: it must vanish wherever the displacement is prescribed. Multiply and integrate over the whole domain. If this holds for *every* admissible $w$, then $R \\equiv 0$ — that is the fundamental lemma of the calculus of variations.',
+                es: 'Elegimos una función $w(x)$ **arbitraria**, salvo una condición: debe anularse donde el desplazamiento está impuesto. Multiplicamos e integramos sobre todo el dominio. Si esto vale para *toda* $w$ admisible, entonces $R \\equiv 0$ - es el lema fundamental del cálculo variacional.',
+                en: 'Pick an **arbitrary** function $w(x)$, subject to one condition: it must vanish wherever the displacement is prescribed. Multiply and integrate over the whole domain. If this holds for *every* admissible $w$, then $R \\equiv 0$ - that is the fundamental lemma of the calculus of variations.',
               },
               tex: '\\int_0^L w(x)\\left[\\frac{\\dd}{\\dd x}\\!\\left(EA\\,\\frac{\\dd u}{\\dd x}\\right) + q\\right]\\dd x = 0',
             },
@@ -452,8 +452,8 @@ export const formulation: Module = {
           tex: '\\int_0^L \\frac{\\dd w}{\\dd x}\\,EA\\,\\frac{\\dd u}{\\dd x}\\,\\dd x \\;=\\; \\int_0^L w\\,q\\,\\dd x \\;+\\; w(L)\\,\\bar{N} \\qquad \\forall\\, w \\text{ admisible}',
           tags: ['weak-form', 'bar', 'variational'],
           caption: {
-            es: 'Izquierda: **trabajo interno**, bilineal y simétrica en $u$ y $w$ — de ahí saldrá una matriz de rigidez simétrica. Derecha: **trabajo externo** de las cargas distribuidas y puntuales.',
-            en: 'Left: **internal work**, bilinear and symmetric in $u$ and $w$ — this is where a symmetric stiffness matrix comes from. Right: **external work** of the distributed and point loads.',
+            es: 'Izquierda: **trabajo interno**, bilineal y simétrica en $u$ y $w$ - de ahí saldrá una matriz de rigidez simétrica. Derecha: **trabajo externo** de las cargas distribuidas y puntuales.',
+            en: 'Left: **internal work**, bilinear and symmetric in $u$ and $w$ - this is where a symmetric stiffness matrix comes from. Right: **external work** of the distributed and point loads.',
           },
           vars: [
             { sym: 'u', desc: { es: 'Función de prueba (*trial*): la solución buscada', en: 'Trial function: the solution sought' }, unit: '\\mathrm{m}' },
@@ -477,8 +477,8 @@ export const formulation: Module = {
           rows: [
             [
               { es: 'Derivada máxima sobre $u$', en: 'Highest derivative on $u$' },
-              { es: '$u\'\'$ — segunda', en: '$u\'\'$ — second' },
-              { es: '$u\'$ — primera', en: '$u\'$ — first' },
+              { es: '$u\'\'$ - segunda', en: '$u\'\'$ - second' },
+              { es: '$u\'$ - primera', en: '$u\'$ - first' },
             ],
             [
               { es: 'Continuidad exigida', en: 'Continuity required' },
@@ -503,7 +503,7 @@ export const formulation: Module = {
             [
               { es: 'Admite interpolación lineal a trozos', en: 'Admits piecewise-linear interpolation' },
               { es: 'No', en: 'No' },
-              { es: 'Sí — y ahí está todo el MEF', en: 'Yes — and that is the whole of FEM' },
+              { es: 'Sí - y ahí está todo el MEF', en: 'Yes - and that is the whole of FEM' },
             ],
           ],
         },
@@ -512,8 +512,8 @@ export const formulation: Module = {
           tone: 'key',
           title: { es: 'Por qué baja el requisito de continuidad', en: 'Why the continuity requirement drops' },
           text: {
-            es: 'Una función «sombrero» lineal a trozos tiene derivada **escalonada**: discontinua, pero perfectamente integrable. Su segunda derivada sería una delta de Dirac — infinita — y por eso la forma fuerte la rechaza. La forma débil sólo necesita que $\\int (u\')^2\\,\\dd x$ sea finita, y lo es. **La integral tolera lo que la derivada puntual no.**',
-            en: 'A piecewise-linear “hat” function has a **step** derivative: discontinuous, but perfectly integrable. Its second derivative would be a Dirac delta — infinite — which is why the strong form rejects it. The weak form only needs $\\int (u\')^2\\,\\dd x$ to be finite, and it is. **The integral tolerates what the pointwise derivative cannot.**',
+            es: 'Una función «sombrero» lineal a trozos tiene derivada **escalonada**: discontinua, pero perfectamente integrable. Su segunda derivada sería una delta de Dirac - infinita - y por eso la forma fuerte la rechaza. La forma débil sólo necesita que $\\int (u\')^2\\,\\dd x$ sea finita, y lo es. **La integral tolera lo que la derivada puntual no.**',
+            en: 'A piecewise-linear “hat” function has a **step** derivative: discontinuous, but perfectly integrable. Its second derivative would be a Dirac delta - infinite - which is why the strong form rejects it. The weak form only needs $\\int (u\')^2\\,\\dd x$ to be finite, and it is. **The integral tolerates what the pointwise derivative cannot.**',
           },
         },
         {
@@ -532,8 +532,8 @@ export const formulation: Module = {
           tone: 'note',
           title: { es: 'Las vigas son otra historia', en: 'Beams are a different story' },
           text: {
-            es: 'La ecuación de la viga de Euler–Bernoulli es de cuarto orden, $EI\\,v^{(4)} = p$. Integrando por partes **dos veces** queda $\\int EI\\,v\'\'\\,w\'\'\\,\\dd x$: todavía con segundas derivadas. Por eso los elementos de viga clásicos exigen continuidad $C^1$ — deben compartir con sus vecinos el desplazamiento **y** el giro — y por eso sus funciones de forma son polinomios de Hermite cúbicos y no rectas (Módulo 4).',
-            en: 'The Euler–Bernoulli beam equation is fourth order, $EI\\,v^{(4)} = p$. Integrating by parts **twice** leaves $\\int EI\\,v\'\'\\,w\'\'\\,\\dd x$: still second derivatives. That is why classical beam elements require $C^1$ continuity — they must share displacement **and** rotation with their neighbours — and why their shape functions are cubic Hermite polynomials rather than straight lines (Module 4).',
+            es: 'La ecuación de la viga de Euler–Bernoulli es de cuarto orden, $EI\\,v^{(4)} = p$. Integrando por partes **dos veces** queda $\\int EI\\,v\'\'\\,w\'\'\\,\\dd x$: todavía con segundas derivadas. Por eso los elementos de viga clásicos exigen continuidad $C^1$ - deben compartir con sus vecinos el desplazamiento **y** el giro - y por eso sus funciones de forma son polinomios de Hermite cúbicos y no rectas (Módulo 4).',
+            en: 'The Euler–Bernoulli beam equation is fourth order, $EI\\,v^{(4)} = p$. Integrating by parts **twice** leaves $\\int EI\\,v\'\'\\,w\'\'\\,\\dd x$: still second derivatives. That is why classical beam elements require $C^1$ continuity - they must share displacement **and** rotation with their neighbours - and why their shape functions are cubic Hermite polynomials rather than straight lines (Module 4).',
           },
         },
 
@@ -541,8 +541,8 @@ export const formulation: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Repitiendo exactamente el mismo procedimiento sobre la ecuación de equilibrio tridimensional — multiplicar por un campo vectorial de peso, integrar sobre $\\Omega$ y aplicar el teorema de la divergencia en lugar de la integración por partes — se llega a:',
-            en: 'Repeating exactly the same procedure on the three-dimensional equilibrium equation — multiply by a vector weight field, integrate over $\\Omega$ and apply the divergence theorem instead of integration by parts — leads to:',
+            es: 'Repitiendo exactamente el mismo procedimiento sobre la ecuación de equilibrio tridimensional - multiplicar por un campo vectorial de peso, integrar sobre $\\Omega$ y aplicar el teorema de la divergencia en lugar de la integración por partes - se llega a:',
+            en: 'Repeating exactly the same procedure on the three-dimensional equilibrium equation - multiply by a vector weight field, integrate over $\\Omega$ and apply the divergence theorem instead of integration by parts - leads to:',
           },
         },
         {
@@ -594,8 +594,8 @@ export const formulation: Module = {
           tone: 'warning',
           title: { es: 'El error conceptual más repetido', en: 'The most repeated conceptual error' },
           text: {
-            es: 'La forma débil **no es una aproximación**. Es exactamente equivalente a la fuerte si $w$ es arbitraria. La aproximación llega después, cuando restringimos $u$ y $w$ a un espacio de dimensión finita — las funciones de forma. Confundir ambos pasos lleva a creer que el MEF «suaviza la física», y no es así: el MEF restringe el espacio de soluciones, no la física.',
-            en: 'The weak form **is not an approximation**. It is exactly equivalent to the strong form as long as $w$ is arbitrary. The approximation comes later, when we restrict $u$ and $w$ to a finite-dimensional space — the shape functions. Conflating the two steps leads people to believe FEM “smooths the physics”, which it does not: FEM restricts the solution space, not the physics.',
+            es: 'La forma débil **no es una aproximación**. Es exactamente equivalente a la fuerte si $w$ es arbitraria. La aproximación llega después, cuando restringimos $u$ y $w$ a un espacio de dimensión finita - las funciones de forma. Confundir ambos pasos lleva a creer que el MEF «suaviza la física», y no es así: el MEF restringe el espacio de soluciones, no la física.',
+            en: 'The weak form **is not an approximation**. It is exactly equivalent to the strong form as long as $w$ is arbitrary. The approximation comes later, when we restrict $u$ and $w$ to a finite-dimensional space - the shape functions. Conflating the two steps leads people to believe FEM “smooths the physics”, which it does not: FEM restricts the solution space, not the physics.',
           },
         },
         {
@@ -654,7 +654,7 @@ export const formulation: Module = {
           },
           vars: [
             { sym: '\\phi_j', desc: { es: 'Funciones base conocidas, linealmente independientes', en: 'Known, linearly independent basis functions' }, unit: '-' },
-            { sym: 'a_j', desc: { es: 'Coeficientes a determinar — $n$ incógnitas', en: 'Coefficients to be determined — $n$ unknowns' }, unit: '\\mathrm{m}' },
+            { sym: 'a_j', desc: { es: 'Coeficientes a determinar - $n$ incógnitas', en: 'Coefficients to be determined - $n$ unknowns' }, unit: '\\mathrm{m}' },
             { sym: 'n', desc: { es: 'Dimensión del espacio de aproximación', en: 'Dimension of the approximation space' }, unit: '-' },
           ],
         },
@@ -711,7 +711,7 @@ export const formulation: Module = {
             ],
             [
               { es: '**Galerkin**', en: '**Galerkin**' },
-              { es: '$W_i = \\phi_i$ — ¡las mismas funciones base!', en: '$W_i = \\phi_i$ — the very same basis functions!' },
+              { es: '$W_i = \\phi_i$ - ¡las mismas funciones base!', en: '$W_i = \\phi_i$ - the very same basis functions!' },
               { es: 'Residuo ortogonal al espacio de aproximación', en: 'Residual orthogonal to the approximation space' },
               { es: '**El que usa el MEF.** Simétrico y óptimo en energía', en: '**The one FEM uses.** Symmetric and energy-optimal' },
             ],
@@ -746,8 +746,8 @@ export const formulation: Module = {
               en: '**Symmetry.** If $u$ and $w$ are expanded in the *same* basis, the bilinear form $\\int w\'\\,EA\\,u\'\\,\\dd x$ produces a matrix with $K_{ij} = K_{ji}$. That halves the memory, enables Cholesky factorisation and guarantees real eigenvalues in modal analysis (Module 7). Any other choice destroys symmetry.',
             },
             {
-              es: '**Optimalidad.** Para operadores autoadjuntos — elasticidad, conducción, todo lo que tiene un principio variacional — la solución de Galerkin es la **mejor aproximación posible** dentro del espacio elegido, medida en la norma de energía. Ninguna otra combinación de las mismas $\\phi_j$ se acerca más.',
-              en: '**Optimality.** For self-adjoint operators — elasticity, conduction, anything with a variational principle — the Galerkin solution is the **best possible approximation** within the chosen space, measured in the energy norm. No other combination of the same $\\phi_j$ gets closer.',
+              es: '**Optimalidad.** Para operadores autoadjuntos - elasticidad, conducción, todo lo que tiene un principio variacional - la solución de Galerkin es la **mejor aproximación posible** dentro del espacio elegido, medida en la norma de energía. Ninguna otra combinación de las mismas $\\phi_j$ se acerca más.',
+              en: '**Optimality.** For self-adjoint operators - elasticity, conduction, anything with a variational principle - the Galerkin solution is the **best possible approximation** within the chosen space, measured in the energy norm. No other combination of the same $\\phi_j$ gets closer.',
             },
             {
               es: '**Equivalencia variacional.** Galerkin coincide exactamente con minimizar la energía potencial. Es la conexión que veremos en [la próxima sesión](/learn/formulation/minimum-potential-energy), y da una lectura física a cada operación algebraica.',
@@ -837,8 +837,8 @@ export const formulation: Module = {
           tone: 'key',
           title: { es: 'Lo que acabas de ver, en pequeño', en: 'What you just saw, in miniature' },
           text: {
-            es: 'Dos hechos centrales del MEF aparecen ya en este ejemplo de juguete. Primero: **los desplazamientos nodales son mucho más precisos que el campo interior** — aquí son exactos. En 1D esto es un teorema (superconvergencia nodal), y en 2D y 3D sigue siendo cierto en tendencia. Segundo: **el esfuerzo del elemento es una media**, no un valor puntual, y por eso aparece discontinuo entre elementos y necesita promediarse en los nodos.',
-            en: 'Two central facts of FEM already show up in this toy example. First: **nodal displacements are far more accurate than the interior field** — here they are exact. In 1-D this is a theorem (nodal superconvergence), and in 2-D and 3-D it still holds as a trend. Second: **element stress is an average**, not a point value, which is why it comes out discontinuous between elements and needs nodal averaging.',
+            es: 'Dos hechos centrales del MEF aparecen ya en este ejemplo de juguete. Primero: **los desplazamientos nodales son mucho más precisos que el campo interior** - aquí son exactos. En 1D esto es un teorema (superconvergencia nodal), y en 2D y 3D sigue siendo cierto en tendencia. Segundo: **el esfuerzo del elemento es una media**, no un valor puntual, y por eso aparece discontinuo entre elementos y necesita promediarse en los nodos.',
+            en: 'Two central facts of FEM already show up in this toy example. First: **nodal displacements are far more accurate than the interior field** - here they are exact. In 1-D this is a theorem (nodal superconvergence), and in 2-D and 3-D it still holds as a trend. Second: **element stress is an average**, not a point value, which is why it comes out discontinuous between elements and needs nodal averaging.',
           },
         },
 
@@ -926,8 +926,8 @@ export const formulation: Module = {
           tone: 'note',
           title: { es: 'El enunciado del principio', en: 'The statement of the principle' },
           text: {
-            es: 'De todos los campos de desplazamiento **cinemáticamente admisibles** — continuos y que respetan los apoyos —, el que ocurre en la realidad es el que hace **estacionaria** (y en elasticidad lineal, mínima) la energía potencial total. Es el mismo principio que hace que una pelota ruede al fondo de un cuenco, escrito para un continuo con infinitos grados de libertad.',
-            en: 'Of all **kinematically admissible** displacement fields — continuous and respecting the supports — the one that actually occurs makes total potential energy **stationary** (and, in linear elasticity, minimum). It is the same principle that sends a ball to the bottom of a bowl, written for a continuum with infinitely many degrees of freedom.',
+            es: 'De todos los campos de desplazamiento **cinemáticamente admisibles** - continuos y que respetan los apoyos -, el que ocurre en la realidad es el que hace **estacionaria** (y en elasticidad lineal, mínima) la energía potencial total. Es el mismo principio que hace que una pelota ruede al fondo de un cuenco, escrito para un continuo con infinitos grados de libertad.',
+            en: 'Of all **kinematically admissible** displacement fields - continuous and respecting the supports - the one that actually occurs makes total potential energy **stationary** (and, in linear elasticity, minimum). It is the same principle that sends a ball to the bottom of a bowl, written for a continuum with infinitely many degrees of freedom.',
           },
         },
 
@@ -945,8 +945,8 @@ export const formulation: Module = {
             {
               title: { es: 'Perturbar el campo', en: 'Perturb the field' },
               text: {
-                es: 'Tomamos $u + \\epsilon\\,v$, donde $v$ es cualquier variación admisible — continua y nula donde hay apoyo — y $\\epsilon$ un escalar pequeño. Sustituimos en $\\Pi$ y desarrollamos el cuadrado.',
-                en: 'Take $u + \\epsilon\\,v$, where $v$ is any admissible variation — continuous and zero at supports — and $\\epsilon$ a small scalar. Substitute into $\\Pi$ and expand the square.',
+                es: 'Tomamos $u + \\epsilon\\,v$, donde $v$ es cualquier variación admisible - continua y nula donde hay apoyo - y $\\epsilon$ un escalar pequeño. Sustituimos en $\\Pi$ y desarrollamos el cuadrado.',
+                en: 'Take $u + \\epsilon\\,v$, where $v$ is any admissible variation - continuous and zero at supports - and $\\epsilon$ a small scalar. Substitute into $\\Pi$ and expand the square.',
               },
               tex: '\\Pi(u + \\epsilon v) = \\frac{1}{2}\\int_0^L EA\\,(u\' + \\epsilon v\')^2\\,\\dd x - \\int_0^L q\\,(u + \\epsilon v)\\,\\dd x - \\bar{N}\\,(u+\\epsilon v)(L)',
             },
@@ -983,8 +983,8 @@ export const formulation: Module = {
           kind: 'callout',
           tone: 'key',
           text: {
-            es: 'Para problemas autoadjuntos — toda la elastostática lineal — **Galerkin y Rayleigh–Ritz dan exactamente el mismo sistema de ecuaciones**. No son métodos rivales: son dos lecturas de la misma operación. Galerkin existe porque hay problemas (convección, plasticidad no asociada) que carecen de funcional de energía; en los que sí lo tienen, la energía da la intuición.',
-            en: 'For self-adjoint problems — all of linear elastostatics — **Galerkin and Rayleigh–Ritz give exactly the same system of equations**. They are not rival methods but two readings of the same operation. Galerkin exists because some problems (convection, non-associated plasticity) have no energy functional; for those that do, energy supplies the intuition.',
+            es: 'Para problemas autoadjuntos - toda la elastostática lineal - **Galerkin y Rayleigh–Ritz dan exactamente el mismo sistema de ecuaciones**. No son métodos rivales: son dos lecturas de la misma operación. Galerkin existe porque hay problemas (convección, plasticidad no asociada) que carecen de funcional de energía; en los que sí lo tienen, la energía da la intuición.',
+            en: 'For self-adjoint problems - all of linear elastostatics - **Galerkin and Rayleigh–Ritz give exactly the same system of equations**. They are not rival methods but two readings of the same operation. Galerkin exists because some problems (convection, non-associated plasticity) have no energy functional; for those that do, energy supplies the intuition.',
           },
         },
 
@@ -1003,8 +1003,8 @@ export const formulation: Module = {
           tex: '\\frac{\\partial \\Pi}{\\partial a_i} = 0 \\qquad i = 1,\\dots,n',
           tags: ['energy', 'ritz', 'variational'],
           caption: {
-            es: 'Minimizar una función de $n$ variables: anular sus $n$ derivadas parciales. Esto genera $n$ ecuaciones algebraicas lineales — el sistema del MEF.',
-            en: 'Minimising a function of $n$ variables: set its $n$ partial derivatives to zero. This generates $n$ linear algebraic equations — the FEM system.',
+            es: 'Minimizar una función de $n$ variables: anular sus $n$ derivadas parciales. Esto genera $n$ ecuaciones algebraicas lineales - el sistema del MEF.',
+            en: 'Minimising a function of $n$ variables: set its $n$ partial derivatives to zero. This generates $n$ linear algebraic equations - the FEM system.',
           },
         },
         {
@@ -1104,15 +1104,15 @@ export const formulation: Module = {
           tone: 'warning',
           title: { es: 'La cota tiene letra pequeña', en: 'The bound has fine print' },
           text: {
-            es: 'Sólo vale para elementos **compatibles** (continuidad $C^0$ garantizada entre elementos), basados en desplazamientos y con integración **exacta**. La integración reducida, los modos incompatibles y las formulaciones mixtas están diseñados precisamente para *romper* esta cota y compensar el exceso de rigidez — por eso funcionan, y por eso a veces dan resultados que convergen desde arriba (Módulo 4).',
-            en: 'It only holds for **compatible** elements ($C^0$ continuity guaranteed between elements), displacement-based, with **exact** integration. Reduced integration, incompatible modes and mixed formulations are designed precisely to *break* this bound and offset the excess stiffness — that is why they work, and why they sometimes converge from above (Module 4).',
+            es: 'Sólo vale para elementos **compatibles** (continuidad $C^0$ garantizada entre elementos), basados en desplazamientos y con integración **exacta**. La integración reducida, los modos incompatibles y las formulaciones mixtas están diseñados precisamente para *romper* esta cota y compensar el exceso de rigidez - por eso funcionan, y por eso a veces dan resultados que convergen desde arriba (Módulo 4).',
+            en: 'It only holds for **compatible** elements ($C^0$ continuity guaranteed between elements), displacement-based, with **exact** integration. Reduced integration, incompatible modes and mixed formulations are designed precisely to *break* this bound and offset the excess stiffness - that is why they work, and why they sometimes converge from above (Module 4).',
           },
         },
         {
           kind: 'p',
           text: {
-            es: 'Hasta aquí todo ha sido continuo: funciones $\\phi_j$ definidas sobre el dominio entero. El salto al MEF de verdad consiste en elegir esas funciones de una manera muy concreta — locales, a trozos y con un nodo cada una. Eso son [las funciones de forma](/learn/formulation/shape-functions).',
-            en: 'Everything so far has been continuous: functions $\\phi_j$ defined over the whole domain. The jump to real FEM consists in choosing those functions in a very specific way — local, piecewise, one per node. Those are [the shape functions](/learn/formulation/shape-functions).',
+            es: 'Hasta aquí todo ha sido continuo: funciones $\\phi_j$ definidas sobre el dominio entero. El salto al MEF de verdad consiste en elegir esas funciones de una manera muy concreta - locales, a trozos y con un nodo cada una. Eso son [las funciones de forma](/learn/formulation/shape-functions).',
+            en: 'Everything so far has been continuous: functions $\\phi_j$ defined over the whole domain. The jump to real FEM consists in choosing those functions in a very specific way - local, piecewise, one per node. Those are [the shape functions](/learn/formulation/shape-functions).',
           },
         },
       ],
@@ -1202,8 +1202,8 @@ export const formulation: Module = {
           ordered: true,
           items: [
             {
-              es: '**Completitud.** El polinomio debe contener todos los términos hasta el orden $m$ de la derivada que aparece en la forma débil. Para elasticidad ($m=1$) eso significa poder representar exactamente cualquier campo **constante** y cualquier campo **lineal** — es decir, movimiento de cuerpo rígido y deformación constante.',
-              en: '**Completeness.** The polynomial must contain every term up to order $m$, the derivative order appearing in the weak form. For elasticity ($m=1$) that means exactly representing any **constant** field and any **linear** field — rigid-body motion and constant strain.',
+              es: '**Completitud.** El polinomio debe contener todos los términos hasta el orden $m$ de la derivada que aparece en la forma débil. Para elasticidad ($m=1$) eso significa poder representar exactamente cualquier campo **constante** y cualquier campo **lineal** - es decir, movimiento de cuerpo rígido y deformación constante.',
+              en: '**Completeness.** The polynomial must contain every term up to order $m$, the derivative order appearing in the weak form. For elasticity ($m=1$) that means exactly representing any **constant** field and any **linear** field - rigid-body motion and constant strain.',
             },
             {
               es: '**Compatibilidad.** El campo debe ser continuo al cruzar la frontera entre elementos: continuidad $C^0$ para sólidos, $C^1$ para vigas y placas clásicas. Si no, aparecen huecos o solapes en la deformada y la energía de los bordes se pierde.',
@@ -1290,8 +1290,8 @@ export const formulation: Module = {
           tone: 'note',
           title: { es: '«Bilineal» no significa lineal', en: '“Bilinear” does not mean linear' },
           text: {
-            es: 'Desarrollando el producto aparece el término $\\xi\\eta$: el campo es $a + b\\xi + c\\eta + d\\,\\xi\\eta$. Es lineal a lo largo de cada lado — por eso los lados del elemento se mantienen rectos y encajan con los vecinos — pero el interior se alabea. Consecuencia directa: la deformación $\\partial u/\\partial x$ es **constante en $x$ pero varía linealmente en $y$**. Un Q4 puede representar flexión, pero mal; de ahí vienen el *shear locking* y los trucos de integración reducida del Módulo 4.',
-            en: 'Expanding the product produces the $\\xi\\eta$ term: the field is $a + b\\xi + c\\eta + d\\,\\xi\\eta$. It is linear along each edge — which is why element sides stay straight and match their neighbours — but the interior warps. Direct consequence: the strain $\\partial u/\\partial x$ is **constant in $x$ but varies linearly in $y$**. A Q4 can represent bending, but badly; hence shear locking and the reduced-integration tricks of Module 4.',
+            es: 'Desarrollando el producto aparece el término $\\xi\\eta$: el campo es $a + b\\xi + c\\eta + d\\,\\xi\\eta$. Es lineal a lo largo de cada lado - por eso los lados del elemento se mantienen rectos y encajan con los vecinos - pero el interior se alabea. Consecuencia directa: la deformación $\\partial u/\\partial x$ es **constante en $x$ pero varía linealmente en $y$**. Un Q4 puede representar flexión, pero mal; de ahí vienen el *shear locking* y los trucos de integración reducida del Módulo 4.',
+            en: 'Expanding the product produces the $\\xi\\eta$ term: the field is $a + b\\xi + c\\eta + d\\,\\xi\\eta$. It is linear along each edge - which is why element sides stay straight and match their neighbours - but the interior warps. Direct consequence: the strain $\\partial u/\\partial x$ is **constant in $x$ but varies linearly in $y$**. A Q4 can represent bending, but badly; hence shear locking and the reduced-integration tricks of Module 4.',
           },
         },
         {
@@ -1310,8 +1310,8 @@ export const formulation: Module = {
           tone: 'warning',
           title: { es: 'El triángulo lineal: útil para mallar, inútil para esfuerzos', en: 'The linear triangle: useful for meshing, useless for stress' },
           text: {
-            es: 'Si el campo de desplazamientos es lineal, la deformación — su derivada — es **constante** en todo el elemento. De ahí el nombre CST (*constant strain triangle*). El esfuerzo es un único número por elemento, y para capturar un gradiente hacen falta cantidades absurdas de elementos. Nunca lo uses para calcular esfuerzos en producción: usa triángulos cuadráticos de 6 nodos o cuadriláteros.',
-            en: 'If the displacement field is linear, the strain — its derivative — is **constant** over the element. Hence the name CST (constant strain triangle). The stress is one single number per element, and capturing a gradient takes absurd numbers of elements. Never use it for production stress work: use 6-node quadratic triangles or quadrilaterals.',
+            es: 'Si el campo de desplazamientos es lineal, la deformación - su derivada - es **constante** en todo el elemento. De ahí el nombre CST (*constant strain triangle*). El esfuerzo es un único número por elemento, y para capturar un gradiente hacen falta cantidades absurdas de elementos. Nunca lo uses para calcular esfuerzos en producción: usa triángulos cuadráticos de 6 nodos o cuadriláteros.',
+            en: 'If the displacement field is linear, the strain - its derivative - is **constant** over the element. Hence the name CST (constant strain triangle). The stress is one single number per element, and capturing a gradient takes absurd numbers of elements. Never use it for production stress work: use 6-node quadratic triangles or quadrilaterals.',
           },
         },
 
@@ -1360,8 +1360,8 @@ export const formulation: Module = {
           kind: 'callout',
           tone: 'tip',
           text: {
-            es: 'Es la justificación cuantitativa del consejo del Módulo 5: ante un gradiente de esfuerzos fuerte — un acuerdo, un agujero — **subir el orden del elemento suele rendir más que partir elementos en dos.** Un Tet10 no es «un Tet4 con más nodos»: representa una familia de campos de esfuerzo estrictamente más rica.',
-            en: 'This is the quantitative justification for the Module 5 advice: facing a steep stress gradient — a fillet, a hole — **raising the element order usually pays more than halving the element size.** A Tet10 is not “a Tet4 with extra nodes”: it represents a strictly richer family of stress fields.',
+            es: 'Es la justificación cuantitativa del consejo del Módulo 5: ante un gradiente de esfuerzos fuerte - un acuerdo, un agujero - **subir el orden del elemento suele rendir más que partir elementos en dos.** Un Tet10 no es «un Tet4 con más nodos»: representa una familia de campos de esfuerzo estrictamente más rica.',
+            en: 'This is the quantitative justification for the Module 5 advice: facing a steep stress gradient - a fillet, a hole - **raising the element order usually pays more than halving the element size.** A Tet10 is not “a Tet4 with extra nodes”: it represents a strictly richer family of stress fields.',
           },
         },
       ],
@@ -1497,8 +1497,8 @@ export const formulation: Module = {
           kind: 'callout',
           tone: 'key',
           text: {
-            es: 'Si entiendes esta integral, entiendes todas las bibliotecas de elementos que existen. Un Q8 de plano esfuerzo, un Tet10, una cáscara de Mindlin y un elemento de conducción térmica son la misma línea de código con un $\\mat{B}$ y un $\\mat{D}$ distintos. Lo único genuinamente nuevo que añaden los elementos avanzados es **cómo se evalúa esa integral** — que es la [cuadratura de Gauss](/learn/formulation/gauss-quadrature).',
-            en: 'If you understand this integral, you understand every element library in existence. A plane-stress Q8, a Tet10, a Mindlin shell and a thermal conduction element are the same line of code with a different $\\mat{B}$ and $\\mat{D}$. The only genuinely new thing advanced elements add is **how that integral is evaluated** — which is [Gauss quadrature](/learn/formulation/gauss-quadrature).',
+            es: 'Si entiendes esta integral, entiendes todas las bibliotecas de elementos que existen. Un Q8 de plano esfuerzo, un Tet10, una cáscara de Mindlin y un elemento de conducción térmica son la misma línea de código con un $\\mat{B}$ y un $\\mat{D}$ distintos. Lo único genuinamente nuevo que añaden los elementos avanzados es **cómo se evalúa esa integral** - que es la [cuadratura de Gauss](/learn/formulation/gauss-quadrature).',
+            en: 'If you understand this integral, you understand every element library in existence. A plane-stress Q8, a Tet10, a Mindlin shell and a thermal conduction element are the same line of code with a different $\\mat{B}$ and $\\mat{D}$. The only genuinely new thing advanced elements add is **how that integral is evaluated** - which is [Gauss quadrature](/learn/formulation/gauss-quadrature).',
           },
         },
 
@@ -1603,17 +1603,17 @@ export const formulation: Module = {
             [
               { es: 'Barra cuadrática (3 nodos), carga uniforme', en: 'Quadratic bar (3 nodes), uniform load' },
               { es: '$\\tfrac{qL}{6}$, $\\tfrac{2qL}{3}$, $\\tfrac{qL}{6}$', en: '$\\tfrac{qL}{6}$, $\\tfrac{2qL}{3}$, $\\tfrac{qL}{6}$' },
-              { es: '$qL/3$ cada uno — **incorrecto**', en: '$qL/3$ each — **wrong**' },
+              { es: '$qL/3$ cada uno - **incorrecto**', en: '$qL/3$ each - **wrong**' },
             ],
             [
               { es: 'Cara de Q8, presión uniforme', en: 'Q8 face, uniform pressure' },
               { es: 'Nodos esquina $-\\tfrac{1}{12}$, nodos medios $\\tfrac{1}{3}$ del total', en: 'Corner nodes $-\\tfrac{1}{12}$, mid-side nodes $\\tfrac{1}{3}$ of the total' },
-              { es: 'Reparto igual — **muy incorrecto**', en: 'Equal split — **very wrong**' },
+              { es: 'Reparto igual - **muy incorrecto**', en: 'Equal split - **very wrong**' },
             ],
             [
               { es: 'Viga, carga uniforme $p$', en: 'Beam, uniform load $p$' },
               { es: '$\\tfrac{pL}{2}$ y momentos $\\pm\\tfrac{pL^2}{12}$', en: '$\\tfrac{pL}{2}$ and moments $\\pm\\tfrac{pL^2}{12}$' },
-              { es: 'Olvidar los momentos — error del 20 % en flecha', en: 'Forgetting the moments — 20 % error in deflection' },
+              { es: 'Olvidar los momentos - error del 20 % en flecha', en: 'Forgetting the moments - 20 % error in deflection' },
             ],
           ],
           caption: {
@@ -1669,8 +1669,8 @@ export const formulation: Module = {
           tone: 'tip',
           title: { es: 'De dónde viene el promediado nodal', en: 'Where nodal averaging comes from' },
           text: {
-            es: 'Cada elemento que toca un nodo calcula su propio esfuerzo allí, y no coinciden. El post-procesador promedia esos valores para dibujar un contorno suave. Esa diferencia **antes** de promediar es un excelente indicador de error: si los esfuerzos no promediados discrepan mucho de los promediados en una zona, la malla no está convergida ahí. Muchos códigos lo exponen como *stress error* o *error energy norm* — y es una herramienta mucho mejor que mirar el color (Módulos 5 y 13).',
-            en: 'Each element touching a node computes its own stress there, and they disagree. The post-processor averages those values to draw a smooth contour. That disagreement **before** averaging is an excellent error indicator: if unaveraged and averaged stresses differ a lot in a region, the mesh is not converged there. Many codes expose it as *stress error* or *error energy norm* — a far better tool than staring at colours (Modules 5 and 13).',
+            es: 'Cada elemento que toca un nodo calcula su propio esfuerzo allí, y no coinciden. El post-procesador promedia esos valores para dibujar un contorno suave. Esa diferencia **antes** de promediar es un excelente indicador de error: si los esfuerzos no promediados discrepan mucho de los promediados en una zona, la malla no está convergida ahí. Muchos códigos lo exponen como *stress error* o *error energy norm* - y es una herramienta mucho mejor que mirar el color (Módulos 5 y 13).',
+            en: 'Each element touching a node computes its own stress there, and they disagree. The post-processor averages those values to draw a smooth contour. That disagreement **before** averaging is an excellent error indicator: if unaveraged and averaged stresses differ a lot in a region, the mesh is not converged there. Many codes expose it as *stress error* or *error energy norm* - a far better tool than staring at colours (Modules 5 and 13).',
           },
         },
       ],
@@ -1753,12 +1753,12 @@ export const formulation: Module = {
           kind: 'list',
           items: [
             {
-              es: 'Un modelo de un millón de GDL tendría $10^{12}$ coeficientes densos — ocho terabytes. Guardado como matriz dispersa ocupa menos de un gigabyte. **La dispersidad no es una optimización, es la condición de existencia del MEF.**',
-              en: 'A million-DOF model would have $10^{12}$ dense coefficients — eight terabytes. Stored sparsely it takes under a gigabyte. **Sparsity is not an optimisation, it is what makes FEM possible at all.**',
+              es: 'Un modelo de un millón de GDL tendría $10^{12}$ coeficientes densos - ocho terabytes. Guardado como matriz dispersa ocupa menos de un gigabyte. **La dispersidad no es una optimización, es la condición de existencia del MEF.**',
+              en: 'A million-DOF model would have $10^{12}$ dense coefficients - eight terabytes. Stored sparsely it takes under a gigabyte. **Sparsity is not an optimisation, it is what makes FEM possible at all.**',
             },
             {
-              es: 'El **ancho de banda** — la distancia máxima entre números de nodo conectados — determina el coste de la factorización. Depende de cómo estén numerados los nodos, no de la física.',
-              en: 'The **bandwidth** — the largest gap between connected node numbers — sets the factorisation cost. It depends on how nodes are numbered, not on the physics.',
+              es: 'El **ancho de banda** - la distancia máxima entre números de nodo conectados - determina el coste de la factorización. Depende de cómo estén numerados los nodos, no de la física.',
+              en: 'The **bandwidth** - the largest gap between connected node numbers - sets the factorisation cost. It depends on how nodes are numbered, not on the physics.',
             },
             {
               es: 'Por eso todo solver renumera internamente antes de factorizar, con algoritmos como Cuthill–McKee inverso o disección anidada. Es invisible para ti, y puede cambiar el tiempo de cálculo por un factor de diez.',
@@ -1794,7 +1794,7 @@ export const formulation: Module = {
             en: 'Top: unknowns $\\{u_f\\}$, known loads $\\{F_f\\}$. Bottom: known displacements $\\{u_p\\}$, unknown reactions $\\{R_p\\}$. **Each row has exactly one unknown.**',
           },
           vars: [
-            { sym: '\\{u_f\\}', desc: { es: 'Desplazamientos libres — lo que el solver calcula', en: 'Free displacements — what the solver computes' }, unit: '\\mathrm{m}' },
+            { sym: '\\{u_f\\}', desc: { es: 'Desplazamientos libres - lo que el solver calcula', en: 'Free displacements - what the solver computes' }, unit: '\\mathrm{m}' },
             { sym: '\\{u_p\\}', desc: { es: 'Desplazamientos impuestos, a menudo cero', en: 'Prescribed displacements, often zero' }, unit: '\\mathrm{m}' },
             { sym: '\\{R_p\\}', desc: { es: 'Reacciones en los apoyos', en: 'Support reactions' }, unit: '\\mathrm{N}' },
           ],
@@ -1806,8 +1806,8 @@ export const formulation: Module = {
           tex: '[K_{ff}]\\,\\{u_f\\} = \\{F_f\\} - [K_{fp}]\\,\\{u_p\\}',
           tags: ['assembly', 'boundary-conditions', 'solver'],
           caption: {
-            es: '$[K_{ff}]$ **sí** es invertible, siempre que los apoyos eliminen todos los movimientos de cuerpo rígido. El término $[K_{fp}]\\{u_p\\}$ convierte un desplazamiento impuesto no nulo en una fuerza equivalente — por eso un asiento de apoyo se modela igual que una carga.',
-            en: '$[K_{ff}]$ **is** invertible, provided the supports remove every rigid-body motion. The term $[K_{fp}]\\{u_p\\}$ turns a non-zero prescribed displacement into an equivalent force — which is why a support settlement is modelled just like a load.',
+            es: '$[K_{ff}]$ **sí** es invertible, siempre que los apoyos eliminen todos los movimientos de cuerpo rígido. El término $[K_{fp}]\\{u_p\\}$ convierte un desplazamiento impuesto no nulo en una fuerza equivalente - por eso un asiento de apoyo se modela igual que una carga.',
+            en: '$[K_{ff}]$ **is** invertible, provided the supports remove every rigid-body motion. The term $[K_{fp}]\\{u_p\\}$ turns a non-zero prescribed displacement into an equivalent force - which is why a support settlement is modelled just like a load.',
           },
         },
         {
@@ -1826,8 +1826,8 @@ export const formulation: Module = {
         {
           kind: 'p',
           text: {
-            es: 'La eliminación obliga a reordenar y reducir la matriz, lo que es incómodo cuando las restricciones cambian durante el cálculo — por ejemplo, en contacto. La alternativa es no tocar el tamaño del sistema y, en su lugar, **añadir un resorte rigidísimo** en el grado de libertad que se quiere fijar.',
-            en: 'Elimination forces you to reorder and shrink the matrix, which is awkward when the restraints change during the solve — in contact, for instance. The alternative keeps the system size and instead **adds an extremely stiff spring** at the degree of freedom to be fixed.',
+            es: 'La eliminación obliga a reordenar y reducir la matriz, lo que es incómodo cuando las restricciones cambian durante el cálculo - por ejemplo, en contacto. La alternativa es no tocar el tamaño del sistema y, en su lugar, **añadir un resorte rigidísimo** en el grado de libertad que se quiere fijar.',
+            en: 'Elimination forces you to reorder and shrink the matrix, which is awkward when the restraints change during the solve - in contact, for instance. The alternative keeps the system size and instead **adds an extremely stiff spring** at the degree of freedom to be fixed.',
           },
         },
         {
@@ -1861,8 +1861,8 @@ export const formulation: Module = {
           tex: '\\begin{bmatrix} [K] & \\mat{C}\\T \\\\ \\mat{C} & \\mat{0} \\end{bmatrix} \\begin{Bmatrix} \\{u\\} \\\\ \\{\\lambda\\} \\end{Bmatrix} = \\begin{Bmatrix} \\{F\\} \\\\ \\{g\\} \\end{Bmatrix}',
           tags: ['boundary-conditions', 'constraints', 'solver'],
           caption: {
-            es: 'La restricción $\\mat{C}\\{u\\} = \\{g\\}$ se cumple **exactamente**, a costa de añadir incógnitas $\\{\\lambda\\}$ — que son, físicamente, las fuerzas necesarias para mantenerla. El precio: la matriz deja de ser definida positiva y aparecen ceros en la diagonal.',
-            en: 'The constraint $\\mat{C}\\{u\\} = \\{g\\}$ is satisfied **exactly**, at the cost of extra unknowns $\\{\\lambda\\}$ — which are, physically, the forces needed to maintain it. The price: the matrix stops being positive definite and zeros appear on the diagonal.',
+            es: 'La restricción $\\mat{C}\\{u\\} = \\{g\\}$ se cumple **exactamente**, a costa de añadir incógnitas $\\{\\lambda\\}$ - que son, físicamente, las fuerzas necesarias para mantenerla. El precio: la matriz deja de ser definida positiva y aparecen ceros en la diagonal.',
+            en: 'The constraint $\\mat{C}\\{u\\} = \\{g\\}$ is satisfied **exactly**, at the cost of extra unknowns $\\{\\lambda\\}$ - which are, physically, the forces needed to maintain it. The price: the matrix stops being positive definite and zeros appear on the diagonal.',
           },
           vars: [
             { sym: '\\mat{C}', desc: { es: 'Matriz de coeficientes de las ecuaciones de restricción', en: 'Coefficient matrix of the constraint equations' }, unit: '-' },
@@ -1959,8 +1959,8 @@ export const formulation: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Newton–Cotes — trapecio, Simpson — fija los puntos *a priori* en posiciones equiespaciadas y sólo optimiza los pesos: con $n$ puntos integra exactamente polinomios de grado $n-1$. Gauss deja libres **también las posiciones**, con lo que tiene $2n$ parámetros en vez de $n$ y duplica el grado exacto.',
-            en: 'Newton–Cotes — trapezoid, Simpson — fixes the points *a priori* at equal spacing and only optimises the weights: with $n$ points it integrates polynomials of degree $n-1$ exactly. Gauss leaves **the positions free too**, giving $2n$ parameters instead of $n$ and doubling the exact degree.',
+            es: 'Newton–Cotes - trapecio, Simpson - fija los puntos *a priori* en posiciones equiespaciadas y sólo optimiza los pesos: con $n$ puntos integra exactamente polinomios de grado $n-1$. Gauss deja libres **también las posiciones**, con lo que tiene $2n$ parámetros en vez de $n$ y duplica el grado exacto.',
+            en: 'Newton–Cotes - trapezoid, Simpson - fixes the points *a priori* at equal spacing and only optimises the weights: with $n$ points it integrates polynomials of degree $n-1$ exactly. Gauss leaves **the positions free too**, giving $2n$ parameters instead of $n$ and doubling the exact degree.',
           },
         },
         {
@@ -2156,8 +2156,8 @@ export const formulation: Module = {
           tone: 'warning',
           title: { es: 'Modos de energía nula', en: 'Zero-energy modes' },
           text: {
-            es: 'Si integras con menos puntos de los necesarios, existen patrones de deformación que valen cero **en todos los puntos de Gauss** y por tanto no producen energía: el elemento no se opone a ellos. En la deformada aparecen como un enrejado ondulado — el característico *hourglassing*. No es un problema de malla sino de integración, y el remedio es activar el control de hourglass o usar integración completa (Módulo 4).',
-            en: 'If you integrate with fewer points than required, there exist deformation patterns that are zero **at every Gauss point** and therefore produce no energy: the element does not resist them. In the deformed shape they appear as a wavy lattice — the characteristic hourglassing. It is not a mesh problem but an integration one, and the fix is to switch on hourglass control or use full integration (Module 4).',
+            es: 'Si integras con menos puntos de los necesarios, existen patrones de deformación que valen cero **en todos los puntos de Gauss** y por tanto no producen energía: el elemento no se opone a ellos. En la deformada aparecen como un enrejado ondulado - el característico *hourglassing*. No es un problema de malla sino de integración, y el remedio es activar el control de hourglass o usar integración completa (Módulo 4).',
+            en: 'If you integrate with fewer points than required, there exist deformation patterns that are zero **at every Gauss point** and therefore produce no energy: the element does not resist them. In the deformed shape they appear as a wavy lattice - the characteristic hourglassing. It is not a mesh problem but an integration one, and the fix is to switch on hourglass control or use full integration (Module 4).',
           },
         },
         {
@@ -2208,8 +2208,8 @@ export const formulation: Module = {
           tex: 'x(\\xi,\\eta) = \\sum_{i} N_i(\\xi,\\eta)\\,x_i, \\qquad y(\\xi,\\eta) = \\sum_{i} N_i(\\xi,\\eta)\\,y_i',
           tags: ['isoparametric', 'mapping', 'fem'],
           caption: {
-            es: 'Compara con $u = \\sum N_i u_i$: son la misma fórmula. De ahí el nombre — *iso*, igual; *paramétrico*, parámetros de interpolación. La geometría se interpola como si fuese un campo más.',
-            en: 'Compare with $u = \\sum N_i u_i$: it is the same formula. Hence the name — *iso*, same; *parametric*, interpolation parameters. The geometry is interpolated as if it were just another field.',
+            es: 'Compara con $u = \\sum N_i u_i$: son la misma fórmula. De ahí el nombre - *iso*, igual; *paramétrico*, parámetros de interpolación. La geometría se interpola como si fuese un campo más.',
+            en: 'Compare with $u = \\sum N_i u_i$: it is the same formula. Hence the name - *iso*, same; *parametric*, interpolation parameters. The geometry is interpolated as if it were just another field.',
           },
           vars: [
             { sym: 'x_i,\\ y_i', desc: { es: 'Coordenadas reales del nodo $i$', en: 'Real coordinates of node $i$' }, unit: '\\mathrm{m}' },
@@ -2353,8 +2353,8 @@ export const formulation: Module = {
           kind: 'callout',
           tone: 'key',
           text: {
-            es: 'Esos cinco pasos son, literalmente, el bucle interno de cualquier código de elementos finitos. Un modelo de 500 000 hexaedros con integración completa ejecuta este bucle cuatro millones de veces sólo para montar $[K]$ — y eso ocurre antes de que empiece a resolver.',
-            en: 'Those five steps are, literally, the inner loop of any finite element code. A model of 500,000 fully integrated hexahedra runs this loop four million times just to build $[K]$ — and that happens before it starts solving.',
+            es: 'Esos cinco pasos son, literalmente, el bucle interno de cualquier código de elementos finitos. Un modelo de 500 000 hexaedros con integración completa ejecuta este bucle cuatro millones de veces sólo para montar $[K]$ - y eso ocurre antes de que empiece a resolver.',
+            en: 'Those five steps are, literally, the inner loop of any finite element code. A model of 500,000 fully integrated hexahedra runs this loop four million times just to build $[K]$ - and that happens before it starts solving.',
           },
         },
 

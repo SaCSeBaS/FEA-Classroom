@@ -20,7 +20,7 @@ const emptyRows = (): ConvInputRow[] => [
 function useFmt() {
   const { lang } = useI18n()
   return (n: number | null, digits = 4) => {
-    if (n === null || !Number.isFinite(n)) return '—'
+    if (n === null || !Number.isFinite(n)) return '-'
     const v = Number(n.toPrecision(digits))
     return v.toLocaleString(lang === 'es' ? 'es-PE' : 'en-US', { maximumFractionDigits: 10 })
   }
@@ -262,7 +262,7 @@ export default function ConvergenceCalculator() {
                       {analysis.refMode === 'relative' && <td className="px-2 py-1.5 sm:px-3">{fmt(r.errorPct, 3)} %</td>}
                       {analysis.refMode === 'absolute' && <td className="px-2 py-1.5 sm:px-3">{fmt(r.absDiff, 3)}</td>}
                       <td className="px-2 py-1.5 sm:px-3">
-                        {r.changePct !== null ? `${fmt(r.changePct, 3)} %` : r.changeAbs !== null ? fmt(r.changeAbs, 3) : '—'}
+                        {r.changePct !== null ? `${fmt(r.changePct, 3)} %` : r.changeAbs !== null ? fmt(r.changeAbs, 3) : '-'}
                       </td>
                     </tr>
                   ))}

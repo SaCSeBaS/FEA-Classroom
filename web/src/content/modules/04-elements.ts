@@ -54,7 +54,7 @@ export const elements: Module = {
           kind: 'p',
           text: {
             es: 'Una barra (*truss*, *rod*, *link*) transmite únicamente fuerza a lo largo de su eje. Sus extremos se comportan como rótulas perfectas. Es el elemento más simple que existe y es, literalmente, un resorte con dirección en el espacio.',
-            en: 'A truss element (*rod*, *link*) carries force only along its axis. Its ends behave as perfect pins. It is the simplest element there is — literally a spring with a direction in space.',
+            en: 'A truss element (*rod*, *link*) carries force only along its axis. Its ends behave as perfect pins. It is the simplest element there is - literally a spring with a direction in space.',
           },
         },
         {
@@ -64,8 +64,8 @@ export const elements: Module = {
           tex: '[k^e] = \\frac{AE}{L}\\begin{bmatrix} \\ \\ 1 & -1 \\\\ -1 & \\ \\ 1 \\end{bmatrix}',
           tags: ['element', 'truss', 'stiffness', '1d'],
           caption: {
-            es: 'Idéntica a la de un resorte con $k = AE/L$. Sus filas suman cero — equilibrio — y por eso es singular por sí sola.',
-            en: 'Identical to a spring with $k = AE/L$. Its rows sum to zero — equilibrium — which is why it is singular on its own.',
+            es: 'Idéntica a la de un resorte con $k = AE/L$. Sus filas suman cero - equilibrio - y por eso es singular por sí sola.',
+            en: 'Identical to a spring with $k = AE/L$. Its rows sum to zero - equilibrium - which is why it is singular on its own.',
           },
           vars: [
             { sym: 'A', desc: { es: 'Área de la sección transversal', en: 'Cross-sectional area' }, unit: '\\mathrm{m^2}' },
@@ -184,8 +184,8 @@ export const elements: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Timoshenko relaja esa hipótesis: las secciones siguen planas, pero **se les permite girar respecto a la normal al eje**. La diferencia entre el giro de la sección y la pendiente de la deformada es la deformación por cortante, $\\gamma = \\dd w/\\dd x - \\theta$. Con dos campos independientes ($w$ y $\\theta$) el elemento necesita menos continuidad, lo que lo hace más fácil de formular — y más propenso al bloqueo.',
-            en: 'Timoshenko relaxes that assumption: sections stay plane, but are **allowed to rotate relative to the axis normal**. The difference between the section rotation and the slope of the deflected shape is the shear strain, $\\gamma = \\dd w/\\dd x - \\theta$. With two independent fields ($w$ and $\\theta$) the element needs less continuity, which makes it easier to formulate — and more prone to locking.',
+            es: 'Timoshenko relaja esa hipótesis: las secciones siguen planas, pero **se les permite girar respecto a la normal al eje**. La diferencia entre el giro de la sección y la pendiente de la deformada es la deformación por cortante, $\\gamma = \\dd w/\\dd x - \\theta$. Con dos campos independientes ($w$ y $\\theta$) el elemento necesita menos continuidad, lo que lo hace más fácil de formular - y más propenso al bloqueo.',
+            en: 'Timoshenko relaxes that assumption: sections stay plane, but are **allowed to rotate relative to the axis normal**. The difference between the section rotation and the slope of the deflected shape is the shear strain, $\\gamma = \\dd w/\\dd x - \\theta$. With two independent fields ($w$ and $\\theta$) the element needs less continuity, which makes it easier to formulate - and more prone to locking.',
           },
         },
         {
@@ -246,8 +246,8 @@ export const elements: Module = {
           kind: 'callout',
           tone: 'warning',
           text: {
-            es: 'Un perfil de pared delgada — IPE, tubo cuadrado, canal — modelado con vigas **no captura la abolladura local ni el alabeo restringido**. La teoría de vigas supone que la sección es indeformable en su plano. Si lo que te preocupa es el pandeo local del ala o la distorsión de la sección, necesitas cáscaras, no vigas.',
-            en: 'A thin-walled profile — I-beam, square tube, channel — modelled with beams **captures neither local buckling nor restrained warping**. Beam theory assumes the section is rigid in its own plane. If local flange buckling or section distortion is what worries you, you need shells, not beams.',
+            es: 'Un perfil de pared delgada - IPE, tubo cuadrado, canal - modelado con vigas **no captura la abolladura local ni el alabeo restringido**. La teoría de vigas supone que la sección es indeformable en su plano. Si lo que te preocupa es el pandeo local del ala o la distorsión de la sección, necesitas cáscaras, no vigas.',
+            en: 'A thin-walled profile - I-beam, square tube, channel - modelled with beams **captures neither local buckling nor restrained warping**. Beam theory assumes the section is rigid in its own plane. If local flange buckling or section distortion is what worries you, you need shells, not beams.',
           },
         },
 
@@ -308,8 +308,8 @@ export const elements: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Un elemento 2D vive en un plano y tiene dos grados de libertad por nodo. Lo que representa — una chapa delgada, una rebanada de un cuerpo largo o una sección de revolución — lo decides tú al elegir [esfuerzo plano, deformación plana o axisimetría](/learn/mechanics/plane-stress-strain). El elemento es el mismo; solo cambia la matriz $[D]$ que lleva dentro.',
-            en: 'A 2-D element lives in a plane and carries two degrees of freedom per node. What it represents — a thin sheet, a slice of a long body or a section of revolution — is your decision when you pick [plane stress, plane strain or axisymmetry](/learn/mechanics/plane-stress-strain). The element is the same; only the $[D]$ matrix inside it changes.',
+            es: 'Un elemento 2D vive en un plano y tiene dos grados de libertad por nodo. Lo que representa - una chapa delgada, una rebanada de un cuerpo largo o una sección de revolución - lo decides tú al elegir [esfuerzo plano, deformación plana o axisimetría](/learn/mechanics/plane-stress-strain). El elemento es el mismo; solo cambia la matriz $[D]$ que lleva dentro.',
+            en: 'A 2-D element lives in a plane and carries two degrees of freedom per node. What it represents - a thin sheet, a slice of a long body or a section of revolution - is your decision when you pick [plane stress, plane strain or axisymmetry](/learn/mechanics/plane-stress-strain). The element is the same; only the $[D]$ matrix inside it changes.',
           },
         },
 
@@ -343,8 +343,8 @@ export const elements: Module = {
           tex: '[B] = \\frac{1}{2A}\\begin{bmatrix} b_1 & 0 & b_2 & 0 & b_3 & 0 \\\\ 0 & c_1 & 0 & c_2 & 0 & c_3 \\\\ c_1 & b_1 & c_2 & b_2 & c_3 & b_3 \\end{bmatrix}',
           tags: ['element', 'strain', 'triangle', 'b-matrix'],
           caption: {
-            es: 'Todos sus términos son **constantes**. Como $\\{\\varepsilon\\} = [B]\\{u^e\\}$, la deformación — y por tanto el esfuerzo — es uniforme dentro del elemento. De ahí el nombre: *constant strain triangle*.',
-            en: 'Every term is **constant**. Since $\\{\\varepsilon\\} = [B]\\{u^e\\}$, strain — and therefore stress — is uniform inside the element. Hence the name: constant strain triangle.',
+            es: 'Todos sus términos son **constantes**. Como $\\{\\varepsilon\\} = [B]\\{u^e\\}$, la deformación - y por tanto el esfuerzo - es uniforme dentro del elemento. De ahí el nombre: *constant strain triangle*.',
+            en: 'Every term is **constant**. Since $\\{\\varepsilon\\} = [B]\\{u^e\\}$, strain - and therefore stress - is uniform inside the element. Hence the name: constant strain triangle.',
           },
         },
         {
@@ -376,8 +376,8 @@ export const elements: Module = {
           kind: 'callout',
           tone: 'tip',
           text: {
-            es: 'Si tu malla 2D acaba en triángulos — porque la geometría es complicada o porque el mallador no supo hacer otra cosa — **sube el orden a cuadrático antes de refinar el tamaño**. Es más barato y mucho más efectivo.',
-            en: 'If your 2-D mesh ends up triangular — because the geometry is awkward or the mesher could do nothing else — **raise the order to quadratic before shrinking the element size**. It is cheaper and far more effective.',
+            es: 'Si tu malla 2D acaba en triángulos - porque la geometría es complicada o porque el mallador no supo hacer otra cosa - **sube el orden a cuadrático antes de refinar el tamaño**. Es más barato y mucho más efectivo.',
+            en: 'If your 2-D mesh ends up triangular - because the geometry is awkward or the mesher could do nothing else - **raise the order to quadratic before shrinking the element size**. It is cheaper and far more effective.',
           },
         },
 
@@ -512,8 +512,8 @@ export const elements: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Un elemento sólido lleva tres grados de libertad por nodo — $u$, $v$, $w$ — y **ninguna rotación**. Esto tiene una consecuencia práctica inmediata: no puedes aplicar un momento directamente sobre un nodo de una malla sólida. Hay que repartirlo como un par de fuerzas o usar un acoplamiento rígido.',
-            en: 'A solid element carries three degrees of freedom per node — $u$, $v$, $w$ — and **no rotations**. That has an immediate practical consequence: you cannot apply a moment directly to a node of a solid mesh. It must be distributed as a force couple or applied through a rigid coupling.',
+            es: 'Un elemento sólido lleva tres grados de libertad por nodo - $u$, $v$, $w$ - y **ninguna rotación**. Esto tiene una consecuencia práctica inmediata: no puedes aplicar un momento directamente sobre un nodo de una malla sólida. Hay que repartirlo como un par de fuerzas o usar un acoplamiento rígido.',
+            en: 'A solid element carries three degrees of freedom per node - $u$, $v$, $w$ - and **no rotations**. That has an immediate practical consequence: you cannot apply a moment directly to a node of a solid mesh. It must be distributed as a force couple or applied through a rigid coupling.',
           },
         },
 
@@ -554,8 +554,8 @@ export const elements: Module = {
           kind: 'callout',
           tone: 'key',
           text: {
-            es: 'La regla práctica que de verdad usarás: **un tetraedro cuadrático vale más que varios lineales.** Si tu malla es de tetraedros — y lo será, porque es lo que el mallador automático produce — asegúrate de que sean de segundo orden. No es una optimización menor: es la diferencia entre un resultado creíble y uno inútil.',
-            en: 'The rule of thumb you will actually use: **one quadratic tet beats several linear ones.** If your mesh is tetrahedral — and it will be, because that is what the automatic mesher produces — make sure it is second order. This is not a marginal optimisation: it is the difference between a credible result and a useless one.',
+            es: 'La regla práctica que de verdad usarás: **un tetraedro cuadrático vale más que varios lineales.** Si tu malla es de tetraedros - y lo será, porque es lo que el mallador automático produce - asegúrate de que sean de segundo orden. No es una optimización menor: es la diferencia entre un resultado creíble y uno inútil.',
+            en: 'The rule of thumb you will actually use: **one quadratic tet beats several linear ones.** If your mesh is tetrahedral - and it will be, because that is what the automatic mesher produces - make sure it is second order. This is not a marginal optimisation: it is the difference between a credible result and a useless one.',
           },
         },
 
@@ -641,7 +641,7 @@ export const elements: Module = {
           kind: 'p',
           text: {
             es: 'Compara dos mallas de la misma pieza con precisión equivalente y sale este cuadro, que es la razón por la que la industria malla con tetraedros aunque sepa que el hexaedro es mejor:',
-            en: 'Compare two meshes of the same part at equivalent accuracy and you get the picture below — the reason industry meshes with tets even knowing the hex is better:',
+            en: 'Compare two meshes of the same part at equivalent accuracy and you get the picture below - the reason industry meshes with tets even knowing the hex is better:',
           },
         },
         {
@@ -680,7 +680,7 @@ export const elements: Module = {
           ],
           caption: {
             es: 'El cómputo es barato; tus horas no. Por eso la respuesta correcta casi siempre es Tet10, salvo cuando la física exige hexaedros.',
-            en: 'Compute is cheap; your hours are not. That is why the right answer is nearly always Tet10 — except when the physics demands hexes.',
+            en: 'Compute is cheap; your hours are not. That is why the right answer is nearly always Tet10 - except when the physics demands hexes.',
           },
         },
         {
@@ -741,7 +741,7 @@ export const elements: Module = {
           kind: 'p',
           text: {
             es: 'Una chapa de 2 mm en una pieza de 500 mm no es un problema de malla fina: es un problema de **formulación**. Para que un sólido lineal represente bien la flexión necesitas al menos tres o cuatro elementos a través del espesor, con relación de aspecto razonable. Eso significa elementos de medio milímetro en toda la pieza, decenas de millones de grados de libertad, y aun así un resultado peor que el de una cáscara.',
-            en: 'A 2 mm sheet inside a 500 mm part is not a fine-mesh problem: it is a **formulation** problem. For a linear solid to represent bending properly you need at least three or four elements through the thickness, at a reasonable aspect ratio. That means half-millimetre elements across the whole part, tens of millions of degrees of freedom — and still a worse answer than a shell gives.',
+            en: 'A 2 mm sheet inside a 500 mm part is not a fine-mesh problem: it is a **formulation** problem. For a linear solid to represent bending properly you need at least three or four elements through the thickness, at a reasonable aspect ratio. That means half-millimetre elements across the whole part, tens of millions of degrees of freedom - and still a worse answer than a shell gives.',
           },
         },
         { kind: 'figure', diagram: 'shell-element', caption: {
@@ -806,8 +806,8 @@ export const elements: Module = {
           tex: 'D\\,\\nabla^4 w = D\\left(\\pd{^4 w}{x^4} + 2\\pd{^4 w}{x^2 \\partial y^2} + \\pd{^4 w}{y^4}\\right) = q(x,y)',
           tags: ['plate', 'bending', 'kirchhoff', 'pde'],
           caption: {
-            es: 'Una ecuación de cuarto orden. Esto obliga a que las funciones de forma tengan continuidad $C^1$ — derivadas continuas entre elementos — lo que hace que los elementos de Kirchhoff sean notoriamente difíciles de formular.',
-            en: 'A fourth-order equation. It forces the shape functions to be $C^1$ continuous — continuous derivatives between elements — which makes Kirchhoff elements notoriously hard to formulate.',
+            es: 'Una ecuación de cuarto orden. Esto obliga a que las funciones de forma tengan continuidad $C^1$ - derivadas continuas entre elementos - lo que hace que los elementos de Kirchhoff sean notoriamente difíciles de formular.',
+            en: 'A fourth-order equation. It forces the shape functions to be $C^1$ continuous - continuous derivatives between elements - which makes Kirchhoff elements notoriously hard to formulate.',
           },
         },
 
@@ -852,8 +852,8 @@ export const elements: Module = {
             ],
             [
               { es: 'Continuidad exigida', en: 'Required continuity' },
-              { es: '$C^1$ — difícil', en: '$C^1$ — hard' },
-              { es: '$C^0$ — fácil', en: '$C^0$ — easy' },
+              { es: '$C^1$ - difícil', en: '$C^1$ - hard' },
+              { es: '$C^0$ - fácil', en: '$C^0$ - easy' },
             ],
             [
               { es: 'Problema numérico', en: 'Numerical issue' },
@@ -867,7 +867,7 @@ export const elements: Module = {
           tone: 'key',
           text: {
             es: 'Los elementos de cáscara comerciales (SHELL181, S4R, CQUAD4…) son **Mindlin con tratamiento del bloqueo**: integración reducida selectiva, deformaciones cortantes asumidas o formulaciones MITC. Así valen para todo el rango de espesores. No tienes que elegir la teoría: tienes que elegir bien el **espesor** y la **superficie media**.',
-            en: 'Commercial shell elements (SHELL181, S4R, CQUAD4…) are **Mindlin with locking treatment**: selective reduced integration, assumed shear strains, or MITC formulations. That makes them valid across the whole thickness range. You don’t have to choose the theory — you have to choose the **thickness** and the **midsurface** correctly.',
+            en: 'Commercial shell elements (SHELL181, S4R, CQUAD4…) are **Mindlin with locking treatment**: selective reduced integration, assumed shear strains, or MITC formulations. That makes them valid across the whole thickness range. You don’t have to choose the theory - you have to choose the **thickness** and the **midsurface** correctly.',
           },
         },
 
@@ -879,8 +879,8 @@ export const elements: Module = {
           tex: '\\frac{t}{L} < \\frac{1}{10} \\ \\Rightarrow \\ \\text{cáscara válida}; \\qquad \\frac{t}{L} < \\frac{1}{20} \\ \\Rightarrow \\ \\text{teoría delgada válida}',
           tags: ['shell', 'modelling', 'idealisation'],
           caption: {
-            es: '$L$ es la menor dimensión característica en el plano — el lado de un panel, el radio de curvatura, la distancia entre nervios. No es la dimensión total de la pieza.',
-            en: '$L$ is the smallest characteristic in-plane dimension — a panel side, a radius of curvature, the spacing between stiffeners. It is not the part’s overall size.',
+            es: '$L$ es la menor dimensión característica en el plano - el lado de un panel, el radio de curvatura, la distancia entre nervios. No es la dimensión total de la pieza.',
+            en: '$L$ is the smallest characteristic in-plane dimension - a panel side, a radius of curvature, the spacing between stiffeners. It is not the part’s overall size.',
           },
           vars: [
             { sym: 't', desc: { es: 'Espesor de la pared', en: 'Wall thickness' }, unit: '\\mathrm{m}' },
@@ -953,8 +953,8 @@ export const elements: Module = {
             {
               title: { es: 'Asignar espesores y desfases', en: 'Assign thicknesses and offsets' },
               text: {
-                es: 'Cada región lleva su espesor. Si lo que importa es que una cara quede alineada con otra — una chapa atornillada contra otra — define el **desfase** en lugar de mover la superficie.',
-                en: 'Each region gets its thickness. If what matters is keeping one face flush with another — a sheet bolted against another — define the **offset** instead of moving the surface.',
+                es: 'Cada región lleva su espesor. Si lo que importa es que una cara quede alineada con otra - una chapa atornillada contra otra - define el **desfase** en lugar de mover la superficie.',
+                en: 'Each region gets its thickness. If what matters is keeping one face flush with another - a sheet bolted against another - define the **offset** instead of moving the surface.',
               },
             },
             {
@@ -1130,8 +1130,8 @@ export const elements: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Un elemento cuadrático puede curvar sus aristas porque el nodo intermedio no tiene por qué estar en el punto medio de la recta: puede colocarse sobre la superficie real. Es la misma interpolación que usa para el desplazamiento, aplicada a la geometría — de ahí el nombre **isoparamétrico**.',
-            en: 'A quadratic element can curve its edges because the midside node need not sit at the midpoint of the straight line: it can be placed on the real surface. It is the same interpolation used for displacement, applied to geometry — hence the name **isoparametric**.',
+            es: 'Un elemento cuadrático puede curvar sus aristas porque el nodo intermedio no tiene por qué estar en el punto medio de la recta: puede colocarse sobre la superficie real. Es la misma interpolación que usa para el desplazamiento, aplicada a la geometría - de ahí el nombre **isoparamétrico**.',
+            en: 'A quadratic element can curve its edges because the midside node need not sit at the midpoint of the straight line: it can be placed on the real surface. It is the same interpolation used for displacement, applied to geometry - hence the name **isoparametric**.',
           },
         },
         {
@@ -1139,7 +1139,7 @@ export const elements: Module = {
           tone: 'key',
           text: {
             es: 'Esto importa mucho más de lo que parece en piezas con agujeros y radios de acuerdo, que es donde están las concentraciones de esfuerzo. Un agujero mallado con elementos lineales es un **polígono**, y las esquinas del polígono generan picos de esfuerzo ficticios que no convergen nunca.',
-            en: 'This matters far more than it looks on parts with holes and fillets — which is exactly where stress concentrations live. A hole meshed with linear elements is a **polygon**, and the polygon’s corners produce fictitious stress peaks that never converge.',
+            en: 'This matters far more than it looks on parts with holes and fillets - which is exactly where stress concentrations live. A hole meshed with linear elements is a **polygon**, and the polygon’s corners produce fictitious stress peaks that never converge.',
           },
         },
         {
@@ -1147,8 +1147,8 @@ export const elements: Module = {
           tone: 'warning',
           title: { es: 'Nodos intermedios desplazados', en: 'Displaced midside nodes' },
           text: {
-            es: 'Si un nodo intermedio se aparta mucho del centro de su arista — más de un cuarto de la longitud — el jacobiano del elemento puede volverse negativo en algún punto de Gauss y el solver aborta. Es el fallo típico al curvar aristas sobre radios muy pequeños con elementos grandes. Solución: más elementos en el radio, no elementos más retorcidos.',
-            en: 'If a midside node strays far from the centre of its edge — more than a quarter of the length — the element Jacobian can go negative at some Gauss point and the solver aborts. It is the classic failure when curving edges onto very small radii with large elements. The fix: more elements around the fillet, not more contorted elements.',
+            es: 'Si un nodo intermedio se aparta mucho del centro de su arista - más de un cuarto de la longitud - el jacobiano del elemento puede volverse negativo en algún punto de Gauss y el solver aborta. Es el fallo típico al curvar aristas sobre radios muy pequeños con elementos grandes. Solución: más elementos en el radio, no elementos más retorcidos.',
+            en: 'If a midside node strays far from the centre of its edge - more than a quarter of the length - the element Jacobian can go negative at some Gauss point and the solver aborts. It is the classic failure when curving edges onto very small radii with large elements. The fix: more elements around the fillet, not more contorted elements.',
           },
         },
 
@@ -1226,8 +1226,8 @@ export const elements: Module = {
               en: '**More integration points.** A Tet10 uses 4 or more Gauss points against the Tet4’s 1; assembly gets proportionally more expensive.',
             },
             {
-              es: '**Peor para contacto y dinámica explícita.** Los nodos intermedios complican los algoritmos de contacto y reducen el paso de tiempo estable. Ahí los elementos lineales — hexaédricos, eso sí — siguen reinando (Módulo 7).',
-              en: '**Worse for contact and explicit dynamics.** Midside nodes complicate contact algorithms and shrink the stable time step. There, linear elements — hexahedral ones, that is — still rule (Module 7).',
+              es: '**Peor para contacto y dinámica explícita.** Los nodos intermedios complican los algoritmos de contacto y reducen el paso de tiempo estable. Ahí los elementos lineales - hexaédricos, eso sí - siguen reinando (Módulo 7).',
+              en: '**Worse for contact and explicit dynamics.** Midside nodes complicate contact algorithms and shrink the stable time step. There, linear elements - hexahedral ones, that is - still rule (Module 7).',
             },
           ],
         },
@@ -1236,8 +1236,8 @@ export const elements: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Hay dos maneras de reducir el error: hacer los elementos más pequeños (**refinamiento h**) o subir su orden polinómico (**refinamiento p**). Cuando la solución es suave, el refinamiento p converge exponencialmente y gana con claridad. Cuando hay una singularidad — una esquina viva, una carga puntual — ninguno de los dos converge al valor real, y lo único sensato es arreglar el modelo.',
-            en: 'There are two ways to cut the error: make elements smaller (**h-refinement**) or raise their polynomial order (**p-refinement**). When the solution is smooth, p-refinement converges exponentially and wins clearly. When there is a singularity — a sharp corner, a point load — neither converges to the true value, and the only sensible move is to fix the model.',
+            es: 'Hay dos maneras de reducir el error: hacer los elementos más pequeños (**refinamiento h**) o subir su orden polinómico (**refinamiento p**). Cuando la solución es suave, el refinamiento p converge exponencialmente y gana con claridad. Cuando hay una singularidad - una esquina viva, una carga puntual - ninguno de los dos converge al valor real, y lo único sensato es arreglar el modelo.',
+            en: 'There are two ways to cut the error: make elements smaller (**h-refinement**) or raise their polynomial order (**p-refinement**). When the solution is smooth, p-refinement converges exponentially and wins clearly. When there is a singularity - a sharp corner, a point load - neither converges to the true value, and the only sensible move is to fix the model.',
           },
         },
         {
@@ -1328,8 +1328,8 @@ export const elements: Module = {
               en: '**Quadratic elements.** The $x^2$ term is already in the repertoire, so the spurious shear vanishes. The most robust fix.',
             },
             {
-              es: '**Integración reducida.** Evalúa el cortante solo en el centro del elemento, donde $\\kappa x = 0$ y el término parásito vale cero. Eficaz y barato — y con un precio, que veremos en seguida.',
-              en: '**Reduced integration.** Evaluate shear only at the element centre, where $\\kappa x = 0$ and the parasitic term vanishes. Effective and cheap — at a price we come to shortly.',
+              es: '**Integración reducida.** Evalúa el cortante solo en el centro del elemento, donde $\\kappa x = 0$ y el término parásito vale cero. Eficaz y barato - y con un precio, que veremos en seguida.',
+              en: '**Reduced integration.** Evaluate shear only at the element centre, where $\\kappa x = 0$ and the parasitic term vanishes. Effective and cheap - at a price we come to shortly.',
             },
             {
               es: '**Modos incompatibles** (*incompatible modes*, elementos mejorados EAS). Se añaden internamente los términos cuadráticos que faltan, sin añadir nodos. Es lo que hacen los elementos «mejorados» de tu software.',
@@ -1399,8 +1399,8 @@ export const elements: Module = {
           kind: 'callout',
           tone: 'key',
           text: {
-            es: 'Pero integrar de menos tiene una consecuencia inevitable: la matriz de rigidez **pierde rango**. Aparecen modos de deformación para los que el elemento calcula deformación nula — y por tanto energía nula — en su único punto de integración. Son los **modos de energía nula**, y si no se controlan destruyen el modelo.',
-            en: 'But under-integrating has an unavoidable consequence: the stiffness matrix **loses rank**. Deformation modes appear for which the element computes zero strain — and therefore zero energy — at its single integration point. These are the **zero-energy modes**, and if left uncontrolled they destroy the model.',
+            es: 'Pero integrar de menos tiene una consecuencia inevitable: la matriz de rigidez **pierde rango**. Aparecen modos de deformación para los que el elemento calcula deformación nula - y por tanto energía nula - en su único punto de integración. Son los **modos de energía nula**, y si no se controlan destruyen el modelo.',
+            en: 'But under-integrating has an unavoidable consequence: the stiffness matrix **loses rank**. Deformation modes appear for which the element computes zero strain - and therefore zero energy - at its single integration point. These are the **zero-energy modes**, and if left uncontrolled they destroy the model.',
           },
         },
 
@@ -1460,8 +1460,8 @@ export const elements: Module = {
             {
               title: { es: 'Refina localmente', en: 'Refine locally' },
               text: {
-                es: 'El modo espurio pierde fuerza con mallas más finas, porque los elementos vecinos se restringen mutuamente. Suele ser suficiente donde el problema está localizado — típicamente bajo una carga concentrada o en un contacto.',
-                en: 'The spurious mode weakens on finer meshes, because neighbouring elements restrain each other. It is often enough where the problem is local — typically under a concentrated load or at a contact.',
+                es: 'El modo espurio pierde fuerza con mallas más finas, porque los elementos vecinos se restringen mutuamente. Suele ser suficiente donde el problema está localizado - típicamente bajo una carga concentrada o en un contacto.',
+                en: 'The spurious mode weakens on finer meshes, because neighbouring elements restrain each other. It is often enough where the problem is local - typically under a concentrated load or at a contact.',
               },
             },
             {
@@ -1521,8 +1521,8 @@ export const elements: Module = {
           kind: 'callout',
           tone: 'key',
           text: {
-            es: 'La lección general del módulo, y quizá la del curso entero: **un elemento no es un trozo de material, es una hipótesis sobre cómo se deforma el material.** Cuando esa hipótesis no encaja con la física del problema, el solver no falla — converge tranquilamente a la respuesta equivocada. Tu trabajo consiste precisamente en saber qué hipótesis has elegido.',
-            en: 'The general lesson of this module, and perhaps of the whole course: **an element is not a piece of material, it is a hypothesis about how material deforms.** When that hypothesis does not match the physics of the problem, the solver does not fail — it converges calmly to the wrong answer. Your job is precisely to know which hypothesis you picked.',
+            es: 'La lección general del módulo, y quizá la del curso entero: **un elemento no es un trozo de material, es una hipótesis sobre cómo se deforma el material.** Cuando esa hipótesis no encaja con la física del problema, el solver no falla - converge tranquilamente a la respuesta equivocada. Tu trabajo consiste precisamente en saber qué hipótesis has elegido.',
+            en: 'The general lesson of this module, and perhaps of the whole course: **an element is not a piece of material, it is a hypothesis about how material deforms.** When that hypothesis does not match the physics of the problem, the solver does not fail - it converges calmly to the wrong answer. Your job is precisely to know which hypothesis you picked.',
           },
         },
         {

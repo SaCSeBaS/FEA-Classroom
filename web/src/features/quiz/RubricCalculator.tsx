@@ -85,7 +85,7 @@ export default function RubricCalculator() {
                   </div>
                   <span className="text-xs tabular-nums text-ink-600 dark:text-ink-400">
                     <span className="hidden print:inline">
-                      {t('quiz.rubric.yourLevel')}: {level ?? '—'}
+                      {t('quiz.rubric.yourLevel')}: {level ?? '-'}
                       {' · '}
                     </span>
                     {level !== undefined && <span className="print:hidden">{L(rubricLevelLabels[level as RubricLevel])} · </span>}

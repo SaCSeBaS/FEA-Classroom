@@ -31,7 +31,7 @@ export default function LessonPage() {
       : null,
   )
 
-  // Keyed on the ids, not on `found` — `getLesson` builds a fresh object every
+  // Keyed on the ids, not on `found` - `getLesson` builds a fresh object every
   // render, so depending on it would re-run this on every render.
   const foundModuleId = found?.module.id
   const foundLessonId = found?.lesson.id
@@ -237,7 +237,7 @@ export default function LessonPage() {
             </section>
           )}
 
-          {/* go deeper — reference-track lessons */}
+          {/* go deeper - reference-track lessons */}
           {deepen.length > 0 && (
             <section aria-labelledby="lesson-deepen" className="mt-8">
               <h2 id="lesson-deepen" className="text-sm font-semibold text-ink-900 dark:text-ink-50">

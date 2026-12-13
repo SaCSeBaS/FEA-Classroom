@@ -1,7 +1,7 @@
 import type { Module, VideoRef } from '../types'
 
 /**
- * Course module 7 — Model idealization.
+ * Course module 7 - Model idealization.
  *
  * Course track (report §03). Keep `track`, `number`, `criterion`, `competencies`
  * and `video` intact; lessons may be rewritten and extended freely.

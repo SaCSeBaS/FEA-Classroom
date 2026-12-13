@@ -1,7 +1,7 @@
 import type { Module, SwStepsBlock, VideoRef } from '../types'
 
 /**
- * Course module 6 — First simulation in SOLIDWORKS.
+ * Course module 6 - First simulation in SOLIDWORKS.
  *
  * Course track (report §03). Keep `track`, `number`, `criterion`, `competencies`
  * and `video` intact; lessons may be rewritten and extended freely.
@@ -1248,7 +1248,7 @@ export const firstSimulation: Module = {
             { es: '$\\sum R_y$ (N)', en: '$\\sum R_y$ (N)' },
           ],
           rows: [
-            [{ es: '1 (inicial)', en: '1 (initial)' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '—', en: '—' }, { es: '___', en: '___' }, { es: '___', en: '___' }],
+            [{ es: '1 (inicial)', en: '1 (initial)' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '-', en: '-' }, { es: '___', en: '___' }, { es: '___', en: '___' }],
             [{ es: '2', en: '2' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }],
             [{ es: '3', en: '3' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }],
             [{ es: '4', en: '4' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }, { es: '___', en: '___' }],

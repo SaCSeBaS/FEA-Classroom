@@ -88,7 +88,7 @@ export function solve(A: Matrix, b: number[], tol = PIVOT_TOL): SolveResult {
 
 /**
  * One vector of the null space of a (singular) square matrix, normalised to a
- * largest component of 1 — the shape of a mechanism / rigid-body mode. Returns
+ * largest component of 1 - the shape of a mechanism / rigid-body mode. Returns
  * null when the matrix is not singular.
  */
 export function nullVector(A: Matrix, tol = PIVOT_TOL): number[] | null {

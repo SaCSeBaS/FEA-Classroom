@@ -1,7 +1,7 @@
 import type { Localized } from '@/content/types'
 
 /**
- * UI strings — Quizzes, the evaluation page, milestone checklist and rubric.
+ * UI strings - Quizzes, the evaluation page, milestone checklist and rubric.
  * Merged into the global `ui` table, so keys must be globally unique: every key
  * here starts with `quiz.`. Both languages are required.
  */

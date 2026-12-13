@@ -136,8 +136,8 @@ export const fluidGlossary: GlossaryEntry[] = [
     moduleId: 'fluid',
     term: { es: 'Función de pared', en: 'Wall function' },
     definition: {
-      es: 'Relación empírica — la ley logarítmica — que puentea la región viscosa en lugar de mallarla, permitiendo mallas de pared mucho más baratas. Hereda las limitaciones de la ley: pared lisa, $30\\le y^{+}\\le300$ y gradiente de presión moderado.',
-      en: 'An empirical relation — the log law — that bridges the viscous region instead of meshing it, allowing far cheaper near-wall meshes. It inherits the law’s limitations: smooth wall, $30\\le y^{+}\\le300$, and a moderate pressure gradient.',
+      es: 'Relación empírica - la ley logarítmica - que puentea la región viscosa en lugar de mallarla, permitiendo mallas de pared mucho más baratas. Hereda las limitaciones de la ley: pared lisa, $30\\le y^{+}\\le300$ y gradiente de presión moderado.',
+      en: 'An empirical relation - the log law - that bridges the viscous region instead of meshing it, allowing far cheaper near-wall meshes. It inherits the law’s limitations: smooth wall, $30\\le y^{+}\\le300$, and a moderate pressure gradient.',
     },
     see: ['y-plus', 'boundary-layer'],
   },

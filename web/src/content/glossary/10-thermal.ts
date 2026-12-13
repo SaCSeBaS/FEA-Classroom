@@ -116,8 +116,8 @@ export const thermalGlossary: GlossaryEntry[] = [
     moduleId: 'thermal',
     term: { es: 'Acoplamiento secuencial', en: 'Sequential coupling' },
     definition: {
-      es: 'Estrategia en un sentido: primero se resuelve el térmico, y el campo de temperaturas se pasa al estructural como carga. Válida salvo que la deformación modifique el problema térmico — contacto que se abre, calor por fricción, disipación plástica.',
-      en: 'The one-way strategy: solve the thermal problem first, then hand the temperature field to the structural one as a load. Valid unless deformation alters the thermal problem — contact opening, frictional heating, plastic dissipation.',
+      es: 'Estrategia en un sentido: primero se resuelve el térmico, y el campo de temperaturas se pasa al estructural como carga. Válida salvo que la deformación modifique el problema térmico - contacto que se abre, calor por fricción, disipación plástica.',
+      en: 'The one-way strategy: solve the thermal problem first, then hand the temperature field to the structural one as a load. Valid unless deformation alters the thermal problem - contact opening, frictional heating, plastic dissipation.',
     },
     see: ['thermal-strain'],
   },

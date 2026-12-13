@@ -158,7 +158,7 @@ function SubText({
 }
 
 // ---------------------------------------------------------------------------
-// Module 4 — bar-1d
+// Module 4 - bar-1d
 // ---------------------------------------------------------------------------
 
 /** A bar under axial load behaves exactly like a spring of stiffness EA/L. */
@@ -526,7 +526,7 @@ function SolidBarCheck() {
 }
 
 // ---------------------------------------------------------------------------
-// Module 5 — assembly
+// Module 5 - assembly
 // ---------------------------------------------------------------------------
 
 /** Three springs between two walls, with deliberately non-sequential node numbers. */

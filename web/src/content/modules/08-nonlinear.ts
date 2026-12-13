@@ -76,8 +76,8 @@ export const nonlinear: Module = {
               en: '**Typical cases:** a leaf spring, a tensioned membrane, a slender antenna, a cable, anything that buckles.',
             },
             {
-              es: '**Qué hace el software:** la opción *large deflection*, *NLGEOM* o *grandes desplazamientos*. En algunos códigos viene activada por defecto en análisis no lineales y en otros no — compruébalo siempre.',
-              en: '**What the software calls it:** the *large deflection*, *NLGEOM* or *large displacement* switch. Some codes enable it by default in nonlinear runs and some do not — always check.',
+              es: '**Qué hace el software:** la opción *large deflection*, *NLGEOM* o *grandes desplazamientos*. En algunos códigos viene activada por defecto en análisis no lineales y en otros no - compruébalo siempre.',
+              en: '**What the software calls it:** the *large deflection*, *NLGEOM* or *large displacement* switch. Some codes enable it by default in nonlinear runs and some do not - always check.',
             },
           ],
         },
@@ -85,8 +85,8 @@ export const nonlinear: Module = {
         {
           kind: 'p',
           text: {
-            es: 'La relación entre esfuerzo y deformación deja de ser una recta. El módulo que relaciona un incremento de esfuerzo con un incremento de deformación — el **módulo tangente** — pasa a depender del estado en el que se encuentre el material.',
-            en: 'The relation between stress and strain stops being a straight line. The modulus relating a stress increment to a strain increment — the **tangent modulus** — comes to depend on the state the material is in.',
+            es: 'La relación entre esfuerzo y deformación deja de ser una recta. El módulo que relaciona un incremento de esfuerzo con un incremento de deformación - el **módulo tangente** - pasa a depender del estado en el que se encuentre el material.',
+            en: 'The relation between stress and strain stops being a straight line. The modulus relating a stress increment to a strain increment - the **tangent modulus** - comes to depend on the state the material is in.',
           },
         },
         {
@@ -123,8 +123,8 @@ export const nonlinear: Module = {
           tone: 'warning',
           title: { es: 'El contacto es la causa número uno de no convergencia', en: 'Contact is the number one cause of non-convergence' },
           text: {
-            es: 'La discontinuidad en la rigidez — infinita al cerrarse, nula al abrirse — es exactamente lo que un método basado en tangentes no sabe manejar. Si tu análisis no converge, la probabilidad de que el culpable sea el contacto está por encima del 70 %. Lo tratamos en [convergencia y diagnóstico](/learn/nonlinear/convergence-troubleshooting).',
-            en: 'The discontinuity in stiffness — infinite when closing, zero when opening — is exactly what a tangent-based method cannot handle. If your analysis will not converge, the odds that contact is to blame are above 70 %. We cover this in [convergence and troubleshooting](/learn/nonlinear/convergence-troubleshooting).',
+            es: 'La discontinuidad en la rigidez - infinita al cerrarse, nula al abrirse - es exactamente lo que un método basado en tangentes no sabe manejar. Si tu análisis no converge, la probabilidad de que el culpable sea el contacto está por encima del 70 %. Lo tratamos en [convergencia y diagnóstico](/learn/nonlinear/convergence-troubleshooting).',
+            en: 'The discontinuity in stiffness - infinite when closing, zero when opening - is exactly what a tangent-based method cannot handle. If your analysis will not converge, the odds that contact is to blame are above 70 %. We cover this in [convergence and troubleshooting](/learn/nonlinear/convergence-troubleshooting).',
           },
         },
         { kind: 'h', text: { es: 'La consecuencia que lo cambia todo', en: 'The consequence that changes everything' } },
@@ -183,8 +183,8 @@ export const nonlinear: Module = {
             {
               title: { es: '¿El esfuerzo lineal supera el límite elástico?', en: 'Does the linear stress exceed yield?' },
               text: {
-                es: 'Haz primero el lineal. Si el máximo de von Mises se queda cómodamente por debajo de $\\sigma_y$ — y no está sobre una singularidad — no hay plasticidad y no hace falta material no lineal.',
-                en: 'Run the linear case first. If the von Mises peak sits comfortably below $\\sigma_y$ — and is not on a singularity — there is no plasticity and no nonlinear material is needed.',
+                es: 'Haz primero el lineal. Si el máximo de von Mises se queda cómodamente por debajo de $\\sigma_y$ - y no está sobre una singularidad - no hay plasticidad y no hace falta material no lineal.',
+                en: 'Run the linear case first. If the von Mises peak sits comfortably below $\\sigma_y$ - and is not on a singularity - there is no plasticity and no nonlinear material is needed.',
               },
             },
             {
@@ -217,7 +217,7 @@ export const nonlinear: Module = {
           title: { es: 'Lineal primero, siempre', en: 'Linear first, always' },
           text: {
             es: 'Nunca empieces un modelo directamente en no lineal. Corre primero la versión lineal: converge siempre, tarda segundos, y te permite comprobar cargas, restricciones, unidades y conectividad. Si el lineal da resultados absurdos, el no lineal dará los mismos absurdos pero después de cuatro horas.',
-            en: 'Never start a model straight in nonlinear mode. Run the linear version first: it always converges, takes seconds, and lets you check loads, restraints, units and connectivity. If the linear run is nonsense, the nonlinear one will be the same nonsense — four hours later.',
+            en: 'Never start a model straight in nonlinear mode. Run the linear version first: it always converges, takes seconds, and lets you check loads, restraints, units and connectivity. If the linear run is nonsense, the nonlinear one will be the same nonsense - four hours later.',
           },
         },
       ],
@@ -272,8 +272,8 @@ export const nonlinear: Module = {
           tex: '[F] = [I] + \\pd{\\mathbf{u}}{\\mathbf{X}}, \\qquad J = \\det[F]',
           tags: ['nonlinear', 'geometric', 'kinematics'],
           caption: {
-            es: 'El objeto fundamental de la cinemática no lineal: cómo se transforma un vector material del estado inicial al deformado. $J$ es el cambio de volumen; $J = 1$ significa material incompresible y $J \\le 0$ significa que un elemento se ha invertido — un error fatal.',
-            en: 'The fundamental object of nonlinear kinematics: how a material vector maps from the initial to the deformed state. $J$ is the volume change; $J = 1$ means incompressible material and $J \\le 0$ means an element has turned inside out — a fatal error.',
+            es: 'El objeto fundamental de la cinemática no lineal: cómo se transforma un vector material del estado inicial al deformado. $J$ es el cambio de volumen; $J = 1$ significa material incompresible y $J \\le 0$ significa que un elemento se ha invertido - un error fatal.',
+            en: 'The fundamental object of nonlinear kinematics: how a material vector maps from the initial to the deformed state. $J$ is the volume change; $J = 1$ means incompressible material and $J \\le 0$ means an element has turned inside out - a fatal error.',
           },
           vars: [
             { sym: '[F]', desc: { es: 'Gradiente de deformación', en: 'Deformation gradient' }, unit: '-' },
@@ -396,7 +396,7 @@ export const nonlinear: Module = {
           title: { es: 'El caso en que la diferencia es total', en: 'The case where the difference is total' },
           text: {
             es: 'Un tubo delgado sometido a presión interna que pandea: si la presión se modela como seguidora, sigue empujando hacia afuera de la pared ya abollada y **acelera** el colapso. Si se modela con dirección fija, el resultado puede ser una carga crítica muy superior y completamente irreal.',
-            en: 'A thin tube under internal pressure that buckles: if the pressure is modelled as a follower load it keeps pushing outward on the already-dimpled wall and **accelerates** collapse. Modelled with a fixed direction, the result can be a far higher — and completely unreal — critical load.',
+            en: 'A thin tube under internal pressure that buckles: if the pressure is modelled as a follower load it keeps pushing outward on the already-dimpled wall and **accelerates** collapse. Modelled with a fixed direction, the result can be a far higher - and completely unreal - critical load.',
           },
         },
         { kind: 'h', text: { es: 'Formulaciones: lagrangiana total y actualizada', en: 'Formulations: total and updated Lagrangian' } },
@@ -476,8 +476,8 @@ export const nonlinear: Module = {
           tex: '\\varepsilon = \\varepsilon^{e} + \\varepsilon^{p}, \\qquad \\sigma = E\\,\\varepsilon^{e}',
           tags: ['nonlinear', 'plasticity'],
           caption: {
-            es: 'La hipótesis básica: solo la parte **elástica** produce esfuerzo. Al descargar desaparece $\\varepsilon^e$ y queda $\\varepsilon^p$ — la deformación permanente que puedes medir con un calibre.',
-            en: 'The basic assumption: only the **elastic** part produces stress. On unloading $\\varepsilon^e$ vanishes and $\\varepsilon^p$ remains — the permanent set you can measure with a caliper.',
+            es: 'La hipótesis básica: solo la parte **elástica** produce esfuerzo. Al descargar desaparece $\\varepsilon^e$ y queda $\\varepsilon^p$ - la deformación permanente que puedes medir con un calibre.',
+            en: 'The basic assumption: only the **elastic** part produces stress. On unloading $\\varepsilon^e$ vanishes and $\\varepsilon^p$ remains - the permanent set you can measure with a caliper.',
           },
           vars: [
             { sym: '\\varepsilon^{e}', desc: { es: 'Deformación elástica, recuperable', en: 'Elastic strain, recoverable' }, unit: '-' },
@@ -594,7 +594,7 @@ export const nonlinear: Module = {
           rows: [
             [
               { es: '**Bilineal**', en: '**Bilinear**' },
-              { es: '$E$, $\\sigma_y$, $E_T$ — tres números', en: '$E$, $\\sigma_y$, $E_T$ — three numbers' },
+              { es: '$E$, $\\sigma_y$, $E_T$ - tres números', en: '$E$, $\\sigma_y$, $E_T$ - three numbers' },
               { es: 'Plastificación local y limitada. Primera aproximación siempre válida', en: 'Local, limited yielding. Always a valid first pass' },
             ],
             [
@@ -610,7 +610,7 @@ export const nonlinear: Module = {
             [
               { es: '**Johnson–Cook**', en: '**Johnson–Cook**' },
               { es: 'Cinco parámetros: deformación, velocidad y temperatura', en: 'Five parameters: strain, rate and temperature' },
-              { es: 'Impacto, balística, mecanizado — donde la velocidad importa', en: 'Impact, ballistics, machining — wherever rate matters' },
+              { es: 'Impacto, balística, mecanizado - donde la velocidad importa', en: 'Impact, ballistics, machining - wherever rate matters' },
             ],
           ],
         },
@@ -679,8 +679,8 @@ export const nonlinear: Module = {
           ordered: true,
           items: [
             {
-              es: '**Mira la deformación plástica equivalente, no el esfuerzo.** Una vez plastificado, el esfuerzo apenas crece — está limitado por la curva. Lo que crece, y lo que mide el daño, es $\\varepsilon^p_{eq}$.',
-              en: '**Look at equivalent plastic strain, not stress.** Once yielded, stress barely rises — it is capped by the curve. What rises, and what measures the damage, is $\\varepsilon^p_{eq}$.',
+              es: '**Mira la deformación plástica equivalente, no el esfuerzo.** Una vez plastificado, el esfuerzo apenas crece - está limitado por la curva. Lo que crece, y lo que mide el daño, es $\\varepsilon^p_{eq}$.',
+              en: '**Look at equivalent plastic strain, not stress.** Once yielded, stress barely rises - it is capped by the curve. What rises, and what measures the damage, is $\\varepsilon^p_{eq}$.',
             },
             {
               es: '**Compara $\\varepsilon^p_{eq}$ con el alargamiento de rotura.** Si tu acero tiene un 22 % de alargamiento y el modelo predice un 18 % de deformación plástica, estás al borde de la fractura aunque el esfuerzo parezca tranquilo.',
@@ -691,8 +691,8 @@ export const nonlinear: Module = {
               en: '**Check the extent of the plastic zone.** Local yielding at a fillet is nearly always acceptable (it redistributes). A plastic band crossing the whole section is a collapse mechanism.',
             },
             {
-              es: '**Comprueba el final de tu tabla.** Si $\\varepsilon^p_{eq}$ supera el último punto que introdujiste, el solver **extrapola** — normalmente de forma plana. Estás trabajando fuera de los datos y no te lo ha dicho nadie.',
-              en: '**Check the end of your table.** If $\\varepsilon^p_{eq}$ exceeds the last point you entered, the solver **extrapolates** — usually flat. You are working outside your data and nobody told you.',
+              es: '**Comprueba el final de tu tabla.** Si $\\varepsilon^p_{eq}$ supera el último punto que introdujiste, el solver **extrapola** - normalmente de forma plana. Estás trabajando fuera de los datos y no te lo ha dicho nadie.',
+              en: '**Check the end of your table.** If $\\varepsilon^p_{eq}$ exceeds the last point you entered, the solver **extrapolates** - usually flat. You are working outside your data and nobody told you.',
             },
           ],
         },
@@ -701,8 +701,8 @@ export const nonlinear: Module = {
           tone: 'tip',
           title: { es: 'La verificación obligatoria', en: 'The mandatory check' },
           text: {
-            es: 'Descarga el modelo. Añade un paso que lleve la carga a cero y mira qué queda: deformación permanente y tensiones residuales. Si al descargar el modelo vuelve exactamente a su sitio, **no has plastificado nada** — probablemente la curva de material no se aplicó, un error sorprendentemente frecuente.',
-            en: 'Unload the model. Add a step taking the load back to zero and look at what remains: permanent set and residual stress. If the model returns exactly to its original shape on unloading, **nothing yielded** — most likely the material curve was never applied, a surprisingly common error.',
+            es: 'Descarga el modelo. Añade un paso que lleve la carga a cero y mira qué queda: deformación permanente y tensiones residuales. Si al descargar el modelo vuelve exactamente a su sitio, **no has plastificado nada** - probablemente la curva de material no se aplicó, un error sorprendentemente frecuente.',
+            en: 'Unload the model. Add a step taking the load back to zero and look at what remains: permanent set and residual stress. If the model returns exactly to its original shape on unloading, **nothing yielded** - most likely the material curve was never applied, a surprisingly common error.',
           },
         },
       ],
@@ -900,8 +900,8 @@ export const nonlinear: Module = {
               en: '**Uniaxial tension.** The easy test, the one everybody has. On its own it is insufficient.',
             },
             {
-              es: '**Tracción biaxial** (inflado de una membrana). Imprescindible si tu pieza se estira en dos direcciones — sellos, diafragmas, neumáticos.',
-              en: '**Biaxial tension** (membrane inflation). Essential if your part stretches in two directions — seals, diaphragms, tyres.',
+              es: '**Tracción biaxial** (inflado de una membrana). Imprescindible si tu pieza se estira en dos direcciones - sellos, diafragmas, neumáticos.',
+              en: '**Biaxial tension** (membrane inflation). Essential if your part stretches in two directions - seals, diaphragms, tyres.',
             },
             {
               es: '**Cortadura pura** (ensayo de tira ancha). El que mejor define el comportamiento a medio camino entre los otros dos.',
@@ -919,7 +919,7 @@ export const nonlinear: Module = {
           title: { es: 'Un ajuste con un solo ensayo es una extrapolación', en: 'A one-test fit is an extrapolation' },
           text: {
             es: 'Ajustar Mooney–Rivlin solo con datos uniaxiales produce coeficientes que reproducen perfectamente ese ensayo y predicen **mal** la compresión y la cortadura, que es exactamente el estado en el que trabaja casi cualquier junta real. Si solo tienes un ensayo, usa Neo-Hooke: con un parámetro no puedes engañarte tanto.',
-            en: 'Fitting Mooney–Rivlin from uniaxial data alone produces coefficients that reproduce that test perfectly and predict compression and shear **badly** — which is exactly the state nearly every real seal works in. If you only have one test, use Neo-Hooke: with one parameter you cannot fool yourself as much.',
+            en: 'Fitting Mooney–Rivlin from uniaxial data alone produces coefficients that reproduce that test perfectly and predict compression and shear **badly** - which is exactly the state nearly every real seal works in. If you only have one test, use Neo-Hooke: with one parameter you cannot fool yourself as much.',
           },
         },
         {
@@ -1005,8 +1005,8 @@ export const nonlinear: Module = {
             {
               title: { es: 'Predecir con la tangente', en: 'Predict with the tangent' },
               text: {
-                es: 'Se construye $[K_T]$ con el estado actual — geometría deformada, módulo tangente del material, estado del contacto — y se resuelve el sistema para obtener una corrección.',
-                en: 'Build $[K_T]$ from the current state — deformed geometry, material tangent modulus, contact status — and solve the system for a correction.',
+                es: 'Se construye $[K_T]$ con el estado actual - geometría deformada, módulo tangente del material, estado del contacto - y se resuelve el sistema para obtener una corrección.',
+                en: 'Build $[K_T]$ from the current state - deformed geometry, material tangent modulus, contact status - and solve the system for a correction.',
               },
             },
             {
@@ -1067,15 +1067,15 @@ export const nonlinear: Module = {
           tone: 'tip',
           title: { es: 'Cómo leer el patrón de convergencia', en: 'How to read the convergence pattern' },
           text: {
-            es: 'Con NR completo el residuo debe caer **cuadráticamente**: $10^{-1}$, $10^{-3}$, $10^{-6}$, $10^{-12}$. Si ves una caída lineal — $10^{-1}$, $10^{-2}$, $10^{-3}$ — tu tangente no es la derivada exacta del residuo: puede ser contacto con fricción (tangente no simétrica simetrizada), una carga seguidora simetrizada o un modelo de material cuya tangente consistente no está implementada. Es un diagnóstico gratuito que casi nadie usa.',
-            en: 'With full NR the residual should fall **quadratically**: $10^{-1}$, $10^{-3}$, $10^{-6}$, $10^{-12}$. If you see a linear fall — $10^{-1}$, $10^{-2}$, $10^{-3}$ — your tangent is not the exact derivative of the residual: it may be frictional contact (non-symmetric tangent, symmetrised), a symmetrised follower load, or a material model whose consistent tangent is not implemented. It is a free diagnostic almost nobody uses.',
+            es: 'Con NR completo el residuo debe caer **cuadráticamente**: $10^{-1}$, $10^{-3}$, $10^{-6}$, $10^{-12}$. Si ves una caída lineal - $10^{-1}$, $10^{-2}$, $10^{-3}$ - tu tangente no es la derivada exacta del residuo: puede ser contacto con fricción (tangente no simétrica simetrizada), una carga seguidora simetrizada o un modelo de material cuya tangente consistente no está implementada. Es un diagnóstico gratuito que casi nadie usa.',
+            en: 'With full NR the residual should fall **quadratically**: $10^{-1}$, $10^{-3}$, $10^{-6}$, $10^{-12}$. If you see a linear fall - $10^{-1}$, $10^{-2}$, $10^{-3}$ - your tangent is not the exact derivative of the residual: it may be frictional contact (non-symmetric tangent, symmetrised), a symmetrised follower load, or a material model whose consistent tangent is not implemented. It is a free diagnostic almost nobody uses.',
           },
         },
         {
           kind: 'p',
           text: {
-            es: 'Hay un detalle que conviene tener presente y que conecta todo este módulo con el anterior: **la primera iteración de cada incremento es, literalmente, un análisis lineal.** Se resuelve $[K_T]\\{\\Delta u\\} = \\{\\Delta F\\}$ con la rigidez del estado actual. Si tu modelo falla en esa primera iteración, el problema no es la no linealidad: es algo que también habría fallado en un análisis lineal — típicamente una pieza sin sujetar.',
-            en: 'One detail is worth holding on to, and it ties this whole module back to the previous one: **the first iteration of every increment is, literally, a linear analysis.** It solves $[K_T]\\{\\Delta u\\} = \\{\\Delta F\\}$ with the current state’s stiffness. If your model fails on that first iteration, the problem is not nonlinearity: it is something that would have failed in a linear run too — typically an unrestrained part.',
+            es: 'Hay un detalle que conviene tener presente y que conecta todo este módulo con el anterior: **la primera iteración de cada incremento es, literalmente, un análisis lineal.** Se resuelve $[K_T]\\{\\Delta u\\} = \\{\\Delta F\\}$ con la rigidez del estado actual. Si tu modelo falla en esa primera iteración, el problema no es la no linealidad: es algo que también habría fallado en un análisis lineal - típicamente una pieza sin sujetar.',
+            en: 'One detail is worth holding on to, and it ties this whole module back to the previous one: **the first iteration of every increment is, literally, a linear analysis.** It solves $[K_T]\\{\\Delta u\\} = \\{\\Delta F\\}$ with the current state’s stiffness. If your model fails on that first iteration, the problem is not nonlinearity: it is something that would have failed in a linear run too - typically an unrestrained part.',
           },
         },
         {
@@ -1190,8 +1190,8 @@ export const nonlinear: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Un apunte sobre el control por desplazamiento, que es la tercera opción y la más olvidada: si impones un desplazamiento en lugar de una fuerza, también puedes recorrer una rama descendente, porque la carga pasa a ser una reacción calculada. Es mucho más simple que la longitud de arco y funciona siempre que **un único grado de libertad** controle el fenómeno — un ensayo de compresión, un punzón. Si el colapso es global y no sabes dónde se va a producir, necesitas Riks.',
-            en: 'A note on displacement control, the third option and the most overlooked: if you prescribe a displacement instead of a force you can also traverse a descending branch, because the load becomes a computed reaction. It is far simpler than arc length and works whenever **a single degree of freedom** controls the phenomenon — a compression test, a punch. If collapse is global and you do not know where it will occur, you need Riks.',
+            es: 'Un apunte sobre el control por desplazamiento, que es la tercera opción y la más olvidada: si impones un desplazamiento en lugar de una fuerza, también puedes recorrer una rama descendente, porque la carga pasa a ser una reacción calculada. Es mucho más simple que la longitud de arco y funciona siempre que **un único grado de libertad** controle el fenómeno - un ensayo de compresión, un punzón. Si el colapso es global y no sabes dónde se va a producir, necesitas Riks.',
+            en: 'A note on displacement control, the third option and the most overlooked: if you prescribe a displacement instead of a force you can also traverse a descending branch, because the load becomes a computed reaction. It is far simpler than arc length and works whenever **a single degree of freedom** controls the phenomenon - a compression test, a punch. If collapse is global and you do not know where it will occur, you need Riks.',
           },
         },
       ],
@@ -1346,8 +1346,8 @@ export const nonlinear: Module = {
             {
               title: { es: '3. Reduce el incremento de carga', en: '3. Cut the load increment' },
               text: {
-                es: 'El remedio más efectivo y el más barato de probar. Activa el paso automático con un mínimo razonable: si está divergiendo, el solver bisecta solo. Pero ojo — si el modelo bisecta hasta el mínimo y sigue sin converger, **el problema no es el tamaño del paso** y seguir reduciendo es tirar horas.',
-                en: 'The most effective remedy and the cheapest to try. Turn on automatic stepping with a sensible minimum: if it is diverging, the solver bisects by itself. But beware — if the model bisects to the minimum and still fails, **step size is not the problem** and continuing to cut is wasted hours.',
+                es: 'El remedio más efectivo y el más barato de probar. Activa el paso automático con un mínimo razonable: si está divergiendo, el solver bisecta solo. Pero ojo - si el modelo bisecta hasta el mínimo y sigue sin converger, **el problema no es el tamaño del paso** y seguir reduciendo es tirar horas.',
+                en: 'The most effective remedy and the cheapest to try. Turn on automatic stepping with a sensible minimum: if it is diverging, the solver bisects by itself. But beware - if the model bisects to the minimum and still fails, **step size is not the problem** and continuing to cut is wasted hours.',
               },
             },
             {
@@ -1375,8 +1375,8 @@ export const nonlinear: Module = {
             {
               title: { es: '7. Cambia de método o de física', en: '7. Change method or physics' },
               text: {
-                es: 'Si el fallo es un punto límite, pasa a longitud de arco. Si es un colapso con contacto masivo, pasa a **dinámica explícita** — que nunca «no converge» — aunque el problema sea cuasi-estático. No es rendirse: es elegir la herramienta adecuada.',
-                en: 'If the failure is a limit point, move to arc length. If it is collapse with heavy contact, move to **explicit dynamics** — which never “fails to converge” — even if the problem is quasi-static. That is not giving up: it is picking the right tool.',
+                es: 'Si el fallo es un punto límite, pasa a longitud de arco. Si es un colapso con contacto masivo, pasa a **dinámica explícita** - que nunca «no converge» - aunque el problema sea cuasi-estático. No es rendirse: es elegir la herramienta adecuada.',
+                en: 'If the failure is a limit point, move to arc length. If it is collapse with heavy contact, move to **explicit dynamics** - which never “fails to converge” - even if the problem is quasi-static. That is not giving up: it is picking the right tool.',
               },
             },
           ],
@@ -1452,15 +1452,15 @@ export const nonlinear: Module = {
           title: { es: 'La verificación final, que casi nadie hace', en: 'The final check, which almost nobody runs' },
           text: {
             es: 'Cuando por fin converge, **comprueba que la ayuda numérica no ha cambiado la respuesta**. Mira el balance de energía: energía de estabilización por debajo del 2 % de la interna, sin picos de energía artificial. Y si usaste estabilización, repite con la mitad: si el resultado cambia de forma apreciable, no es un resultado, es la estabilización.',
-            en: 'When it finally converges, **check that the numerical help has not changed the answer**. Look at the energy balance: stabilisation energy below 2 % of internal energy, no artificial energy spikes. And if you used stabilisation, rerun with half of it: if the result changes appreciably, it is not a result — it is the stabilisation.',
+            en: 'When it finally converges, **check that the numerical help has not changed the answer**. Look at the energy balance: stabilisation energy below 2 % of internal energy, no artificial energy spikes. And if you used stabilisation, rerun with half of it: if the result changes appreciably, it is not a result - it is the stabilisation.',
           },
         },
         {
           kind: 'callout',
           tone: 'key',
           text: {
-            es: 'Un análisis no lineal que converge no está verificado. Siguen haciendo falta las mismas comprobaciones de siempre — equilibrio de reacciones, convergencia de malla, comparación con un cálculo a mano — **más** las propias del no lineal: balance de energía, extensión de la zona plástica dentro de los datos del material, y un estudio de sensibilidad al tamaño de incremento.',
-            en: 'A nonlinear analysis that converges is not a verified analysis. You still need the same checks as always — reaction equilibrium, mesh convergence, comparison with a hand calculation — **plus** the nonlinear-specific ones: energy balance, plastic zone staying inside the material data, and a sensitivity study on increment size.',
+            es: 'Un análisis no lineal que converge no está verificado. Siguen haciendo falta las mismas comprobaciones de siempre - equilibrio de reacciones, convergencia de malla, comparación con un cálculo a mano - **más** las propias del no lineal: balance de energía, extensión de la zona plástica dentro de los datos del material, y un estudio de sensibilidad al tamaño de incremento.',
+            en: 'A nonlinear analysis that converges is not a verified analysis. You still need the same checks as always - reaction equilibrium, mesh convergence, comparison with a hand calculation - **plus** the nonlinear-specific ones: energy balance, plastic zone staying inside the material data, and a sensitivity study on increment size.',
           },
         },
       ],

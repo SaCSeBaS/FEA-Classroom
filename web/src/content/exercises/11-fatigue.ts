@@ -54,8 +54,8 @@ export const fatigueExercises: Exercise[] = [
       {
         title: { es: 'Factor de acabado superficial', en: 'Surface finish factor' },
         text: {
-          es: 'Superficie mecanizada: $a = 4.51$, $b = -0.265$ con $S_{ut}$ en MPa. Un 20 % de penalización solo por las marcas de herramienta — y eso que mecanizado es un acabado bueno.',
-          en: 'A machined surface: $a = 4.51$, $b = -0.265$ with $S_{ut}$ in MPa. A 20 % penalty for tool marks alone — and machined is a good finish.',
+          es: 'Superficie mecanizada: $a = 4.51$, $b = -0.265$ con $S_{ut}$ en MPa. Un 20 % de penalización solo por las marcas de herramienta - y eso que mecanizado es un acabado bueno.',
+          en: 'A machined surface: $a = 4.51$, $b = -0.265$ with $S_{ut}$ in MPa. A 20 % penalty for tool marks alone - and machined is a good finish.',
         },
         tex: 'k_a = 4.51\\,(700)^{-0.265} = 0.795',
       },
@@ -70,8 +70,8 @@ export const fatigueExercises: Exercise[] = [
       {
         title: { es: 'Los demás factores', en: 'The remaining factors' },
         text: {
-          es: 'Carga de flexión, luego $k_c = 1$ (si fuera axial sería 0.85). Temperatura ambiente, $k_d = 1$. Fiabilidad del 95 %, $k_e = 0.868$ — es decir, aceptamos que 5 de cada 100 ejes fallen antes de lo previsto.',
-          en: 'Bending load, so $k_c = 1$ (axial would be 0.85). Room temperature, $k_d = 1$. 95 % reliability, $k_e = 0.868$ — meaning we accept 5 shafts in 100 failing earlier than predicted.',
+          es: 'Carga de flexión, luego $k_c = 1$ (si fuera axial sería 0.85). Temperatura ambiente, $k_d = 1$. Fiabilidad del 95 %, $k_e = 0.868$ - es decir, aceptamos que 5 de cada 100 ejes fallen antes de lo previsto.',
+          en: 'Bending load, so $k_c = 1$ (axial would be 0.85). Room temperature, $k_d = 1$. 95 % reliability, $k_e = 0.868$ - meaning we accept 5 shafts in 100 failing earlier than predicted.',
         },
         tex: 'k_c = 1.0, \\qquad k_d = 1.0, \\qquad k_e = 0.868',
       },
@@ -124,8 +124,8 @@ export const fatigueExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '$k_a = 0.795$, $k_b = 0.862$, $k_c = k_d = 1$, $k_e = 0.868$ → $S_e = 208$ MPa (el 30 % de $S_{ut}$). Curva de vida finita: $\\sigma_a = 1906\\,N^{-0.160}$ MPa. A 300 MPa, $N = 1.03\\times10^5$ ciclos = **1.1 horas** a 1500 rpm. A 200 MPa, vida infinita — pero con solo un 4 % de margen, demasiado ajustado para fiarse.',
-      en: '$k_a = 0.795$, $k_b = 0.862$, $k_c = k_d = 1$, $k_e = 0.868$ → $S_e = 208$ MPa (30 % of $S_{ut}$). Finite-life curve: $\\sigma_a = 1906\\,N^{-0.160}$ MPa. At 300 MPa, $N = 1.03\\times10^5$ cycles = **1.1 hours** at 1500 rpm. At 200 MPa, infinite life — but with only 4 % margin, far too tight to rely on.',
+      es: '$k_a = 0.795$, $k_b = 0.862$, $k_c = k_d = 1$, $k_e = 0.868$ → $S_e = 208$ MPa (el 30 % de $S_{ut}$). Curva de vida finita: $\\sigma_a = 1906\\,N^{-0.160}$ MPa. A 300 MPa, $N = 1.03\\times10^5$ ciclos = **1.1 horas** a 1500 rpm. A 200 MPa, vida infinita - pero con solo un 4 % de margen, demasiado ajustado para fiarse.',
+      en: '$k_a = 0.795$, $k_b = 0.862$, $k_c = k_d = 1$, $k_e = 0.868$ → $S_e = 208$ MPa (30 % of $S_{ut}$). Finite-life curve: $\\sigma_a = 1906\\,N^{-0.160}$ MPa. At 300 MPa, $N = 1.03\\times10^5$ cycles = **1.1 hours** at 1500 rpm. At 200 MPa, infinite life - but with only 4 % margin, far too tight to rely on.',
     },
     answerTex: 'S_e = 208\\ \\mathrm{MPa}, \\qquad N(300\\ \\mathrm{MPa}) = 1.03\\times10^{5}\\ \\text{ciclos}',
   },
@@ -230,8 +230,8 @@ export const fatigueExercises: Exercise[] = [
       {
         title: { es: 'Iterar', en: 'Iterate' },
         text: {
-          es: 'Con $2N_f = 10^5$ el miembro derecho da $3.19\\times10^{-3}$; con $1.2\\times10^5$ da $3.04\\times10^{-3}$. Interpolando llegamos a $2N_f \\approx 1.1\\times10^5$ inversiones, es decir unos **55 000 ciclos**. Observa el reparto: la parte elástica aporta $1.63\\times10^{-3}$ y la plástica $1.48\\times10^{-3}$ — estamos justo en la zona de transición, donde ambos mecanismos pesan igual.',
-          en: 'At $2N_f = 10^5$ the right side gives $3.19\\times10^{-3}$; at $1.2\\times10^5$, $3.04\\times10^{-3}$. Interpolating gives $2N_f \\approx 1.1\\times10^5$ reversals, about **55,000 cycles**. Note the split: the elastic part contributes $1.63\\times10^{-3}$ and the plastic $1.48\\times10^{-3}$ — we are right in the transition zone, where both mechanisms weigh equally.',
+          es: 'Con $2N_f = 10^5$ el miembro derecho da $3.19\\times10^{-3}$; con $1.2\\times10^5$ da $3.04\\times10^{-3}$. Interpolando llegamos a $2N_f \\approx 1.1\\times10^5$ inversiones, es decir unos **55 000 ciclos**. Observa el reparto: la parte elástica aporta $1.63\\times10^{-3}$ y la plástica $1.48\\times10^{-3}$ - estamos justo en la zona de transición, donde ambos mecanismos pesan igual.',
+          en: 'At $2N_f = 10^5$ the right side gives $3.19\\times10^{-3}$; at $1.2\\times10^5$, $3.04\\times10^{-3}$. Interpolating gives $2N_f \\approx 1.1\\times10^5$ reversals, about **55,000 cycles**. Note the split: the elastic part contributes $1.63\\times10^{-3}$ and the plastic $1.48\\times10^{-3}$ - we are right in the transition zone, where both mechanisms weigh equally.',
         },
         tex: '2N_f \\approx 1.1\\times10^{5} \\quad\\Longrightarrow\\quad N_f \\approx 5.5\\times10^{4}\\ \\text{ciclos}',
       },
@@ -376,14 +376,14 @@ export const fatigueExercises: Exercise[] = [
       {
         title: { es: 'La advertencia sobre el bloque 3', en: 'The warning about block 3' },
         text: {
-          es: 'Hemos dado daño cero a los 50 000 ciclos de 180 MPa porque están bajo el límite de fatiga. Eso es cierto **solo mientras la pieza esté intacta**. En cuanto los bloques severos nuclean una microgrieta, el límite de fatiga efectivo baja y esos 50 000 ciclos empiezan a contar. La modificación de Haibach — prolongar la curva bajo la rodilla con pendiente $2m-1$ en lugar de horizontal — captura ese efecto y es obligatoria en normativa de uniones soldadas. Aplicada aquí, la vida calculada bajaría apreciablemente.',
-          en: 'We assigned zero damage to the 50,000 cycles at 180 MPa because they sit below the endurance limit. That is true **only while the part is intact**. Once the severe blocks nucleate a microcrack, the effective endurance limit drops and those 50,000 cycles start to count. The Haibach modification — extending the curve below the knee with slope $2m-1$ instead of flat — captures this and is mandatory in welded-joint codes. Applied here, the computed life would fall appreciably.',
+          es: 'Hemos dado daño cero a los 50 000 ciclos de 180 MPa porque están bajo el límite de fatiga. Eso es cierto **solo mientras la pieza esté intacta**. En cuanto los bloques severos nuclean una microgrieta, el límite de fatiga efectivo baja y esos 50 000 ciclos empiezan a contar. La modificación de Haibach - prolongar la curva bajo la rodilla con pendiente $2m-1$ en lugar de horizontal - captura ese efecto y es obligatoria en normativa de uniones soldadas. Aplicada aquí, la vida calculada bajaría apreciablemente.',
+          en: 'We assigned zero damage to the 50,000 cycles at 180 MPa because they sit below the endurance limit. That is true **only while the part is intact**. Once the severe blocks nucleate a microcrack, the effective endurance limit drops and those 50,000 cycles start to count. The Haibach modification - extending the curve below the knee with slope $2m-1$ instead of flat - captures this and is mandatory in welded-joint codes. Applied here, the computed life would fall appreciably.',
         },
       },
     ],
     answer: {
-      es: '$N_1 = 6.85\\times10^4$, $N_2 = 3.19\\times10^5$, $N_3 = \\infty$. Daño semanal: $D_1 = 2.92\\times10^{-3}$, $D_2 = 4.71\\times10^{-3}$, $D_3 = 0$, total $7.62\\times10^{-3}$. Vida a $D=1$: **131 semanas (2.5 años)**; a $D_{\\text{adm}}=0.5$: 66 semanas. Para alcanzar 10 años hay que dividir el daño por 7.9, lo que exige bajar el esfuerzo un **28 %** — equivalente a pasar el diámetro de 30 a 33.5 mm.',
-      en: '$N_1 = 6.85\\times10^4$, $N_2 = 3.19\\times10^5$, $N_3 = \\infty$. Weekly damage: $D_1 = 2.92\\times10^{-3}$, $D_2 = 4.71\\times10^{-3}$, $D_3 = 0$, total $7.62\\times10^{-3}$. Life at $D=1$: **131 weeks (2.5 years)**; at $D_{\\text{allow}}=0.5$: 66 weeks. Reaching 10 years means cutting damage by 7.9, requiring a **28 %** stress reduction — equivalent to taking the diameter from 30 to 33.5 mm.',
+      es: '$N_1 = 6.85\\times10^4$, $N_2 = 3.19\\times10^5$, $N_3 = \\infty$. Daño semanal: $D_1 = 2.92\\times10^{-3}$, $D_2 = 4.71\\times10^{-3}$, $D_3 = 0$, total $7.62\\times10^{-3}$. Vida a $D=1$: **131 semanas (2.5 años)**; a $D_{\\text{adm}}=0.5$: 66 semanas. Para alcanzar 10 años hay que dividir el daño por 7.9, lo que exige bajar el esfuerzo un **28 %** - equivalente a pasar el diámetro de 30 a 33.5 mm.',
+      en: '$N_1 = 6.85\\times10^4$, $N_2 = 3.19\\times10^5$, $N_3 = \\infty$. Weekly damage: $D_1 = 2.92\\times10^{-3}$, $D_2 = 4.71\\times10^{-3}$, $D_3 = 0$, total $7.62\\times10^{-3}$. Life at $D=1$: **131 weeks (2.5 years)**; at $D_{\\text{allow}}=0.5$: 66 weeks. Reaching 10 years means cutting damage by 7.9, requiring a **28 %** stress reduction - equivalent to taking the diameter from 30 to 33.5 mm.',
     },
     answerTex: 'D_{\\mathrm{sem}} = 7.62\\times10^{-3} \\ \\Rightarrow\\ 131\\ \\text{semanas} \\quad (66\\ \\text{con } D_{\\mathrm{adm}}=0.5)',
   },
@@ -515,8 +515,8 @@ export const fatigueExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '**¿Propaga?** $\\Delta K_i = 1.12(150)\\sqrt{\\pi(0.002)} = 13.3$ MPa√m $> \\Delta K_{th} = 6$: sí, está en la región de Paris y crece de forma estable. **Tamaño crítico:** $a_c = (1/\\pi)[60/(1.12\\times150)]^2 = 40.6$ mm. **Vida remanente:** con $Y\\Delta\\sigma = 168$ MPa, el denominador $C(Y\\Delta\\sigma)^3\\pi^{3/2} = 1.82\\times10^{-4}$, y el corchete $22.36 - 4.96 = 17.40$ m$^{-1/2}$, sale $N_p = 2(17.40)/1.82\\times10^{-4} = 1.9\\times10^{5}$ ciclos. **¿Se llega a la parada?** Sí: 191 000 frente a 60 000 necesarios, un margen de 3.2 — pero *sin* ningún factor de seguridad aplicado todavía, y la práctica de tolerancia al daño exige al menos 2 sobre el intervalo de inspección, lo que aquí se cumple justo. **Con $a_i = 5$ mm:** el corchete baja a $14.14-4.96=9.18$ y la vida a $1.0\\times10^{5}$ ciclos, **casi la mitad**, por una grieta 2.5 veces mayor. Ésa es la razón por la que la capacidad de detección del método de inspección vale más que la tenacidad del material: la vida la fija $a_i$, no $a_c$. Recomendación: operar hasta la parada con **inspección intermedia a los 30 000 ciclos**, y verificar que el procedimiento de inspección garantiza detección por debajo de 2 mm.',
-      en: '**Does it propagate?** $\\Delta K_i = 1.12(150)\\sqrt{\\pi(0.002)} = 13.3$ MPa√m $> \\Delta K_{th} = 6$: yes, it is in the Paris region and grows stably. **Critical size:** $a_c = (1/\\pi)[60/(1.12\\times150)]^2 = 40.6$ mm. **Remaining life:** with $Y\\Delta\\sigma = 168$ MPa, the denominator $C(Y\\Delta\\sigma)^3\\pi^{3/2} = 1.82\\times10^{-4}$ and the bracket $22.36 - 4.96 = 17.40$ m$^{-1/2}$, giving $N_p = 2(17.40)/1.82\\times10^{-4} = 1.9\\times10^{5}$ cycles. **Is the shutdown reached?** Yes: 191,000 against the 60,000 needed, a margin of 3.2 — but with *no* safety factor applied yet, and damage-tolerance practice demands at least 2 on the inspection interval, which here is only just met. **With $a_i = 5$ mm:** the bracket drops to $14.14-4.96=9.18$ and life to $1.0\\times10^{5}$ cycles, **almost half**, for a crack 2.5 times larger. That is why inspection detection capability is worth more than material toughness: life is set by $a_i$, not $a_c$. Recommendation: run to the shutdown with an **intermediate inspection at 30,000 cycles**, and verify the inspection procedure guarantees detection below 2 mm.',
+      es: '**¿Propaga?** $\\Delta K_i = 1.12(150)\\sqrt{\\pi(0.002)} = 13.3$ MPa√m $> \\Delta K_{th} = 6$: sí, está en la región de Paris y crece de forma estable. **Tamaño crítico:** $a_c = (1/\\pi)[60/(1.12\\times150)]^2 = 40.6$ mm. **Vida remanente:** con $Y\\Delta\\sigma = 168$ MPa, el denominador $C(Y\\Delta\\sigma)^3\\pi^{3/2} = 1.82\\times10^{-4}$, y el corchete $22.36 - 4.96 = 17.40$ m$^{-1/2}$, sale $N_p = 2(17.40)/1.82\\times10^{-4} = 1.9\\times10^{5}$ ciclos. **¿Se llega a la parada?** Sí: 191 000 frente a 60 000 necesarios, un margen de 3.2 - pero *sin* ningún factor de seguridad aplicado todavía, y la práctica de tolerancia al daño exige al menos 2 sobre el intervalo de inspección, lo que aquí se cumple justo. **Con $a_i = 5$ mm:** el corchete baja a $14.14-4.96=9.18$ y la vida a $1.0\\times10^{5}$ ciclos, **casi la mitad**, por una grieta 2.5 veces mayor. Ésa es la razón por la que la capacidad de detección del método de inspección vale más que la tenacidad del material: la vida la fija $a_i$, no $a_c$. Recomendación: operar hasta la parada con **inspección intermedia a los 30 000 ciclos**, y verificar que el procedimiento de inspección garantiza detección por debajo de 2 mm.',
+      en: '**Does it propagate?** $\\Delta K_i = 1.12(150)\\sqrt{\\pi(0.002)} = 13.3$ MPa√m $> \\Delta K_{th} = 6$: yes, it is in the Paris region and grows stably. **Critical size:** $a_c = (1/\\pi)[60/(1.12\\times150)]^2 = 40.6$ mm. **Remaining life:** with $Y\\Delta\\sigma = 168$ MPa, the denominator $C(Y\\Delta\\sigma)^3\\pi^{3/2} = 1.82\\times10^{-4}$ and the bracket $22.36 - 4.96 = 17.40$ m$^{-1/2}$, giving $N_p = 2(17.40)/1.82\\times10^{-4} = 1.9\\times10^{5}$ cycles. **Is the shutdown reached?** Yes: 191,000 against the 60,000 needed, a margin of 3.2 - but with *no* safety factor applied yet, and damage-tolerance practice demands at least 2 on the inspection interval, which here is only just met. **With $a_i = 5$ mm:** the bracket drops to $14.14-4.96=9.18$ and life to $1.0\\times10^{5}$ cycles, **almost half**, for a crack 2.5 times larger. That is why inspection detection capability is worth more than material toughness: life is set by $a_i$, not $a_c$. Recommendation: run to the shutdown with an **intermediate inspection at 30,000 cycles**, and verify the inspection procedure guarantees detection below 2 mm.',
     },
   },
 ]

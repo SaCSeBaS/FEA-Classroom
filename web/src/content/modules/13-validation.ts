@@ -103,12 +103,12 @@ export const validation: Module = {
           kind: 'list',
           items: [
             {
-              es: '**Verificación de código** — ¿está el software libre de errores de programación y converge al orden teórico? La hace el fabricante, no tú. La técnica de referencia es el **método de soluciones manufacturadas**: se inventa una solución analítica arbitraria, se sustituye en la ecuación para obtener el término fuente que la haría exacta, y se comprueba que el código converge a ella al orden esperado.',
-              en: '**Code verification** — is the software free of programming errors, and does it converge at the theoretical order? The vendor does this, not you. The reference technique is the **method of manufactured solutions**: invent an arbitrary analytical solution, substitute it into the equation to obtain the source term that would make it exact, and check that the code converges to it at the expected rate.',
+              es: '**Verificación de código** - ¿está el software libre de errores de programación y converge al orden teórico? La hace el fabricante, no tú. La técnica de referencia es el **método de soluciones manufacturadas**: se inventa una solución analítica arbitraria, se sustituye en la ecuación para obtener el término fuente que la haría exacta, y se comprueba que el código converge a ella al orden esperado.',
+              en: '**Code verification** - is the software free of programming errors, and does it converge at the theoretical order? The vendor does this, not you. The reference technique is the **method of manufactured solutions**: invent an arbitrary analytical solution, substitute it into the equation to obtain the source term that would make it exact, and check that the code converges to it at the expected rate.',
             },
             {
-              es: '**Verificación de solución** — ¿está *mi* modelo concreto suficientemente resuelto? Convergencia de malla, tolerancias del solver, pasos de carga o de tiempo, calidad de elementos. **Ésta es enteramente tu responsabilidad**, y es la que se omite en nueve de cada diez informes.',
-              en: '**Solution verification** — is *my* particular model sufficiently resolved? Mesh convergence, solver tolerances, load or time steps, element quality. **This one is entirely yours**, and it is the one omitted in nine reports out of ten.',
+              es: '**Verificación de solución** - ¿está *mi* modelo concreto suficientemente resuelto? Convergencia de malla, tolerancias del solver, pasos de carga o de tiempo, calidad de elementos. **Ésta es enteramente tu responsabilidad**, y es la que se omite en nueve de cada diez informes.',
+              en: '**Solution verification** - is *my* particular model sufficiently resolved? Mesh convergence, solver tolerances, load or time steps, element quality. **This one is entirely yours**, and it is the one omitted in nine reports out of ten.',
             },
           ],
         },
@@ -159,8 +159,8 @@ export const validation: Module = {
           tone: 'warning',
           title: { es: 'Lo que casi todo el mundo hace mal', en: 'What nearly everybody gets wrong' },
           text: {
-            es: 'Ajustar un parámetro del modelo — un coeficiente de fricción, una rigidez de unión, una constante de turbulencia — hasta que la simulación coincida con el ensayo **no es validar**. Es **calibrar**. Un modelo calibrado reproduce el ensayo del que salió y no tiene ningún poder predictivo demostrado fuera de él. Si calibras, dilo, y valida después contra un ensayo **distinto**.',
-            en: 'Tuning a model parameter — a friction coefficient, a joint stiffness, a turbulence constant — until the simulation matches the test **is not validation**. It is **calibration**. A calibrated model reproduces the test it came from and has no demonstrated predictive power outside it. If you calibrate, say so, and then validate against a **different** test.',
+            es: 'Ajustar un parámetro del modelo - un coeficiente de fricción, una rigidez de unión, una constante de turbulencia - hasta que la simulación coincida con el ensayo **no es validar**. Es **calibrar**. Un modelo calibrado reproduce el ensayo del que salió y no tiene ningún poder predictivo demostrado fuera de él. Si calibras, dilo, y valida después contra un ensayo **distinto**.',
+            en: 'Tuning a model parameter - a friction coefficient, a joint stiffness, a turbulence constant - until the simulation matches the test **is not validation**. It is **calibration**. A calibrated model reproduces the test it came from and has no demonstrated predictive power outside it. If you calibrate, say so, and then validate against a **different** test.',
           },
         },
         {
@@ -206,7 +206,7 @@ export const validation: Module = {
             [
               { es: 'Se puede omitir', en: 'Can it be skipped' },
               { es: '**Nunca.** Es gratis en comparación', en: '**Never.** It is free by comparison' },
-              { es: 'A veces, si el riesgo lo permite — y declarándolo', en: 'Sometimes, if the risk allows — and you declare it' },
+              { es: 'A veces, si el riesgo lo permite - y declarándolo', en: 'Sometimes, if the risk allows - and you declare it' },
             ],
           ],
         },
@@ -236,8 +236,8 @@ export const validation: Module = {
               en: '**Component level.** The real part under a controlled load. Here the boundary conditions get validated, which is where the dominant error lives.',
             },
             {
-              es: '**Nivel de sistema.** El conjunto en servicio. Es caro, es tardío y, si falla, ya no sabes por qué — salvo que hayas validado los tres niveles anteriores.',
-              en: '**System level.** The assembly in service. It is expensive, it is late, and if it fails you no longer know why — unless you validated the three levels below.',
+              es: '**Nivel de sistema.** El conjunto en servicio. Es caro, es tardío y, si falla, ya no sabes por qué - salvo que hayas validado los tres niveles anteriores.',
+              en: '**System level.** The assembly in service. It is expensive, it is late, and if it fails you no longer know why - unless you validated the three levels below.',
             },
           ],
         },
@@ -308,8 +308,8 @@ export const validation: Module = {
           kind: 'callout',
           tone: 'tip',
           text: {
-            es: 'Convierte esta lista en una plantilla y pégala al final de cada informe con una casilla marcada o justificada en cada punto. Es la forma más rápida que existe de que tus resultados dejen de ser discutibles — y de que tú mismo detectes los errores antes que tu jefe.',
-            en: 'Turn this list into a template and attach it to the end of every report with each point ticked or justified. It is the fastest way there is to make your results undisputable — and to catch your own mistakes before your manager does.',
+            es: 'Convierte esta lista en una plantilla y pégala al final de cada informe con una casilla marcada o justificada en cada punto. Es la forma más rápida que existe de que tus resultados dejen de ser discutibles - y de que tú mismo detectes los errores antes que tu jefe.',
+            en: 'Turn this list into a template and attach it to the end of every report with each point ticked or justified. It is the fastest way there is to make your results undisputable - and to catch your own mistakes before your manager does.',
           },
         },
       ],
@@ -424,8 +424,8 @@ export const validation: Module = {
           tex: 'e_h = \\left| u_{\\text{exacto}} - u_h \\right| \\approx C\\, h^{\\,p} \\quad\\Longrightarrow\\quad \\log e_h = \\log C + p \\log h',
           tags: ['error', 'convergence', 'fem'],
           caption: {
-            es: 'En escala log-log el error es una recta de pendiente $p$. Ése es el gráfico que debes producir en todo estudio de convergencia: si la pendiente no es la esperada, hay algo mal — singularidad, malla distorsionada o un error de programación en el modelo.',
-            en: 'On a log–log scale the error is a straight line of slope $p$. That is the plot every convergence study should produce: if the slope is not the expected one, something is wrong — a singularity, a distorted mesh, or a modelling blunder.',
+            es: 'En escala log-log el error es una recta de pendiente $p$. Ése es el gráfico que debes producir en todo estudio de convergencia: si la pendiente no es la esperada, hay algo mal - singularidad, malla distorsionada o un error de programación en el modelo.',
+            en: 'On a log–log scale the error is a straight line of slope $p$. That is the plot every convergence study should produce: if the slope is not the expected one, something is wrong - a singularity, a distorted mesh, or a modelling blunder.',
           },
           vars: [
             { sym: 'h', desc: { es: 'Tamaño característico de elemento', en: 'Characteristic element size' }, unit: '\\mathrm{m}' },
@@ -487,8 +487,8 @@ export const validation: Module = {
           kind: 'list',
           items: [
             {
-              es: '**Redondeo en coma flotante.** La doble precisión da unos 16 dígitos. Con un número de condición de $[K]$ de $10^{12}$ — perfectamente alcanzable mezclando elementos muy rígidos con muy flexibles, o con elementos muy distorsionados — pierdes 12 de esos dígitos.',
-              en: '**Floating-point round-off.** Double precision gives about 16 digits. With a condition number of $[K]$ around $10^{12}$ — perfectly reachable by mixing very stiff and very flexible elements, or with badly distorted elements — you lose 12 of those digits.',
+              es: '**Redondeo en coma flotante.** La doble precisión da unos 16 dígitos. Con un número de condición de $[K]$ de $10^{12}$ - perfectamente alcanzable mezclando elementos muy rígidos con muy flexibles, o con elementos muy distorsionados - pierdes 12 de esos dígitos.',
+              en: '**Floating-point round-off.** Double precision gives about 16 digits. With a condition number of $[K]$ around $10^{12}$ - perfectly reachable by mixing very stiff and very flexible elements, or with badly distorted elements - you lose 12 of those digits.',
             },
             {
               es: '**Convergencia incompleta del solver iterativo.** Un residuo de $10^{-3}$ en un solver de fluidos o en un problema no lineal **no** significa 0.1 % de error en el resultado: puede ser mucho peor.',
@@ -566,8 +566,8 @@ export const validation: Module = {
           tone: 'key',
           title: { es: 'La consecuencia que cambia tu forma de trabajar', en: 'The consequence that changes how you work' },
           text: {
-            es: 'No tiene ningún sentido perseguir un error de discretización del 0.5 % cuando la carga de entrada tiene un ±30 %. **El esfuerzo numérico debe ser proporcional a la calidad de los datos**, nunca mayor. Cuando la incertidumbre de entrada domina, el trabajo útil deja de ser mallar y pasa a ser un estudio de sensibilidad — que es exactamente la [última sesión](/learn/validation/optimization-sensitivity) de este módulo.',
-            en: 'There is no sense in chasing a 0.5 % discretisation error when the input load carries ±30 %. **Numerical effort should be proportional to data quality**, never greater. Once input uncertainty dominates, the useful work stops being meshing and becomes a sensitivity study — which is precisely the [last session](/learn/validation/optimization-sensitivity) of this module.',
+            es: 'No tiene ningún sentido perseguir un error de discretización del 0.5 % cuando la carga de entrada tiene un ±30 %. **El esfuerzo numérico debe ser proporcional a la calidad de los datos**, nunca mayor. Cuando la incertidumbre de entrada domina, el trabajo útil deja de ser mallar y pasa a ser un estudio de sensibilidad - que es exactamente la [última sesión](/learn/validation/optimization-sensitivity) de este módulo.',
+            en: 'There is no sense in chasing a 0.5 % discretisation error when the input load carries ±30 %. **Numerical effort should be proportional to data quality**, never greater. Once input uncertainty dominates, the useful work stops being meshing and becomes a sensitivity study - which is precisely the [last session](/learn/validation/optimization-sensitivity) of this module.',
           },
         },
       ],
@@ -579,8 +579,8 @@ export const validation: Module = {
       minutes: 18,
       title: { es: 'Comparación con soluciones analíticas', en: 'Benchmarking against analytical solutions' },
       summary: {
-        es: 'Los problemas de referencia que todo analista debería saber de memoria, y la maquinaria formal — Richardson y GCI — para convertir tres mallas en una barra de error.',
-        en: 'The reference problems every analyst should know by heart, and the formal machinery — Richardson and GCI — that turns three meshes into an error bar.',
+        es: 'Los problemas de referencia que todo analista debería saber de memoria, y la maquinaria formal - Richardson y GCI - para convertir tres mallas en una barra de error.',
+        en: 'The reference problems every analyst should know by heart, and the formal machinery - Richardson and GCI - that turns three meshes into an error bar.',
       },
       objectives: [
         { es: 'Verificar un modelo contra cuatro benchmarks clásicos.', en: 'Verify a model against four classical benchmarks.' },
@@ -631,8 +631,8 @@ export const validation: Module = {
           tex: '\\sigma_\\theta(r) = p_i\\,\\frac{a^{2}}{b^{2}-a^{2}}\\left(1 + \\frac{b^{2}}{r^{2}}\\right), \\qquad \\sigma_r(r) = p_i\\,\\frac{a^{2}}{b^{2}-a^{2}}\\left(1 - \\frac{b^{2}}{r^{2}}\\right)',
           tags: ['benchmark', 'elasticity', 'verification', 'axisymmetric'],
           caption: {
-            es: 'Presión interna $p_i$, exterior nula. Verifica elementos axisimétricos, campos de esfuerzo biaxiales y el manejo de gradientes radiales. En $r=a$, $\\sigma_\\theta$ es máximo y $\\sigma_r = -p_i$ — comprobar ese segundo valor detecta al instante un error de signo o de unidades en la presión.',
-            en: 'Internal pressure $p_i$, zero outside. Tests axisymmetric elements, biaxial stress fields and radial gradient handling. At $r=a$, $\\sigma_\\theta$ peaks and $\\sigma_r = -p_i$ — checking that second value instantly catches a sign or unit error in the pressure.',
+            es: 'Presión interna $p_i$, exterior nula. Verifica elementos axisimétricos, campos de esfuerzo biaxiales y el manejo de gradientes radiales. En $r=a$, $\\sigma_\\theta$ es máximo y $\\sigma_r = -p_i$ - comprobar ese segundo valor detecta al instante un error de signo o de unidades en la presión.',
+            en: 'Internal pressure $p_i$, zero outside. Tests axisymmetric elements, biaxial stress fields and radial gradient handling. At $r=a$, $\\sigma_\\theta$ peaks and $\\sigma_r = -p_i$ - checking that second value instantly catches a sign or unit error in the pressure.',
           },
           vars: [
             { sym: 'a,\\ b', desc: { es: 'Radios interior y exterior', en: 'Inner and outer radii' }, unit: '\\mathrm{m}' },
@@ -744,7 +744,7 @@ export const validation: Module = {
           kind: 'p',
           text: {
             es: 'La extrapolación te da el valor límite. El GCI, propuesto por Roache y adoptado por la ASME, convierte esa información en **una barra de error con interpretación de banda de confianza**, que es lo que de verdad necesitas escribir en el informe.',
-            en: 'Extrapolation gives you the limit value. The GCI, proposed by Roache and adopted by ASME, converts that information into **an error bar with a confidence-band interpretation** — which is what you actually need to write in the report.',
+            en: 'Extrapolation gives you the limit value. The GCI, proposed by Roache and adopted by ASME, converts that information into **an error bar with a confidence-band interpretation** - which is what you actually need to write in the report.',
           },
         },
         {
@@ -847,8 +847,8 @@ export const validation: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Un análisis que nadie puede reproducir ni auditar no es un entregable de ingeniería: es una anécdota con colores. El informe no es burocracia al final del trabajo — es lo único del trabajo que sobrevive.',
-            en: 'An analysis nobody can reproduce or audit is not an engineering deliverable: it is an anecdote in colour. The report is not paperwork at the end of the job — it is the only part of the job that survives.',
+            es: 'Un análisis que nadie puede reproducir ni auditar no es un entregable de ingeniería: es una anécdota con colores. El informe no es burocracia al final del trabajo - es lo único del trabajo que sobrevive.',
+            en: 'An analysis nobody can reproduce or audit is not an engineering deliverable: it is an anecdote in colour. The report is not paperwork at the end of the job - it is the only part of the job that survives.',
           },
         },
         {
@@ -873,7 +873,7 @@ export const validation: Module = {
             [
               { es: '**1. Objetivo**', en: '**1. Objective**' },
               { es: 'La pregunta de ingeniería, en una frase, con el criterio de aceptación', en: 'The engineering question, in one sentence, with the acceptance criterion' },
-              { es: '«Analizar el soporte» — eso no es una pregunta', en: '“Analyse the bracket” — that is not a question' },
+              { es: '«Analizar el soporte» - eso no es una pregunta', en: '“Analyse the bracket” - that is not a question' },
             ],
             [
               { es: '**2. Geometría y simplificaciones**', en: '**2. Geometry and simplifications**' },
@@ -898,7 +898,7 @@ export const validation: Module = {
             [
               { es: '**6. Verificación**', en: '**6. Verification**' },
               { es: 'Equilibrio, estudio de convergencia con tres mallas, GCI, comparación analítica', en: 'Balance check, three-mesh convergence study, GCI, analytical comparison' },
-              { es: '**Omitirla por completo** — el pecado más común', en: '**Omitting it entirely** — the commonest sin' },
+              { es: '**Omitirla por completo** - el pecado más común', en: '**Omitting it entirely** - the commonest sin' },
             ],
             [
               { es: '**7. Resultados**', en: '**7. Results**' },
@@ -970,7 +970,7 @@ export const validation: Module = {
             },
             {
               es: '**Temperatura uniforme.** Si el componente tiene un gradiente térmico, falta la carga térmica ([Módulo 10](/learn/thermal)), que en piezas restringidas suele dominar sobre la mecánica.',
-              en: '**Uniform temperature.** If the component has a thermal gradient, the thermal load is missing ([Module 10](/learn/thermal)) — and in restrained parts it usually dominates the mechanical one.',
+              en: '**Uniform temperature.** If the component has a thermal gradient, the thermal load is missing ([Module 10](/learn/thermal)) - and in restrained parts it usually dominates the mechanical one.',
             },
             {
               es: '**Geometría nominal.** Se analizó el CAD, no la pieza fabricada: sin tolerancias, sin tensiones residuales, sin desalineaciones de montaje.',
@@ -1031,8 +1031,8 @@ export const validation: Module = {
             {
               title: { es: 'Escribe las secciones 1 a 4 antes de mallar', en: 'Write sections 1 to 4 before meshing' },
               text: {
-                es: 'Objetivo, geometría, material y cargas. Obliga a decidir qué estás preguntando y con qué datos — exactamente la reflexión que la prisa elimina.',
-                en: 'Objective, geometry, material and loads. It forces you to decide what you are asking and with what data — exactly the reflection that haste removes.',
+                es: 'Objetivo, geometría, material y cargas. Obliga a decidir qué estás preguntando y con qué datos - exactamente la reflexión que la prisa elimina.',
+                en: 'Objective, geometry, material and loads. It forces you to decide what you are asking and with what data - exactly the reflection that haste removes.',
               },
             },
             {
@@ -1088,8 +1088,8 @@ export const validation: Module = {
               en: '**Archived files**: model, mesh, scripts, the load spreadsheet. The results file is huge and usually worth less than the input.',
             },
             {
-              es: '**Fecha, autor y revisor.** Un informe de simulación sin revisor es un informe sin revisar — y la revisión por pares detecta los errores de condiciones de frontera mejor que ninguna otra herramienta.',
-              en: '**Date, author and reviewer.** A simulation report with no reviewer is an unreviewed report — and peer review catches boundary-condition errors better than any other tool.',
+              es: '**Fecha, autor y revisor.** Un informe de simulación sin revisor es un informe sin revisar - y la revisión por pares detecta los errores de condiciones de frontera mejor que ninguna otra herramienta.',
+              en: '**Date, author and reviewer.** A simulation report with no reviewer is an unreviewed report - and peer review catches boundary-condition errors better than any other tool.',
             },
             {
               es: '**Historial de revisiones** con el motivo del cambio. «Rev. B: se corrigió la carga de viento según la norma actualizada» vale más que cualquier gráfico.',
@@ -1270,8 +1270,8 @@ export const validation: Module = {
           kind: 'callout',
           tone: 'warning',
           text: {
-            es: 'OFAT — mover una variable y dejar fijas las demás — es lo que todo el mundo hace por instinto, y es también la forma más fiable de perderse una interacción. Si el efecto del espesor depende del radio del acuerdo (y casi siempre depende), OFAT no lo verá nunca, por muchas corridas que hagas.',
-            en: 'OFAT — move one variable and hold the rest — is what everybody does by instinct, and it is also the most reliable way to miss an interaction. If the effect of thickness depends on the fillet radius (and it nearly always does), OFAT will never see it, however many runs you do.',
+            es: 'OFAT - mover una variable y dejar fijas las demás - es lo que todo el mundo hace por instinto, y es también la forma más fiable de perderse una interacción. Si el efecto del espesor depende del radio del acuerdo (y casi siempre depende), OFAT no lo verá nunca, por muchas corridas que hagas.',
+            en: 'OFAT - move one variable and hold the rest - is what everybody does by instinct, and it is also the most reliable way to miss an interaction. If the effect of thickness depends on the fillet radius (and it nearly always does), OFAT will never see it, however many runs you do.',
           },
         },
 
@@ -1338,8 +1338,8 @@ export const validation: Module = {
           tex: 'E(\\rho_e) = E_{\\min} + \\rho_e^{\\,q}\\,(E_0 - E_{\\min}), \\qquad \\rho_e \\in [0,1], \\quad q \\approx 3',
           tags: ['optimization', 'topology'],
           caption: {
-            es: 'Cada elemento recibe una densidad continua entre 0 y 1 — eso hace el problema derivable. El exponente $q \\approx 3$ **penaliza** las densidades intermedias (son muy caras en masa para la rigidez que aportan), empujando la solución hacia un reparto binario de lleno o vacío.',
-            en: 'Each element gets a continuous density between 0 and 1 — that is what makes the problem differentiable. The exponent $q \\approx 3$ **penalises** intermediate densities (they are very expensive in mass for the stiffness they give), pushing the solution towards a binary solid-or-void layout.',
+            es: 'Cada elemento recibe una densidad continua entre 0 y 1 - eso hace el problema derivable. El exponente $q \\approx 3$ **penaliza** las densidades intermedias (son muy caras en masa para la rigidez que aportan), empujando la solución hacia un reparto binario de lleno o vacío.',
+            en: 'Each element gets a continuous density between 0 and 1 - that is what makes the problem differentiable. The exponent $q \\approx 3$ **penalises** intermediate densities (they are very expensive in mass for the stiffness they give), pushing the solution towards a binary solid-or-void layout.',
           },
           vars: [
             { sym: '\\rho_e', desc: { es: 'Pseudo-densidad del elemento (la variable de diseño)', en: 'Element pseudo-density (the design variable)' }, unit: '-' },
@@ -1361,8 +1361,8 @@ export const validation: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Hemos recorrido el camino completo: la física del [continuo](/learn/mechanics), la [formulación](/learn/formulation) que la convierte en matrices, los [elementos](/learn/elements) y la [malla](/learn/meshing) que la discretizan, los análisis — [estático](/learn/statics), [dinámico](/learn/dynamics), [no lineal](/learn/nonlinear), [pandeo](/learn/buckling), [térmico](/learn/thermal), [fatiga](/learn/fatigue), [fluidos](/learn/fluid) — y finalmente la disciplina que decide si algo de todo eso es creíble.',
-            en: 'We have walked the whole road: the physics of the [continuum](/learn/mechanics), the [formulation](/learn/formulation) that turns it into matrices, the [elements](/learn/elements) and the [mesh](/learn/meshing) that discretise it, the analyses — [static](/learn/statics), [dynamic](/learn/dynamics), [nonlinear](/learn/nonlinear), [buckling](/learn/buckling), [thermal](/learn/thermal), [fatigue](/learn/fatigue), [fluids](/learn/fluid) — and finally the discipline that decides whether any of it is believable.',
+            es: 'Hemos recorrido el camino completo: la física del [continuo](/learn/mechanics), la [formulación](/learn/formulation) que la convierte en matrices, los [elementos](/learn/elements) y la [malla](/learn/meshing) que la discretizan, los análisis - [estático](/learn/statics), [dinámico](/learn/dynamics), [no lineal](/learn/nonlinear), [pandeo](/learn/buckling), [térmico](/learn/thermal), [fatiga](/learn/fatigue), [fluidos](/learn/fluid) - y finalmente la disciplina que decide si algo de todo eso es creíble.',
+            en: 'We have walked the whole road: the physics of the [continuum](/learn/mechanics), the [formulation](/learn/formulation) that turns it into matrices, the [elements](/learn/elements) and the [mesh](/learn/meshing) that discretise it, the analyses - [static](/learn/statics), [dynamic](/learn/dynamics), [nonlinear](/learn/nonlinear), [buckling](/learn/buckling), [thermal](/learn/thermal), [fatigue](/learn/fatigue), [fluids](/learn/fluid) - and finally the discipline that decides whether any of it is believable.',
           },
         },
         {

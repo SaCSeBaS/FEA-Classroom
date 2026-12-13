@@ -13,7 +13,7 @@ import { InlineMath } from './Math'
  *   [label](https://…)  external link
  *
  * Math is matched first in the alternation so that `$...$` contents are never
- * re-parsed as emphasis — TeX is full of `*` and `_`.
+ * re-parsed as emphasis - TeX is full of `*` and `_`.
  */
 const TOKEN =
   /\$([^$]+?)\$|\*\*([^*]+?)\*\*|\*([^*]+?)\*|`([^`]+?)`|\[([^\]]+?)\]\(([^)]+?)\)/g
@@ -83,7 +83,7 @@ export default function InlineText({ text }: { text: string }) {
   return <>{parseInline(text).map((node, i) => <Fragment key={i}>{node}</Fragment>)}</>
 }
 
-/** Strips the inline syntax down to plain text — used for search and RAG chunks. */
+/** Strips the inline syntax down to plain text - used for search and RAG chunks. */
 export function stripInline(text: string): string {
   return text
     .replace(/\$([^$]+?)\$/g, '$1')

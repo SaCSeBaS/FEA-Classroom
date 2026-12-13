@@ -43,7 +43,7 @@ const failures: string[] = []
 
 function check(name: string, cond: boolean, detail = '') {
   if (cond) passed++
-  else failures.push(`${name}${detail ? ` — ${detail}` : ''}`)
+  else failures.push(`${name}${detail ? ` - ${detail}` : ''}`)
 }
 
 /** Relative closeness (absolute near zero). */
@@ -54,7 +54,7 @@ function near(name: string, got: number, want: number, rel = 1e-6) {
 
 function ok<R>(name: string, o: Outcome<R>): R | null {
   if (!o.ok) {
-    failures.push(`${name}: unexpected validation error — ${o.issues.map((i) => i.code).join(', ')}`)
+    failures.push(`${name}: unexpected validation error - ${o.issues.map((i) => i.code).join(', ')}`)
     return null
   }
   return o.result
@@ -97,7 +97,7 @@ function warns<R>(name: string, o: Outcome<R>, code: string, expected = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Axial bar — E 200 000 MPa, A 100 mm², L 1000 mm, F 10 kN
+// 1. Axial bar - E 200 000 MPa, A 100 mm², L 1000 mm, F 10 kN
 //    δ = FL/EA = 0.5 mm, σ = 100 MPa, ε = 5e-4, k = 20 000 N/mm
 // ---------------------------------------------------------------------------
 {
@@ -118,7 +118,7 @@ function warns<R>(name: string, o: Outcome<R>, code: string, expected = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Cantilever — report p. 9: I = 1666.67 mm⁴, δ = 0.800 mm, σ = 60 MPa,
+// 2. Cantilever - report p. 9: I = 1666.67 mm⁴, δ = 0.800 mm, σ = 60 MPa,
 //    M = 20 000 N·mm, R = 100 N.
 // ---------------------------------------------------------------------------
 {
@@ -148,7 +148,7 @@ function warns<R>(name: string, o: Outcome<R>, code: string, expected = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. Springs in series — k = 100, 200, 400 N/mm, F = 1000 N at the tip.
+// 3. Springs in series - k = 100, 200, 400 N/mm, F = 1000 N at the tip.
 //    k_eq = 1/(1/100 + 1/200 + 1/400) = 57.142857 N/mm; u = 10, 15, 17.5 mm.
 // ---------------------------------------------------------------------------
 {
@@ -179,7 +179,7 @@ function warns<R>(name: string, o: Outcome<R>, code: string, expected = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. Truss — method of joints by hand.
+// 4. Truss - method of joints by hand.
 //   Bracket, P = 10 kN down at node 3: N13 = −4P/3 = −13 333.3 (C),
 //   N23 = 5P/3 = 16 666.7 (T); virtual work δv = ΣNnL/EA = 2.625 mm.
 //   Warren, P down at node 2: R1y = R3y = 5000, N12 = 3333.3, N14 = −6009.25,
@@ -236,7 +236,7 @@ function warns<R>(name: string, o: Outcome<R>, code: string, expected = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 5. Mesh convergence — tapered bar, exact u(L) = 0.153426 mm, σ(0) = 50 MPa.
+// 5. Mesh convergence - tapered bar, exact u(L) = 0.153426 mm, σ(0) = 50 MPa.
 //    One linear element by hand: k = E·A_mid/L = 30 000 N/mm, tip load qL/2 =
 //    5000 N → u = 0.166667 mm, σ = E u/L = 33.333 MPa.
 //    Two linear elements: k1 = 70 000, k2 = 50 000; u2 = 7500/70 000,
@@ -274,7 +274,7 @@ function warns<R>(name: string, o: Outcome<R>, code: string, expected = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 6. Plate with hole — W 50, d 10, t 5, F 10 kN: σ_net = 50 MPa,
+// 6. Plate with hole - W 50, d 10, t 5, F 10 kN: σ_net = 50 MPa,
 //    K_t = 2 + 0.8³ = 2.512, σ_max = 125.6 MPa, K_t,gross = 3.14.
 // ---------------------------------------------------------------------------
 {
@@ -298,7 +298,7 @@ function warns<R>(name: string, o: Outcome<R>, code: string, expected = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 7. Boundary conditions — w = 5 N/mm, L = 2000 mm, EI = 2e11 N·mm².
+// 7. Boundary conditions - w = 5 N/mm, L = 2000 mm, EI = 2e11 N·mm².
 //    Closed forms: simply supported mid 5wL⁴/384EI = 5.2083 mm; fixed–fixed
 //    wL⁴/384EI = 1.0417 mm; cantilever at L/2: 17wL⁴/384EI = 17.708 mm;
 //    propped cantilever at L/2: wL⁴/192EI = 2.0833 mm, R = 5wL/8, 3wL/8,
@@ -351,7 +351,7 @@ function warns<R>(name: string, o: Outcome<R>, code: string, expected = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 8. Euler buckling — solid circle d = 50 mm: I = 306 796.16 mm⁴,
+// 8. Euler buckling - solid circle d = 50 mm: I = 306 796.16 mm⁴,
 //    A = 1963.50 mm², r = 12.5 mm; L = 2000, E = 200 000, σy = 250.
 //    Pcr(K) = 605 591, 308 975, 151 398, 37 849 N for K = 0.5, 0.7, 1, 2.
 //    λc = √(2π²E/σy) = 125.66. K = 0.5 → λ = 80 → Johnson σ = 199.339 MPa.
@@ -510,8 +510,8 @@ function warns<R>(name: string, o: Outcome<R>, code: string, expected = true) {
 
 const total = passed + failures.length
 if (failures.length) {
-  console.error(`\n✗ check:labs — ${failures.length} of ${total} checks failed:\n`)
+  console.error(`\n✗ check:labs - ${failures.length} of ${total} checks failed:\n`)
   for (const f of failures) console.error(`  • ${f}`)
   process.exit(1)
 }
-console.log(`✓ check:labs — ${passed} checks passed`)
+console.log(`✓ check:labs - ${passed} checks passed`)

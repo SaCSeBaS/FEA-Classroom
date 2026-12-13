@@ -37,8 +37,8 @@ function BlockView({ block }: { block: Block }) {
       const level = block.level ?? 2
       const text = L(block.text)
       // Slug from the raw string so anchors stay stable, but render through the
-      // inline parser so a heading may legitimately carry math — "El Jacobiano
-      // $J$", say — instead of printing the delimiters.
+      // inline parser so a heading may legitimately carry math - "El Jacobiano
+      // $J$", say - instead of printing the delimiters.
       const id = slugify(stripInline(text))
       const className =
         level === 2
@@ -80,7 +80,7 @@ function BlockView({ block }: { block: Block }) {
     case 'table':
       return (
         <figure>
-          {/* Wide tables scroll inside their own box — the page body never does. */}
+          {/* Wide tables scroll inside their own box - the page body never does. */}
           <div className="scrollbar-thin overflow-x-auto rounded-xl border border-ink-200 dark:border-ink-800">
             <table className="w-full min-w-[32rem] border-collapse text-sm">
               <thead>
@@ -206,7 +206,7 @@ function MathBlockView({ block }: { block: MathBlock }) {
       setCopied(true)
       setTimeout(() => setCopied(false), 1600)
     } catch {
-      /* clipboard blocked — the TeX is still on screen to select by hand */
+      /* clipboard blocked - the TeX is still on screen to select by hand */
     }
   }
 

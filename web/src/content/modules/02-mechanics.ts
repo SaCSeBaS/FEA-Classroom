@@ -33,7 +33,7 @@ export const mechanics: Module = {
           kind: 'p',
           text: {
             es: 'En resistencia de materiales aprendiste $\\sigma = P/A$ y pasaste página. Esa fórmula esconde una decisión: **elegiste un plano**, el perpendicular al eje, y calculaste la fuerza por unidad de área sobre *ese* plano. Si cortas la misma barra con un plano a 45°, el mismo estado interno te da un esfuerzo normal distinto y, además, cortante.',
-            en: 'In strength of materials you learned $\\sigma = P/A$ and moved on. That formula hides a decision: **you picked a plane** — the one perpendicular to the axis — and computed force per unit area on *that* plane. Cut the same bar at 45° and the very same internal state gives you a different normal stress, plus shear.',
+            en: 'In strength of materials you learned $\\sigma = P/A$ and moved on. That formula hides a decision: **you picked a plane** - the one perpendicular to the axis - and computed force per unit area on *that* plane. Cut the same bar at 45° and the very same internal state gives you a different normal stress, plus shear.',
           },
         },
         {
@@ -86,8 +86,8 @@ export const mechanics: Module = {
           },
         },
         { kind: 'figure', diagram: 'stress-cube', caption: {
-          es: 'Cada cara visible del cubo elemental lleva un esfuerzo normal y dos cortantes. Las caras ocultas llevan las mismas componentes en sentido contrario — eso es equilibrio de fuerzas.',
-          en: 'Each visible face of the elemental cube carries one normal and two shear stresses. The hidden faces carry the same components with opposite sense — that is force equilibrium.',
+          es: 'Cada cara visible del cubo elemental lleva un esfuerzo normal y dos cortantes. Las caras ocultas llevan las mismas componentes en sentido contrario - eso es equilibrio de fuerzas.',
+          en: 'Each visible face of the elemental cube carries one normal and two shear stresses. The hidden faces carry the same components with opposite sense - that is force equilibrium.',
         } },
         {
           kind: 'math',
@@ -108,8 +108,8 @@ export const mechanics: Module = {
           kind: 'list',
           items: [
             {
-              es: '**Signo.** Tracción positiva, compresión negativa. En geotecnia la convención es la contraria — si abres un software de suelos, revísalo antes de interpretar nada.',
-              en: '**Sign.** Tension positive, compression negative. Geotechnics uses the opposite convention — if you open a soil-mechanics package, check it before interpreting anything.',
+              es: '**Signo.** Tracción positiva, compresión negativa. En geotecnia la convención es la contraria - si abres un software de suelos, revísalo antes de interpretar nada.',
+              en: '**Sign.** Tension positive, compression negative. Geotechnics uses the opposite convention - if you open a soil-mechanics package, check it before interpreting anything.',
             },
             {
               es: '**Unidades.** Pascales. En la práctica MPa, que es $\\mathrm{N/mm^2}$: por eso casi todo el mundo modela en milímetros y newtons.',
@@ -170,7 +170,7 @@ export const mechanics: Module = {
             en: 'The three roots are $\\sigma_1 \\ge \\sigma_2 \\ge \\sigma_3$, the **principal stresses**. Their eigenvectors are mutually orthogonal because the tensor is symmetric.',
           },
           vars: [
-            { sym: '\\sigma_1', desc: { es: 'Esfuerzo principal máximo — gobierna la fractura frágil', en: 'Maximum principal stress — governs brittle fracture' }, unit: '\\mathrm{Pa}' },
+            { sym: '\\sigma_1', desc: { es: 'Esfuerzo principal máximo - gobierna la fractura frágil', en: 'Maximum principal stress - governs brittle fracture' }, unit: '\\mathrm{Pa}' },
             { sym: '\\sigma_3', desc: { es: 'Esfuerzo principal mínimo (el más compresivo)', en: 'Minimum principal stress (the most compressive)' }, unit: '\\mathrm{Pa}' },
             { sym: '\\mathbf{n}', desc: { es: 'Dirección principal: el plano sobre el que no hay cortante', en: 'Principal direction: the plane on which there is no shear' }, unit: '-' },
           ],
@@ -191,8 +191,8 @@ export const mechanics: Module = {
           tone: 'tip',
           title: { es: 'En 2D hay fórmula cerrada', en: 'In 2-D there is a closed form' },
           text: {
-            es: 'Para un estado plano no hace falta resolver la cúbica: $\\sigma_{1,2} = \\frac{\\sigma_x+\\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$. Es la expresión que usarás a mano para verificar lo que te devuelve el post-procesador — y es el círculo de Mohr escrito con letras.',
-            en: 'For a plane state you don’t need the cubic: $\\sigma_{1,2} = \\frac{\\sigma_x+\\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$. This is what you’ll use by hand to check what the post-processor reports — and it is Mohr’s circle written with letters.',
+            es: 'Para un estado plano no hace falta resolver la cúbica: $\\sigma_{1,2} = \\frac{\\sigma_x+\\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$. Es la expresión que usarás a mano para verificar lo que te devuelve el post-procesador - y es el círculo de Mohr escrito con letras.',
+            en: 'For a plane state you don’t need the cubic: $\\sigma_{1,2} = \\frac{\\sigma_x+\\sigma_y}{2} \\pm \\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2 + \\tau_{xy}^2}$. This is what you’ll use by hand to check what the post-processor reports - and it is Mohr’s circle written with letters.',
           },
         },
 
@@ -223,7 +223,7 @@ export const mechanics: Module = {
           kind: 'p',
           text: {
             es: 'El dato experimental que justifica todo esto: somete un acero a 10 000 bar de presión hidrostática y **no plastifica**, solo se comprime elásticamente. Aplícale una fracción de esa magnitud en corte y fluye de inmediato. Los metales dúctiles fluyen por distorsión, no por presión. De ahí sale von Mises, que veremos en la [cuarta sesión](/learn/mechanics/failure-criteria).',
-            en: 'The experimental fact behind all of this: squeeze a steel at 10,000 bar of hydrostatic pressure and it **will not yield** — it just compresses elastically. Apply a fraction of that in shear and it yields immediately. Ductile metals yield by distortion, not by pressure. That is where von Mises comes from, and we get to it in the [fourth session](/learn/mechanics/failure-criteria).',
+            en: 'The experimental fact behind all of this: squeeze a steel at 10,000 bar of hydrostatic pressure and it **will not yield** - it just compresses elastically. Apply a fraction of that in shear and it yields immediately. Ductile metals yield by distortion, not by pressure. That is where von Mises comes from, and we get to it in the [fourth session](/learn/mechanics/failure-criteria).',
           },
         },
 
@@ -239,7 +239,7 @@ export const mechanics: Module = {
             [
               { es: 'von Mises', en: 'von Mises' },
               { es: 'Escalar derivado del desviador', en: 'A scalar derived from the deviator' },
-              { es: 'Metales dúctiles — el contorno por defecto', en: 'Ductile metals — the default contour' },
+              { es: 'Metales dúctiles - el contorno por defecto', en: 'Ductile metals - the default contour' },
             ],
             [
               { es: 'Máximo principal $\\sigma_1$', en: 'Max principal $\\sigma_1$' },
@@ -289,7 +289,7 @@ export const mechanics: Module = {
       title: { es: 'Deformación y el tensor de deformaciones', en: 'Strain and the strain tensor' },
       summary: {
         es: 'Del campo de desplazamientos al tensor de deformaciones, y el factor 2 entre la deformación cortante ingenieril y la tensorial que causa más errores de los que debería.',
-        en: 'From the displacement field to the strain tensor — and the factor of 2 between engineering and tensorial shear strain that causes more errors than it should.',
+        en: 'From the displacement field to the strain tensor - and the factor of 2 between engineering and tensorial shear strain that causes more errors than it should.',
       },
       objectives: [
         { es: 'Derivar las componentes de deformación a partir del campo de desplazamientos.', en: 'Derive the strain components from the displacement field.' },
@@ -311,7 +311,7 @@ export const mechanics: Module = {
           kind: 'p',
           text: {
             es: 'La idea clave: **el desplazamiento por sí solo no deforma nada**. Si trasladas o giras un cuerpo rígidamente, hay desplazamiento y no hay esfuerzo. Lo que deforma son las *diferencias* de desplazamiento entre puntos vecinos, es decir, las derivadas.',
-            en: 'The key idea: **displacement alone does not deform anything**. Translate or rotate a body rigidly and you have displacement with no stress. What deforms is the *difference* in displacement between neighbouring points — the derivatives.',
+            en: 'The key idea: **displacement alone does not deform anything**. Translate or rotate a body rigidly and you have displacement with no stress. What deforms is the *difference* in displacement between neighbouring points - the derivatives.',
           },
         },
 
@@ -494,7 +494,7 @@ export const mechanics: Module = {
             [
               { es: 'Chapa delgada que pandea o se abomba', en: 'Thin sheet buckling or bulging' },
               { es: 'Pequeña, pero con **rotaciones grandes**', en: 'Small, but with **large rotations**' },
-              { es: 'No — hace falta no linealidad geométrica', en: 'No — geometric nonlinearity is needed' },
+              { es: 'No - hace falta no linealidad geométrica', en: 'No - geometric nonlinearity is needed' },
             ],
             [
               { es: 'Elastómero, junta, sello', en: 'Elastomer, gasket, seal' },
@@ -508,8 +508,8 @@ export const mechanics: Module = {
           tone: 'warning',
           title: { es: 'Deformación pequeña no implica rotación pequeña', en: 'Small strain does not mean small rotation' },
           text: {
-            es: 'Es el malentendido más caro de esta sesión. Una lámina de acero puede enrollarse sobre sí misma con deformaciones de apenas el 0.1 % — pero con rotaciones de 90°. La teoría lineal predice ahí disparates, porque supone que la geometría **no cambia** al cargarse. Si tus desplazamientos son comparables al espesor de la pieza, activa gran desplazamiento.',
-            en: 'This is the most expensive misunderstanding in this session. A steel strip can roll up on itself with strains of barely 0.1 % — but with rotations of 90°. Linear theory predicts nonsense there, because it assumes the geometry **does not change** under load. If your displacements are comparable to the part’s thickness, turn large displacement on.',
+            es: 'Es el malentendido más caro de esta sesión. Una lámina de acero puede enrollarse sobre sí misma con deformaciones de apenas el 0.1 % - pero con rotaciones de 90°. La teoría lineal predice ahí disparates, porque supone que la geometría **no cambia** al cargarse. Si tus desplazamientos son comparables al espesor de la pieza, activa gran desplazamiento.',
+            en: 'This is the most expensive misunderstanding in this session. A steel strip can roll up on itself with strains of barely 0.1 % - but with rotations of 90°. Linear theory predicts nonsense there, because it assumes the geometry **does not change** under load. If your displacements are comparable to the part’s thickness, turn large displacement on.',
           },
         },
 
@@ -518,15 +518,15 @@ export const mechanics: Module = {
           kind: 'p',
           text: {
             es: 'Seis componentes de deformación proceden de solo tres de desplazamiento, así que no pueden ser independientes: deben satisfacer las **ecuaciones de compatibilidad**. Físicamente significan que el cuerpo deformado encaja consigo mismo, sin huecos ni solapes.',
-            en: 'Six strain components come from only three displacement components, so they cannot be independent: they must satisfy the **compatibility equations**. Physically, they say the deformed body fits together with itself — no gaps, no overlaps.',
+            en: 'Six strain components come from only three displacement components, so they cannot be independent: they must satisfy the **compatibility equations**. Physically, they say the deformed body fits together with itself - no gaps, no overlaps.',
           },
         },
         {
           kind: 'callout',
           tone: 'note',
           text: {
-            es: 'Buena noticia práctica: el MEF basado en desplazamientos **cumple la compatibilidad automáticamente**, porque parte del campo $\\mathbf{u}$ y deriva. Nunca tendrás que comprobarla. Lo que el MEF *no* cumple exactamente es el equilibrio punto a punto — lo satisface solo en promedio, y por eso los esfuerzos saltan entre elementos vecinos en una malla gruesa.',
-            en: 'A useful practical consequence: displacement-based FEM **satisfies compatibility automatically**, because it starts from the field $\\mathbf{u}$ and differentiates. You will never have to check it. What FEM does *not* satisfy exactly is pointwise equilibrium — it only satisfies it on average, which is why stresses jump between neighbouring elements on a coarse mesh.',
+            es: 'Buena noticia práctica: el MEF basado en desplazamientos **cumple la compatibilidad automáticamente**, porque parte del campo $\\mathbf{u}$ y deriva. Nunca tendrás que comprobarla. Lo que el MEF *no* cumple exactamente es el equilibrio punto a punto - lo satisface solo en promedio, y por eso los esfuerzos saltan entre elementos vecinos en una malla gruesa.',
+            en: 'A useful practical consequence: displacement-based FEM **satisfies compatibility automatically**, because it starts from the field $\\mathbf{u}$ and differentiates. You will never have to check it. What FEM does *not* satisfy exactly is pointwise equilibrium - it only satisfies it on average, which is why stresses jump between neighbouring elements on a coarse mesh.',
           },
         },
         {
@@ -545,8 +545,8 @@ export const mechanics: Module = {
       minutes: 16,
       title: { es: 'Relaciones constitutivas y la ley de Hooke generalizada', en: 'Constitutive relations and generalised Hooke’s law' },
       summary: {
-        es: 'La matriz $[D]$ completa, de dónde salen sus coeficientes y por qué solo necesitas dos constantes para un metal — y por qué $\\nu = 0.5$ rompe el solver.',
-        en: 'The full $[D]$ matrix, where its coefficients come from, why two constants are enough for a metal — and why $\\nu = 0.5$ breaks the solver.',
+        es: 'La matriz $[D]$ completa, de dónde salen sus coeficientes y por qué solo necesitas dos constantes para un metal - y por qué $\\nu = 0.5$ rompe el solver.',
+        en: 'The full $[D]$ matrix, where its coefficients come from, why two constants are enough for a metal - and why $\\nu = 0.5$ breaks the solver.',
       },
       objectives: [
         { es: 'Escribir la ley de Hooke generalizada en forma matricial.', en: 'Write generalised Hooke’s law in matrix form.' },
@@ -606,8 +606,8 @@ export const mechanics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Superponiendo el efecto de cada esfuerzo normal sobre cada dirección se obtiene la forma en **flexibilidad** — deformaciones en función de esfuerzos. Es la versión que se lee de forma intuitiva:',
-            en: 'Superposing the effect of each normal stress on each direction gives the **compliance** form — strains as a function of stresses. It is the version that reads intuitively:',
+            es: 'Superponiendo el efecto de cada esfuerzo normal sobre cada dirección se obtiene la forma en **flexibilidad** - deformaciones en función de esfuerzos. Es la versión que se lee de forma intuitiva:',
+            en: 'Superposing the effect of each normal stress on each direction gives the **compliance** form - strains as a function of stresses. It is the version that reads intuitively:',
           },
         },
         {
@@ -742,7 +742,7 @@ export const mechanics: Module = {
             },
             {
               es: '**No lineal de material:** la curva $\\sigma$–$\\varepsilon$ completa, y conviene saber si el software la espera en valores **reales** o **de ingeniería**. La diferencia es grande a partir del 5 % de deformación (Módulo 8).',
-              en: '**Material nonlinear:** the full $\\sigma$–$\\varepsilon$ curve — and you need to know whether the software expects **true** or **engineering** values. The difference is large beyond 5 % strain (Module 8).',
+              en: '**Material nonlinear:** the full $\\sigma$–$\\varepsilon$ curve - and you need to know whether the software expects **true** or **engineering** values. The difference is large beyond 5 % strain (Module 8).',
             },
           ],
         },
@@ -799,8 +799,8 @@ export const mechanics: Module = {
           tex: 'U_0 = \\tfrac{1}{2}\\{\\varepsilon\\}\\T[D]\\{\\varepsilon\\} = \\tfrac{1}{2}\\{\\sigma\\}\\T\\{\\varepsilon\\}',
           tags: ['energy', 'elasticity', 'fem'],
           caption: {
-            es: 'El área bajo la curva $\\sigma$–$\\varepsilon$, generalizada a 3D. Integrada sobre el volumen da la energía de deformación que aparece en el principio de energía potencial mínima — y es, literalmente, de donde sale $[k^e]$.',
-            en: 'The area under the $\\sigma$–$\\varepsilon$ curve, generalised to 3-D. Integrated over the volume it gives the strain energy appearing in the principle of minimum potential energy — and it is, literally, where $[k^e]$ comes from.',
+            es: 'El área bajo la curva $\\sigma$–$\\varepsilon$, generalizada a 3D. Integrada sobre el volumen da la energía de deformación que aparece en el principio de energía potencial mínima - y es, literalmente, de donde sale $[k^e]$.',
+            en: 'The area under the $\\sigma$–$\\varepsilon$ curve, generalised to 3-D. Integrated over the volume it gives the strain energy appearing in the principle of minimum potential energy - and it is, literally, where $[k^e]$ comes from.',
           },
           vars: [
             { sym: 'U_0', desc: { es: 'Energía de deformación por unidad de volumen', en: 'Strain energy per unit volume' }, unit: '\\mathrm{J/m^3}' },
@@ -854,7 +854,7 @@ export const mechanics: Module = {
           tone: 'key',
           text: {
             es: 'Un criterio de falla **no** es una propiedad del material: es una **hipótesis** sobre qué mecanismo microscópico provoca el fallo. Elegir el criterio equivocado para un material no da un error del 5 %: puede dar un factor de 2 en el lado inseguro.',
-            en: 'A failure criterion is **not** a material property: it is a **hypothesis** about which microscopic mechanism causes failure. Picking the wrong criterion for a material is not a 5 % error — it can be a factor of 2 on the unsafe side.',
+            en: 'A failure criterion is **not** a material property: it is a **hypothesis** about which microscopic mechanism causes failure. Picking the wrong criterion for a material is not a 5 % error - it can be a factor of 2 on the unsafe side.',
           },
         },
 
@@ -862,8 +862,8 @@ export const mechanics: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Vimos que la presión hidrostática no hace fluir a un metal. Von Mises formaliza esa observación: la fluencia ocurre cuando la **energía de distorsión** — la asociada a la parte desviadora del tensor — alcanza el valor que tiene en el ensayo de tracción en el momento de fluir.',
-            en: 'We saw that hydrostatic pressure does not make a metal yield. Von Mises formalises that observation: yielding occurs when the **distortion energy** — the part associated with the deviatoric tensor — reaches the value it has in a tensile test at the moment of yield.',
+            es: 'Vimos que la presión hidrostática no hace fluir a un metal. Von Mises formaliza esa observación: la fluencia ocurre cuando la **energía de distorsión** - la asociada a la parte desviadora del tensor - alcanza el valor que tiene en el ensayo de tracción en el momento de fluir.',
+            en: 'We saw that hydrostatic pressure does not make a metal yield. Von Mises formalises that observation: yielding occurs when the **distortion energy** - the part associated with the deviatoric tensor - reaches the value it has in a tensile test at the moment of yield.',
           },
         },
         {
@@ -924,8 +924,8 @@ export const mechanics: Module = {
           tone: 'warning',
           title: { es: 'Su mayor defecto', en: 'Its biggest flaw' },
           text: {
-            es: 'Von Mises **pierde el signo**. Un estado de $-400$ MPa de compresión pura y otro de $+400$ MPa de tracción pura dan exactamente el mismo valor. Para un acero dúctil eso está bien. Para una fundición gris, un hormigón o un material compuesto — cuya resistencia a compresión es varias veces la de tracción — es sencillamente falso. **Si tu material es frágil, von Mises no es tu criterio.**',
-            en: 'Von Mises **loses the sign**. A state of $-400$ MPa pure compression and one of $+400$ MPa pure tension give exactly the same value. For a ductile steel that is fine. For grey cast iron, concrete or a composite — whose compressive strength is several times their tensile strength — it is simply false. **If your material is brittle, von Mises is not your criterion.**',
+            es: 'Von Mises **pierde el signo**. Un estado de $-400$ MPa de compresión pura y otro de $+400$ MPa de tracción pura dan exactamente el mismo valor. Para un acero dúctil eso está bien. Para una fundición gris, un hormigón o un material compuesto - cuya resistencia a compresión es varias veces la de tracción - es sencillamente falso. **Si tu material es frágil, von Mises no es tu criterio.**',
+            en: 'Von Mises **loses the sign**. A state of $-400$ MPa pure compression and one of $+400$ MPa pure tension give exactly the same value. For a ductile steel that is fine. For grey cast iron, concrete or a composite - whose compressive strength is several times their tensile strength - it is simply false. **If your material is brittle, von Mises is not your criterion.**',
           },
         },
 
@@ -944,8 +944,8 @@ export const mechanics: Module = {
           tex: '\\sigma_{T} = \\sigma_1 - \\sigma_3 = 2\\,\\tau_{\\max} \\;\\le\\; \\sigma_y',
           tags: ['failure', 'yield', 'tresca', 'shear'],
           caption: {
-            es: 'En tracción pura $\\sigma_1 = \\sigma_y$ y $\\sigma_3 = 0$, de donde $\\tau_{\\max} = \\sigma_y/2$. Tresca ignora por completo el esfuerzo principal intermedio $\\sigma_2$ — ése es a la vez su atractivo y su limitación.',
-            en: 'In pure tension $\\sigma_1 = \\sigma_y$ and $\\sigma_3 = 0$, hence $\\tau_{\\max} = \\sigma_y/2$. Tresca ignores the intermediate principal stress $\\sigma_2$ entirely — which is both its appeal and its limitation.',
+            es: 'En tracción pura $\\sigma_1 = \\sigma_y$ y $\\sigma_3 = 0$, de donde $\\tau_{\\max} = \\sigma_y/2$. Tresca ignora por completo el esfuerzo principal intermedio $\\sigma_2$ - ése es a la vez su atractivo y su limitación.',
+            en: 'In pure tension $\\sigma_1 = \\sigma_y$ and $\\sigma_3 = 0$, hence $\\tau_{\\max} = \\sigma_y/2$. Tresca ignores the intermediate principal stress $\\sigma_2$ entirely - which is both its appeal and its limitation.',
           },
           vars: [
             { sym: '\\tau_{\\max}', desc: { es: 'Esfuerzo cortante máximo del estado', en: 'Maximum shear stress of the state' }, unit: '\\mathrm{Pa}' },
@@ -964,13 +964,13 @@ export const mechanics: Module = {
               { es: 'Tracción uniaxial $\\sigma$', en: 'Uniaxial tension $\\sigma$' },
               { es: '$\\sigma$', en: '$\\sigma$' },
               { es: '$\\sigma$', en: '$\\sigma$' },
-              { es: '0 % — los dos están calibrados ahí', en: '0 % — both are calibrated there' },
+              { es: '0 % - los dos están calibrados ahí', en: '0 % - both are calibrated there' },
             ],
             [
               { es: 'Corte puro $\\tau$', en: 'Pure shear $\\tau$' },
               { es: '$\\sqrt{3}\\,\\tau = 1.732\\tau$', en: '$\\sqrt{3}\\,\\tau = 1.732\\tau$' },
               { es: '$2\\tau$', en: '$2\\tau$' },
-              { es: '**15.5 %** — el caso de máxima discrepancia', en: '**15.5 %** — the point of maximum disagreement' },
+              { es: '**15.5 %** - el caso de máxima discrepancia', en: '**15.5 %** - the point of maximum disagreement' },
             ],
             [
               { es: 'Tracción biaxial igual $\\sigma=\\sigma$', en: 'Equal biaxial tension $\\sigma=\\sigma$' },
@@ -982,7 +982,7 @@ export const mechanics: Module = {
               { es: 'Recipiente a presión ($\\sigma$, $\\sigma/2$)', en: 'Pressure vessel ($\\sigma$, $\\sigma/2$)' },
               { es: '$0.866\\,\\sigma$', en: '$0.866\\,\\sigma$' },
               { es: '$\\sigma$', en: '$\\sigma$' },
-              { es: '**15.5 %** — es corte puro disfrazado; por eso ASME usa Tresca', en: '**15.5 %** — pure shear in disguise; which is why ASME uses Tresca' },
+              { es: '**15.5 %** - es corte puro disfrazado; por eso ASME usa Tresca', en: '**15.5 %** - pure shear in disguise; which is why ASME uses Tresca' },
             ],
           ],
           caption: {
@@ -996,7 +996,7 @@ export const mechanics: Module = {
           kind: 'p',
           text: {
             es: 'Hormigón, roca, suelo y fundición no fallan por distorsión: fallan por **deslizamiento sobre un plano**, y ese deslizamiento lo dificulta la compresión normal a ese plano. Es fricción de Coulomb a escala del material. La consecuencia es que la resistencia **depende de la presión**, justo lo contrario de von Mises.',
-            en: 'Concrete, rock, soil and cast iron do not fail by distortion: they fail by **sliding on a plane**, and that sliding is resisted by the compression normal to that plane. It is Coulomb friction at the material scale. The consequence is that strength **depends on pressure** — exactly the opposite of von Mises.',
+            en: 'Concrete, rock, soil and cast iron do not fail by distortion: they fail by **sliding on a plane**, and that sliding is resisted by the compression normal to that plane. It is Coulomb friction at the material scale. The consequence is that strength **depends on pressure** - exactly the opposite of von Mises.',
           },
         },
         {
@@ -1016,8 +1016,8 @@ export const mechanics: Module = {
           ],
         },
         { kind: 'figure', diagram: 'mohr-circle', caption: {
-          es: 'El círculo de Mohr representa todos los planos posibles por un punto. Mohr–Coulomb dice que el material falla cuando el círculo toca la envolvente de resistencia — de ahí viene su nombre.',
-          en: 'Mohr’s circle represents every possible plane through a point. Mohr–Coulomb says the material fails when the circle touches the strength envelope — hence the name.',
+          es: 'El círculo de Mohr representa todos los planos posibles por un punto. Mohr–Coulomb dice que el material falla cuando el círculo toca la envolvente de resistencia - de ahí viene su nombre.',
+          en: 'Mohr’s circle represents every possible plane through a point. Mohr–Coulomb says the material fails when the circle touches the strength envelope - hence the name.',
         } },
         {
           kind: 'table',
@@ -1115,8 +1115,8 @@ export const mechanics: Module = {
           kind: 'callout',
           tone: 'tip',
           text: {
-            es: 'Un hábito que distingue al analista experimentado: antes de abrir el contorno de esfuerzos, estima a mano el valor que esperas. Si el software dice 180 MPa y tú esperabas 170, te lo crees. Si dice 1800, buscas el error — y lo encuentras, porque lo hay.',
-            en: 'A habit that marks the experienced analyst: before opening the stress contour, estimate by hand the value you expect. If the software says 180 MPa and you expected 170, you believe it. If it says 1800, you go looking for the mistake — and you find it, because there is one.',
+            es: 'Un hábito que distingue al analista experimentado: antes de abrir el contorno de esfuerzos, estima a mano el valor que esperas. Si el software dice 180 MPa y tú esperabas 170, te lo crees. Si dice 1800, buscas el error - y lo encuentras, porque lo hay.',
+            en: 'A habit that marks the experienced analyst: before opening the stress contour, estimate by hand the value you expect. If the software says 180 MPa and you expected 170, you believe it. If it says 1800, you go looking for the mistake - and you find it, because there is one.',
           },
         },
         {
@@ -1141,7 +1141,7 @@ export const mechanics: Module = {
       objectives: [
         { es: 'Enunciar las hipótesis de esfuerzo plano y de deformación plana.', en: 'State the assumptions of plane stress and plane strain.' },
         { es: 'Escribir la matriz $[D]$ reducida de cada caso.', en: 'Write the reduced $[D]$ matrix for each case.' },
-        { es: 'Decidir cuál corresponde a un problema real, o si ninguno.', en: 'Decide which one a real problem calls for — or whether neither does.' },
+        { es: 'Decidir cuál corresponde a un problema real, o si ninguno.', en: 'Decide which one a real problem calls for - or whether neither does.' },
         { es: 'Reconocer cuándo procede un modelo axisimétrico.', en: 'Recognise when an axisymmetric model is the right move.' },
       ],
       keyTerms: ['plane-stress', 'plane-strain', 'constitutive-matrix'],
@@ -1189,7 +1189,7 @@ export const mechanics: Module = {
           tags: ['plane-stress', 'strain'],
           caption: {
             es: 'Existe y es no nula: la chapa adelgaza. Simplemente no se resuelve como incógnita, se recupera después si hace falta.',
-            en: 'It exists and is non-zero: the sheet thins. It is just not solved for as an unknown — it is recovered afterwards if needed.',
+            en: 'It exists and is non-zero: the sheet thins. It is just not solved for as an unknown - it is recovered afterwards if needed.',
           },
         },
 
@@ -1254,7 +1254,7 @@ export const mechanics: Module = {
             [
               { es: 'Rigidez aparente', en: 'Apparent stiffness' },
               { es: 'Menor', en: 'Lower' },
-              { es: '**Mayor** — el confinamiento rigidiza', en: '**Higher** — confinement stiffens it' },
+              { es: '**Mayor** - el confinamiento rigidiza', en: '**Higher** - confinement stiffens it' },
             ],
             [
               { es: 'Espesor del modelo', en: 'Model thickness' },

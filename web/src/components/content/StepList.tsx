@@ -10,7 +10,7 @@ export interface Step {
 }
 
 /**
- * Numbered steps joined by a vertical rule — used for derivations in lessons and
+ * Numbered steps joined by a vertical rule - used for derivations in lessons and
  * for worked solutions in exercises.
  */
 export default function StepList({ steps }: { steps: Step[] }) {

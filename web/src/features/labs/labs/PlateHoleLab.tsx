@@ -72,8 +72,8 @@ export default function PlateHoleLab({ mode, preset, caption }: LabProps) {
         className="h-auto w-full"
         role="img"
         aria-label={L({
-          es: `Placa con agujero central bajo tracción. Sobre la sección neta, la distribución esquemática del esfuerzo: máxima en el borde del agujero (${r ? fmt(r.sigmaMax) : '—'} MPa) y menor hacia el borde de la placa.`,
-          en: `Plate with a central hole under tension. Over the net section, the schematic stress distribution: highest at the hole edge (${r ? fmt(r.sigmaMax) : '—'} MPa) and lower towards the plate edge.`,
+          es: `Placa con agujero central bajo tracción. Sobre la sección neta, la distribución esquemática del esfuerzo: máxima en el borde del agujero (${r ? fmt(r.sigmaMax) : '-'} MPa) y menor hacia el borde de la placa.`,
+          en: `Plate with a central hole under tension. Over the net section, the schematic stress distribution: highest at the hole edge (${r ? fmt(r.sigmaMax) : '-'} MPa) and lower towards the plate edge.`,
         })}
       >
         <rect x={cx - plateL / 2} y={cy - plateH / 2} width={plateL} height={plateH} fill="currentColor" fillOpacity={0.08} stroke="currentColor" strokeWidth={1.5} />

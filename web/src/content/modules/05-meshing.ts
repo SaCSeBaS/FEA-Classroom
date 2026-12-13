@@ -48,8 +48,8 @@ export const meshing: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Dentro de cada elemento, el campo de desplazamientos se interpola con un polinomio de grado $p$. Si la solución real no es ese polinomio —y nunca lo es—, queda un error. La teoría de aproximación lo acota:',
-            en: 'Inside each element the displacement field is interpolated by a polynomial of degree $p$. If the true solution is not that polynomial — and it never is — an error remains. Approximation theory bounds it:',
+            es: 'Dentro de cada elemento, el campo de desplazamientos se interpola con un polinomio de grado $p$. Si la solución real no es ese polinomio -y nunca lo es-, queda un error. La teoría de aproximación lo acota:',
+            en: 'Inside each element the displacement field is interpolated by a polynomial of degree $p$. If the true solution is not that polynomial - and it never is - an error remains. Approximation theory bounds it:',
           },
         },
         {
@@ -73,8 +73,8 @@ export const meshing: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Lee la fórmula al revés, que es como se usa en la práctica. El error es grande donde $\\lvert u \\rvert_{p+1}$ es grande, es decir **donde la solución se curva mucho**: entallas, acuerdos, bordes de contacto, puntos de aplicación de carga. Y ahí —solo ahí— reducir $h$ paga. En una zona donde el campo es casi lineal, dividir $h$ por dos multiplica el costo y no mejora nada.',
-            en: 'Read the formula backwards, which is how it is used in practice. The error is large where $\\lvert u \\rvert_{p+1}$ is large — that is, **where the solution curves sharply**: notches, fillets, contact edges, load application points. And there, and only there, cutting $h$ pays. In a region where the field is nearly linear, halving $h$ multiplies the cost and improves nothing.',
+            es: 'Lee la fórmula al revés, que es como se usa en la práctica. El error es grande donde $\\lvert u \\rvert_{p+1}$ es grande, es decir **donde la solución se curva mucho**: entallas, acuerdos, bordes de contacto, puntos de aplicación de carga. Y ahí -solo ahí- reducir $h$ paga. En una zona donde el campo es casi lineal, dividir $h$ por dos multiplica el costo y no mejora nada.',
+            en: 'Read the formula backwards, which is how it is used in practice. The error is large where $\\lvert u \\rvert_{p+1}$ is large - that is, **where the solution curves sharply**: notches, fillets, contact edges, load application points. And there, and only there, cutting $h$ pays. In a region where the field is nearly linear, halving $h$ multiplies the cost and improves nothing.',
           },
         },
         {
@@ -142,8 +142,8 @@ export const meshing: Module = {
         {
           kind: 'p',
           text: {
-            es: 'El **mallado mapeado** exige que la cara o el volumen tenga una topología reconocible —cuatro lados, seis caras— y que las divisiones de lados opuestos coincidan. El **mallado libre** rellena lo que le des. Entre ambos está el **barrido** (*sweep*): se malla una cara fuente con cuadriláteros y se extruye a lo largo del cuerpo. Es la mejor relación calidad/esfuerzo que existe para piezas prismáticas, tubos, ejes y cualquier cosa con sección constante.',
-            en: '**Mapped meshing** requires the face or volume to have a recognisable topology — four sides, six faces — with matching divisions on opposite sides. **Free meshing** fills whatever you give it. Between the two sits **sweeping**: mesh a source face with quads and extrude it along the body. It is the best quality-per-effort ratio there is for prismatic parts, tubes, shafts and anything with a constant section.',
+            es: 'El **mallado mapeado** exige que la cara o el volumen tenga una topología reconocible -cuatro lados, seis caras- y que las divisiones de lados opuestos coincidan. El **mallado libre** rellena lo que le des. Entre ambos está el **barrido** (*sweep*): se malla una cara fuente con cuadriláteros y se extruye a lo largo del cuerpo. Es la mejor relación calidad/esfuerzo que existe para piezas prismáticas, tubos, ejes y cualquier cosa con sección constante.',
+            en: '**Mapped meshing** requires the face or volume to have a recognisable topology - four sides, six faces - with matching divisions on opposite sides. **Free meshing** fills whatever you give it. Between the two sits **sweeping**: mesh a source face with quads and extrude it along the body. It is the best quality-per-effort ratio there is for prismatic parts, tubes, shafts and anything with a constant section.',
           },
         },
         {
@@ -333,8 +333,8 @@ export const meshing: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Un elemento finito funciona porque su geometría real se obtiene deformando un **elemento maestro** perfecto —un cuadrado, un cubo, un triángulo equilátero— mediante una transformación isoparamétrica. Cuanto más violenta sea esa deformación, peor se comporta la transformación, peor se integra numéricamente el elemento y más error aporta.',
-            en: 'A finite element works because its real geometry is obtained by distorting a perfect **master element** — a square, a cube, an equilateral triangle — through an isoparametric transformation. The more violent that distortion, the worse the transformation behaves, the worse the element integrates numerically, and the more error it contributes.',
+            es: 'Un elemento finito funciona porque su geometría real se obtiene deformando un **elemento maestro** perfecto -un cuadrado, un cubo, un triángulo equilátero- mediante una transformación isoparamétrica. Cuanto más violenta sea esa deformación, peor se comporta la transformación, peor se integra numéricamente el elemento y más error aporta.',
+            en: 'A finite element works because its real geometry is obtained by distorting a perfect **master element** - a square, a cube, an equilateral triangle - through an isoparametric transformation. The more violent that distortion, the worse the transformation behaves, the worse the element integrates numerically, and the more error it contributes.',
           },
         },
         {
@@ -480,8 +480,8 @@ export const meshing: Module = {
           tone: 'warning',
           title: { es: 'Las tres causas de un jacobiano negativo', en: 'The three causes of a negative Jacobian' },
           text: {
-            es: '**1. Elemento cóncavo.** Un cuadrilátero o hexaedro con un nodo «metido hacia dentro». **2. Nodos intermedios mal proyectados.** En elementos cuadráticos, el nodo de mitad de arista se proyecta sobre una superficie muy curva y se sale de su tercio central — causa número uno en mallas de tetraedros cuadráticos sobre acuerdos pequeños. **3. Distorsión por deformación.** En análisis no lineal con grandes desplazamientos un elemento inicialmente correcto puede invertirse durante la solución. Las tres se resuelven con lo mismo: más elementos sobre ese detalle, o un detalle más grande.',
-            en: '**1. A concave element.** A quad or hex with one node pushed inwards. **2. Badly projected mid-side nodes.** In quadratic elements the mid-edge node is projected onto a strongly curved surface and leaves its middle third — cause number one in quadratic tetrahedral meshes over small fillets. **3. Distortion under deformation.** In large-displacement nonlinear analysis an initially valid element can invert during the solve. All three have the same fix: more elements over that detail, or a bigger detail.',
+            es: '**1. Elemento cóncavo.** Un cuadrilátero o hexaedro con un nodo «metido hacia dentro». **2. Nodos intermedios mal proyectados.** En elementos cuadráticos, el nodo de mitad de arista se proyecta sobre una superficie muy curva y se sale de su tercio central - causa número uno en mallas de tetraedros cuadráticos sobre acuerdos pequeños. **3. Distorsión por deformación.** En análisis no lineal con grandes desplazamientos un elemento inicialmente correcto puede invertirse durante la solución. Las tres se resuelven con lo mismo: más elementos sobre ese detalle, o un detalle más grande.',
+            en: '**1. A concave element.** A quad or hex with one node pushed inwards. **2. Badly projected mid-side nodes.** In quadratic elements the mid-edge node is projected onto a strongly curved surface and leaves its middle third - cause number one in quadratic tetrahedral meshes over small fillets. **3. Distortion under deformation.** In large-displacement nonlinear analysis an initially valid element can invert during the solve. All three have the same fix: more elements over that detail, or a bigger detail.',
           },
         },
 
@@ -489,8 +489,8 @@ export const meshing: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Estas dos solo aplican a elementos de cuatro lados —cuadriláteros y caras de hexaedro— y son las que más daño hacen en modelos de cáscara, donde el elemento *debería* ser plano.',
-            en: 'These two apply only to four-sided elements — quads and hex faces — and they do the most damage in shell models, where the element *ought* to be flat.',
+            es: 'Estas dos solo aplican a elementos de cuatro lados -cuadriláteros y caras de hexaedro- y son las que más daño hacen en modelos de cáscara, donde el elemento *debería* ser plano.',
+            en: 'These two apply only to four-sided elements - quads and hex faces - and they do the most damage in shell models, where the element *ought* to be flat.',
           },
         },
         {
@@ -544,8 +544,8 @@ export const meshing: Module = {
             {
               title: { es: 'Verifica el volumen', en: 'Verify the volume' },
               text: {
-                es: 'Compara el volumen de la malla con el del sólido CAD. Una diferencia superior al 1 % significa que la malla no está describiendo la geometría — típicamente, superficies curvas con elementos demasiado grandes.',
-                en: 'Compare the mesh volume with the CAD solid volume. More than 1 % difference means the mesh is not describing the geometry — typically, curved surfaces with elements that are too large.',
+                es: 'Compara el volumen de la malla con el del sólido CAD. Una diferencia superior al 1 % significa que la malla no está describiendo la geometría - típicamente, superficies curvas con elementos demasiado grandes.',
+                en: 'Compare the mesh volume with the CAD solid volume. More than 1 % difference means the mesh is not describing the geometry - typically, curved surfaces with elements that are too large.',
               },
             },
             {
@@ -628,8 +628,8 @@ export const meshing: Module = {
           kind: 'figure',
           diagram: 'mesh-convergence',
           caption: {
-            es: 'Arriba: la curva de convergencia típica, que sube hacia el valor extrapolado. Abajo: las dos formas de refinar — más elementos (h) o elementos de mayor grado (p).',
-            en: 'Top: the typical convergence curve, rising towards the extrapolated value. Bottom: the two ways to refine — more elements (h) or higher-degree elements (p).',
+            es: 'Arriba: la curva de convergencia típica, que sube hacia el valor extrapolado. Abajo: las dos formas de refinar - más elementos (h) o elementos de mayor grado (p).',
+            en: 'Top: the typical convergence curve, rising towards the extrapolated value. Bottom: the two ways to refine - more elements (h) or higher-degree elements (p).',
           },
         },
 
@@ -708,8 +708,8 @@ export const meshing: Module = {
           tex: '\\phi_h \\;=\\; \\phi_{\\text{exacto}} \\;+\\; C\\,h^{\\,q} \\;+\\; \\mathcal{O}(h^{\\,q+1})',
           tags: ['meshing', 'convergence', 'error'],
           caption: {
-            es: 'En el **régimen asintótico** —mallas ya suficientemente finas— el error va como una potencia del tamaño de elemento. Todo el aparato de extrapolación depende de estar en ese régimen; con mallas gruesas la fórmula no aplica.',
-            en: 'In the **asymptotic range** — meshes already fine enough — the error goes as a power of element size. The whole extrapolation machinery depends on being in that range; with coarse meshes the formula does not apply.',
+            es: 'En el **régimen asintótico** -mallas ya suficientemente finas- el error va como una potencia del tamaño de elemento. Todo el aparato de extrapolación depende de estar en ese régimen; con mallas gruesas la fórmula no aplica.',
+            en: 'In the **asymptotic range** - meshes already fine enough - the error goes as a power of element size. The whole extrapolation machinery depends on being in that range; with coarse meshes the formula does not apply.',
           },
           vars: [
             { sym: '\\phi_h', desc: { es: 'Cantidad de interés calculada con tamaño $h$', en: 'Quantity of interest computed with size $h$' }, unit: '-' },
@@ -850,8 +850,8 @@ export const meshing: Module = {
         {
           kind: 'p',
           text: {
-            es: 'En la práctica industrial el refinamiento p se reduce casi siempre a una sola decisión: **activar los nodos intermedios**. Pasar de Tet4 a Tet10 multiplica los GDL por unas cinco veces y reduce el error de esfuerzos en un orden de magnitud: es, con diferencia, la mejor relación precisión/costo disponible en todo el pre-proceso. La estrategia combinada —elementos cuadráticos y refinamiento h solo donde hace falta— se llama *hp-adaptiva* y es lo que hacen los algoritmos adaptativos modernos.',
-            en: 'In industrial practice p-refinement almost always reduces to one decision: **turn mid-side nodes on**. Going from Tet4 to Tet10 multiplies DOF by about five and cuts stress error by an order of magnitude: it is by far the best accuracy-per-cost trade available anywhere in pre-processing. The combined strategy — quadratic elements plus h-refinement only where needed — is called *hp-adaptive*, and it is what modern adaptive algorithms do.',
+            es: 'En la práctica industrial el refinamiento p se reduce casi siempre a una sola decisión: **activar los nodos intermedios**. Pasar de Tet4 a Tet10 multiplica los GDL por unas cinco veces y reduce el error de esfuerzos en un orden de magnitud: es, con diferencia, la mejor relación precisión/costo disponible en todo el pre-proceso. La estrategia combinada -elementos cuadráticos y refinamiento h solo donde hace falta- se llama *hp-adaptiva* y es lo que hacen los algoritmos adaptativos modernos.',
+            en: 'In industrial practice p-refinement almost always reduces to one decision: **turn mid-side nodes on**. Going from Tet4 to Tet10 multiplies DOF by about five and cuts stress error by an order of magnitude: it is by far the best accuracy-per-cost trade available anywhere in pre-processing. The combined strategy - quadratic elements plus h-refinement only where needed - is called *hp-adaptive*, and it is what modern adaptive algorithms do.',
           },
         },
         {
@@ -896,8 +896,8 @@ export const meshing: Module = {
         {
           kind: 'p',
           text: {
-            es: 'El refinamiento global es la peor forma de gastar tiempo de cálculo que existe en el MEF. El error no está repartido uniformemente por el modelo: está concentrado en unas pocas regiones pequeñas, y es ahí —y solo ahí— donde los elementos pequeños compran precisión.',
-            en: 'Global refinement is the worst way to spend compute time in FEM. Error is not spread uniformly through the model: it is concentrated in a few small regions, and it is there — and only there — that small elements buy accuracy.',
+            es: 'El refinamiento global es la peor forma de gastar tiempo de cálculo que existe en el MEF. El error no está repartido uniformemente por el modelo: está concentrado en unas pocas regiones pequeñas, y es ahí -y solo ahí- donde los elementos pequeños compran precisión.',
+            en: 'Global refinement is the worst way to spend compute time in FEM. Error is not spread uniformly through the model: it is concentrated in a few small regions, and it is there - and only there - that small elements buy accuracy.',
           },
         },
         {
@@ -1300,8 +1300,8 @@ export const meshing: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Dos consecuencias que usarás constantemente. Primera: **puedes aplicar una carga de la forma que te resulte cómoda** —remota, repartida, sobre una cara— siempre que la zona donde vas a leer el esfuerzo esté a más de una dimensión característica del punto de aplicación. Segunda: **puedes borrar cualquier detalle que esté a más de una dimensión característica de la zona de interés**, porque su perturbación ya se ha extinguido allí.',
-            en: 'Two consequences you will use constantly. First: **you may apply a load in whatever way is convenient** — remote, distributed, on a face — provided the region where you will read stress is more than one characteristic dimension from the point of application. Second: **you may delete any feature that is more than one characteristic dimension from the zone of interest**, because its perturbation has already died out there.',
+            es: 'Dos consecuencias que usarás constantemente. Primera: **puedes aplicar una carga de la forma que te resulte cómoda** -remota, repartida, sobre una cara- siempre que la zona donde vas a leer el esfuerzo esté a más de una dimensión característica del punto de aplicación. Segunda: **puedes borrar cualquier detalle que esté a más de una dimensión característica de la zona de interés**, porque su perturbación ya se ha extinguido allí.',
+            en: 'Two consequences you will use constantly. First: **you may apply a load in whatever way is convenient** - remote, distributed, on a face - provided the region where you will read stress is more than one characteristic dimension from the point of application. Second: **you may delete any feature that is more than one characteristic dimension from the zone of interest**, because its perturbation has already died out there.',
           },
         },
         {

@@ -5,7 +5,7 @@ import katex from 'katex'
  * Renders KaTeX to a static HTML string at render time.
  *
  * `katex.renderToString` is synchronous and fast (sub-millisecond for typical
- * course equations), and the output is deterministic — so memoising on the
+ * course equations), and the output is deterministic - so memoising on the
  * source is enough, and there's no layout shift the way a post-mount
  * `katex.render` into a ref would cause.
  *
@@ -43,7 +43,7 @@ export function InlineMath({ tex }: { tex: string }) {
   return <span dangerouslySetInnerHTML={{ __html: html }} />
 }
 
-/** Display math — centred, on its own line, horizontally scrollable if wide. */
+/** Display math - centred, on its own line, horizontally scrollable if wide. */
 export function DisplayMath({ tex, className }: { tex: string; className?: string }) {
   const html = useKatex(tex, true)
   return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />

@@ -6,8 +6,8 @@ export const nonlinearGlossary: GlossaryEntry[] = [
     moduleId: 'nonlinear',
     term: { es: 'No linealidad geométrica', en: 'Geometric nonlinearity' },
     definition: {
-      es: 'La rigidez cambia porque la estructura se deforma tanto que su geometría — y por tanto su forma de resistir — ya no es la inicial. Se activa con la opción *large deflection* / *NLGEOM*.',
-      en: 'Stiffness changes because the structure deforms enough that its geometry — and hence how it resists — is no longer the original one. Switched on with the *large deflection* / *NLGEOM* option.',
+      es: 'La rigidez cambia porque la estructura se deforma tanto que su geometría - y por tanto su forma de resistir - ya no es la inicial. Se activa con la opción *large deflection* / *NLGEOM*.',
+      en: 'Stiffness changes because the structure deforms enough that its geometry - and hence how it resists - is no longer the original one. Switched on with the *large deflection* / *NLGEOM* option.',
     },
     see: ['large-displacement', 'stress-stiffening', 'follower-load'],
   },
@@ -56,8 +56,8 @@ export const nonlinearGlossary: GlossaryEntry[] = [
     moduleId: 'nonlinear',
     term: { es: 'Carga seguidora', en: 'Follower load' },
     definition: {
-      es: 'Carga cuya dirección gira con la estructura — típicamente una presión, siempre normal a la cara deformada. Produce una contribución **no simétrica** a la matriz tangente.',
-      en: 'A load whose direction rotates with the structure — typically a pressure, always normal to the deformed face. It produces a **non-symmetric** contribution to the tangent matrix.',
+      es: 'Carga cuya dirección gira con la estructura - típicamente una presión, siempre normal a la cara deformada. Produce una contribución **no simétrica** a la matriz tangente.',
+      en: 'A load whose direction rotates with the structure - typically a pressure, always normal to the deformed face. It produces a **non-symmetric** contribution to the tangent matrix.',
     },
     see: ['geometric-nonlinearity'],
   },

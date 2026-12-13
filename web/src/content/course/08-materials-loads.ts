@@ -1,7 +1,7 @@
 import type { Module, VideoRef } from '../types'
 
 /**
- * Course module 8 — Materials and loads.
+ * Course module 8 - Materials and loads.
  *
  * Course track (report §03). Keep `track`, `number`, `criterion`, `competencies`
  * and `video` intact; lessons may be rewritten and extended freely.
@@ -982,7 +982,7 @@ export const materialsLoads: Module = {
             { es: 'Cambio', en: 'Change' },
           ],
           rows: [
-            [{ es: 'Base: articulada, puntual, 200 GPa', en: 'Base: pinned, point, 200 GPa' }, { es: '0.999', en: '0.999' }, { es: '—', en: '—' }, { es: '60.0', en: '60.0' }, { es: '—', en: '—' }],
+            [{ es: 'Base: articulada, puntual, 200 GPa', en: 'Base: pinned, point, 200 GPa' }, { es: '0.999', en: '0.999' }, { es: '-', en: '-' }, { es: '60.0', en: '60.0' }, { es: '-', en: '-' }],
             [{ es: '$E = 180$ GPa', en: '$E = 180$ GPa' }, { es: '1.110', en: '1.110' }, { es: '+11 %', en: '+11 %' }, { es: '60.0', en: '60.0' }, { es: '0 %', en: '0 %' }],
             [{ es: '$E = 220$ GPa', en: '$E = 220$ GPa' }, { es: '0.908', en: '0.908' }, { es: '−9 %', en: '−9 %' }, { es: '60.0', en: '60.0' }, { es: '0 %', en: '0 %' }],
             [{ es: 'Carga uniforme', en: 'Uniform load' }, { es: '0.624', en: '0.624' }, { es: '−38 %', en: '−38 %' }, { es: '30.0', en: '30.0' }, { es: '−50 %', en: '−50 %' }],

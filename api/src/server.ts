@@ -13,7 +13,7 @@ const UPSTREAM_TIMEOUT_MS = Number(process.env.UPSTREAM_TIMEOUT_MS ?? 90_000)
 /**
  * Comma-separated list of origins allowed to call the tutor, e.g.
  * `https://aula-fea.onrender.com,http://localhost:5173`.
- * Unset means allow any origin — convenient locally, but set it in production
+ * Unset means allow any origin - convenient locally, but set it in production
  * so the shared key can't be driven from someone else's page.
  */
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? '')
@@ -58,7 +58,7 @@ app.get('/api/health', (_req, res) => {
 })
 
 app.post('/api/tutor', async (req, res) => {
-  // Cheapest guard first, then shape, then server configuration — so a
+  // Cheapest guard first, then shape, then server configuration - so a
   // malformed request is told it's malformed regardless of how the server
   // happens to be configured.
   const limit = rateLimit(req.ip ?? 'unknown')
@@ -124,7 +124,7 @@ app.post('/api/tutor', async (req, res) => {
     const detail = await upstream.text().catch(() => '')
     console.error(`[tutor] upstream ${upstream.status}: ${detail.slice(0, 500)}`)
 
-    // A rejected key is an operator problem, not a student one — report it as
+    // A rejected key is an operator problem, not a student one - report it as
     // a server fault so the classroom doesn't blame the student's question.
     if (detail.includes('API_KEY_INVALID') || upstream.status === 401 || upstream.status === 403) {
       res.status(500).json({ error: 'The classroom tutor key is missing or invalid.' })
@@ -172,7 +172,7 @@ app.use((_req, res) => {
 app.listen(PORT, () => {
   console.log(`[tutor] listening on :${PORT}`)
   console.log(`[tutor] model: ${MODEL}`)
-  console.log(`[tutor] key configured: ${API_KEY ? 'yes' : 'NO — set GEMINI_API_KEY'}`)
+  console.log(`[tutor] key configured: ${API_KEY ? 'yes' : 'NO - set GEMINI_API_KEY'}`)
   console.log(
     `[tutor] allowed origins: ${ALLOWED_ORIGINS.length ? ALLOWED_ORIGINS.join(', ') : 'any (set ALLOWED_ORIGINS to restrict)'}`,
   )

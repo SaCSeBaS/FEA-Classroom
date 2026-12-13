@@ -19,9 +19,9 @@ export interface CantileverResult {
   stress: number // MPa, nominal bending stress at the root fibre
   M: number // N·mm, root reaction moment
   R: number // N, root reaction force
-  /** δ/L — the small-deflection check. */
+  /** δ/L - the small-deflection check. */
   deltaOverL: number
-  /** L/h — the slenderness check for shear deformation. */
+  /** L/h - the slenderness check for shear deformation. */
   LoverH: number
   /** Estimated shear deflection / bending deflection (Timoshenko, ν = 0.3, κ = 5/6). */
   shearRatio: number

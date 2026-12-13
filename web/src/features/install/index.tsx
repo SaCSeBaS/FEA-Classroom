@@ -16,7 +16,7 @@ import {
  * moment it fires, the event is gone for good and the app can never offer
  * installation. Chrome removed its automatic mini-infobar in version 76, so
  * when the app fails to capture the event there is no install affordance left
- * anywhere — which is exactly what happened here.
+ * anywhere - which is exactly what happened here.
  *
  * So the listener is registered at the root, before any route renders, and the
  * captured event is shared with everything that needs it.
@@ -117,7 +117,7 @@ export function InstallProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(DISMISS_KEY, String(Date.now()))
     } catch {
-      /* private mode — dismissal just won't persist */
+      /* private mode - dismissal just won't persist */
     }
   }, [])
 

@@ -192,7 +192,7 @@ function LabNotFound({ id }: { id: string }) {
       </span>
       <h1 className="mt-5 text-xl font-semibold tracking-tight">{t('labs.notFound')}</h1>
       <p className="mt-2 text-sm text-ink-600 dark:text-ink-400">
-        <code className="rounded bg-ink-100 px-1 dark:bg-ink-800">{id}</code> — {t('labs.notFoundDesc')}
+        <code className="rounded bg-ink-100 px-1 dark:bg-ink-800">{id}</code> - {t('labs.notFoundDesc')}
       </p>
       <ul className="mt-4 space-y-1.5">
         {labRegistry.map((l) => (

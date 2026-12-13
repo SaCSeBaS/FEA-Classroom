@@ -21,7 +21,7 @@ import { validationGlossary } from './13-validation'
  * Bilingual technical vocabulary, assembled from one file per module.
  *
  * Worth its own section because students almost always take a Spanish-language
- * course on English-language software — the term in the lesson and the term in
+ * course on English-language software - the term in the lesson and the term in
  * the software menu need to connect.
  */
 export const glossary: GlossaryEntry[] = [

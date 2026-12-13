@@ -1,20 +1,20 @@
-# Aula Virtual — Simulación y Análisis de Elementos Finitos
+# Aula Virtual - Simulación y Análisis de Elementos Finitos
 
 An installable, offline-capable virtual classroom for a single course: **Simulation & Finite Element Analysis**. Fully bilingual (Spanish / English), dark mode, responsive, and static apart from the AI tutor.
 
-- **Course** — an 8-module guided path for a first finite element course with SOLIDWORKS Simulation: introduction, fundamentals refresher, discretization, 1D bar, matrix assembly, first SOLIDWORKS simulation, idealization, materials and loads. Each module has a third-party YouTube video (click-to-load, privacy-enhanced, always backed by text), an achievement criterion, lessons, exercises and a quiz.
-- **Advanced reference** — the original thirteen in-depth modules, from "what is simulation?" to validating a nonlinear model, linked from the course lessons for going deeper.
-- **Labs** — nine interactive calculators and small in-browser FEM solves (axial bar, cantilever, springs, 2D truss, mesh convergence, plate with a hole, boundary conditions, Euler buckling, thermal/failure criteria).
-- **Verification** — reference problems with closed-form solutions, published NAFEMS benchmarks, a convergence calculator, a result-acceptance checklist and "diagnose it yourself" deliberate-error cases.
-- **Assessment** — a quiz per course module with explanatory feedback on every answer, the end-of-course milestone checklist and a weighted rubric. Results stay in the browser; no account.
-- **SOLIDWORKS steps** — procedures that switch by licence tier (SimulationXpress → Premium), release year and *interface* language (ES/EN menu names), independent of the site language.
-- **Exercises** — worked solutions that reveal step by step, and proposed problems with graduated hints.
-- **Formulary** — every equation in the course, with symbols, SI units, and a link back to the lesson that derives it.
-- **Analysis types** — side-by-side comparison of each simulation analysis, plus a "which analysis do I need?" guide.
-- **Library** — books, open courseware, standards and open-source tools.
-- **Glossary** — bilingual ES↔EN technical vocabulary, because the course is in Spanish and the software is in English.
-- **AI tutor** — a Gemini-powered tutor grounded in every lesson, equation and exercise in the classroom.
-- **PWA** — installs on Android, iOS and desktop; the whole course works with no connection.
+- **Course** - an 8-module guided path for a first finite element course with SOLIDWORKS Simulation: introduction, fundamentals refresher, discretization, 1D bar, matrix assembly, first SOLIDWORKS simulation, idealization, materials and loads. Each module has a third-party YouTube video (click-to-load, privacy-enhanced, always backed by text), an achievement criterion, lessons, exercises and a quiz.
+- **Advanced reference** - the original thirteen in-depth modules, from "what is simulation?" to validating a nonlinear model, linked from the course lessons for going deeper.
+- **Labs** - nine interactive calculators and small in-browser FEM solves (axial bar, cantilever, springs, 2D truss, mesh convergence, plate with a hole, boundary conditions, Euler buckling, thermal/failure criteria).
+- **Verification** - reference problems with closed-form solutions, published NAFEMS benchmarks, a convergence calculator, a result-acceptance checklist and "diagnose it yourself" deliberate-error cases.
+- **Assessment** - a quiz per course module with explanatory feedback on every answer, the end-of-course milestone checklist and a weighted rubric. Results stay in the browser; no account.
+- **SOLIDWORKS steps** - procedures that switch by licence tier (SimulationXpress → Premium), release year and *interface* language (ES/EN menu names), independent of the site language.
+- **Exercises** - worked solutions that reveal step by step, and proposed problems with graduated hints.
+- **Formulary** - every equation in the course, with symbols, SI units, and a link back to the lesson that derives it.
+- **Analysis types** - side-by-side comparison of each simulation analysis, plus a "which analysis do I need?" guide.
+- **Library** - books, open courseware, standards and open-source tools.
+- **Glossary** - bilingual ES↔EN technical vocabulary, because the course is in Spanish and the software is in English.
+- **AI tutor** - a Gemini-powered tutor grounded in every lesson, equation and exercise in the classroom.
+- **PWA** - installs on Android, iOS and desktop; the whole course works with no connection.
 
 ---
 
@@ -41,13 +41,13 @@ An installable, offline-capable virtual classroom for a single course: **Simulat
 Requires **Node 20+**.
 
 ```bash
-# Terminal 1 — the tutor proxy
+# Terminal 1 - the tutor proxy
 cd api
 npm install
 cp .env.example .env        # then paste your Gemini key into .env
 npm run dev                 # http://localhost:8787
 
-# Terminal 2 — the classroom
+# Terminal 2 - the classroom
 cd web
 npm install
 npm run dev                 # http://localhost:5173
@@ -55,7 +55,7 @@ npm run dev                 # http://localhost:5173
 
 Vite proxies `/api` to `localhost:8787`, so the browser stays on one origin and `VITE_TUTOR_API` can be left unset in development.
 
-The classroom runs fine without the API — every page works; only the tutor reports that it needs a connection.
+The classroom runs fine without the API - every page works; only the tutor reports that it needs a connection.
 
 Get a free Gemini key at <https://aistudio.google.com/app/apikey>.
 
@@ -87,7 +87,7 @@ exercise / glossary ids are globally unique (duplicates would silently
 misdirect the formulary's deep links), that every `figure` names a registered
 diagram, that every string is written in *both* languages with no stubs, that
 all KaTeX parses, that table rows match their headers, and that the library's
-licensing rule holds — no `reference` entry may carry a download link. It also
+licensing rule holds - no `reference` entry may carry a download link. It also
 checks the course track: every course module has an achievement criterion and a
 video (valid YouTube id, channel credit, a text summary), module numbers match
 their position within each track, lab blocks name a real lab and only its
@@ -95,7 +95,7 @@ allowed preset inputs, every quiz option has explanatory feedback with exactly
 one correct answer, and `sw-steps` menu paths exist in both interface languages.
 
 **`npm run check:labs`** runs over two hundred assertions against values worked
-out by hand — the cantilever base case must give 0.800 mm and 60 MPa, trusses
+out by hand - the cantilever base case must give 0.800 mm and 60 MPa, trusses
 are checked by the method of joints, singular systems must be detected.
 
 **`npm run check:render`** renders every diagram, lesson, exercise statement and
@@ -105,10 +105,10 @@ that, and this does.
 
 **`npm run diagrams`** is a review aid, not a gate: it renders every figure in
 both languages into one page with a dark-mode toggle, so the full figure set can
-be eyeballed without walking the course. Run `npm run build` first — it inlines
+be eyeballed without walking the course. Run `npm run build` first - it inlines
 the compiled CSS.
 
-> **Windows + WSL note.** If the repo lives on a `\\wsl.localhost\...` share, run `npm` through a mapped drive (`net use W: \\wsl.localhost\Ubuntu`, then work in `W:\...`). `cmd.exe` refuses UNC working directories, which breaks any package with a postinstall script — `esbuild`, among others.
+> **Windows + WSL note.** If the repo lives on a `\\wsl.localhost\...` share, run `npm` through a mapped drive (`net use W: \\wsl.localhost\Ubuntu`, then work in `W:\...`). `cmd.exe` refuses UNC working directories, which breaks any package with a postinstall script - `esbuild`, among others.
 
 ---
 
@@ -128,7 +128,7 @@ Both services run on Render's free tier.
 
 Free Render Web Services sleep after ~15 minutes idle and take roughly 50 seconds to wake.
 
-Only the **tutor** is affected — the classroom is a Static Site on Render's CDN and is always instant, online or off. To soften it, the app pings `/api/health` on load so the proxy wakes while the student is reading; if the first message still arrives cold, the chat says so explicitly rather than looking broken. A student who hits this often can paste their own free Gemini key in **Settings** and bypass the proxy entirely.
+Only the **tutor** is affected - the classroom is a Static Site on Render's CDN and is always instant, online or off. To soften it, the app pings `/api/health` on load so the proxy wakes while the student is reading; if the first message still arrives cold, the chat says so explicitly rather than looking broken. A student who hits this often can paste their own free Gemini key in **Settings** and bypass the proxy entirely.
 
 Upgrading `aula-fea-api` to Render's $7/month plan removes the sleep.
 
@@ -138,7 +138,7 @@ Upgrading `aula-fea-api` to Render's $7/month plan removes the sleep.
 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
-| `GEMINI_API_KEY` | **yes** | — | Server-side only. Never reaches the browser. |
+| `GEMINI_API_KEY` | **yes** | - | Server-side only. Never reaches the browser. |
 | `GEMINI_MODEL` | no | `gemini-2.5-flash` | Model used by the proxy. |
 | `ALLOWED_ORIGINS` | production | any | Comma-separated CORS allowlist. |
 | `RATE_LIMIT_PER_MINUTE` | no | `12` | Per-IP cap on the shared key. |
@@ -164,7 +164,7 @@ Browser                               Render Web Service              Google
                                       GEMINI_API_KEY (env var)
 ```
 
-**Retrieval.** A build-time index is unnecessary: the whole course is bundled as typed data, so the browser builds a MiniSearch index over every lesson, exercise, equation and glossary entry on first use. The tutor retrieves against that same index, which means it can only ever cite something a student could have found with `⌘K`. Keyword retrieval rather than embeddings — no build-time API cost, no vector store, and retrieval still works offline.
+**Retrieval.** A build-time index is unnecessary: the whole course is bundled as typed data, so the browser builds a MiniSearch index over every lesson, exercise, equation and glossary entry on first use. The tutor retrieves against that same index, which means it can only ever cite something a student could have found with `⌘K`. Keyword retrieval rather than embeddings - no build-time API cost, no vector store, and retrieval still works offline.
 
 **Key safety.** The key lives only in Render's environment. `npm run build` output contains no key; verify with:
 
@@ -172,7 +172,7 @@ Browser                               Render Web Service              Google
 grep -r "AIza" web/dist   # must return nothing
 ```
 
-**Design trade-off, stated plainly.** The classroom builds the complete model request — system prompt, retrieved context, conversation — and the proxy only validates it and attaches the key. That keeps one prompt definition shared between proxy mode and student-own-key mode, which would otherwise drift apart. The cost is that the endpoint accepts a model request body, so the proxy defends itself three ways: a required prompt marker (`AULA-FEA-TUTOR-v1`) that forces any caller to carry the FEA tutor system prompt, a CORS origin allowlist, and a per-IP rate limit. That's proportionate for a classroom. If this were a public product, the system prompt should move server-side instead.
+**Design trade-off, stated plainly.** The classroom builds the complete model request - system prompt, retrieved context, conversation - and the proxy only validates it and attaches the key. That keeps one prompt definition shared between proxy mode and student-own-key mode, which would otherwise drift apart. The cost is that the endpoint accepts a model request body, so the proxy defends itself three ways: a required prompt marker (`AULA-FEA-TUTOR-v1`) that forces any caller to carry the FEA tutor system prompt, a CORS origin allowlist, and a per-IP rate limit. That's proportionate for a classroom. If this were a public product, the system prompt should move server-side instead.
 
 ---
 
@@ -192,14 +192,14 @@ Every `Module` has a `track`. **`course`** modules live in `content/course/` and
 
 ### Adding a lesson
 
-Add a `Lesson` to the relevant module file. It appears immediately in the module index, the prev/next chain of its track, search and tutor retrieval — no registration step. Course lessons follow the report's sequence: `hook` (motivating question) → `objectives` → `prerequisites` → explanation with figures → worked example → SOLIDWORKS → verification → common mistake (`warning` callout) → challenge (`tip` callout) → `recap`, with `deepen` links into the reference track.
+Add a `Lesson` to the relevant module file. It appears immediately in the module index, the prev/next chain of its track, search and tutor retrieval - no registration step. Course lessons follow the report's sequence: `hook` (motivating question) → `objectives` → `prerequisites` → explanation with figures → worked example → SOLIDWORKS → verification → common mistake (`warning` callout) → challenge (`tip` callout) → `recap`, with `deepen` links into the reference track.
 
 ### Course-path blocks
 
-- **`video`** — `{ kind: 'video', video }` with a `VideoRef` (YouTube id, original title, channel, spoken language, optional `start`, and a required `summary` of what to watch for). Never put information only in a video.
-- **`lab`** — `{ kind: 'lab', lab: 'cantilever', preset: { F: 100, L: 200, … } }`. Lab ids and each lab's allowed preset inputs (N–mm–MPa) are in `content/labs.ts`; implementations in `features/labs/`.
-- **`quiz`** — `{ kind: 'quiz', quiz: 'c4-quiz' }`. Quizzes live in `content/quizzes/`, one per course module; every option needs `feedback`.
-- **`sw-steps`** — SOLIDWORKS procedures. `path` is the menu path as it appears in the SOLIDWORKS interface, `{ es: [...], en: [...] }`; `tiers` limits a step or block to licence tiers; `variants` holds documented older-release differences only.
+- **`video`** - `{ kind: 'video', video }` with a `VideoRef` (YouTube id, original title, channel, spoken language, optional `start`, and a required `summary` of what to watch for). Never put information only in a video.
+- **`lab`** - `{ kind: 'lab', lab: 'cantilever', preset: { F: 100, L: 200, … } }`. Lab ids and each lab's allowed preset inputs (N–mm–MPa) are in `content/labs.ts`; implementations in `features/labs/`.
+- **`quiz`** - `{ kind: 'quiz', quiz: 'c4-quiz' }`. Quizzes live in `content/quizzes/`, one per course module; every option needs `feedback`.
+- **`sw-steps`** - SOLIDWORKS procedures. `path` is the menu path as it appears in the SOLIDWORKS interface, `{ es: [...], en: [...] }`; `tiers` limits a step or block to licence tiers; `variants` holds documented older-release differences only.
 
 ### Adding an equation to the formulary
 
@@ -222,7 +222,7 @@ Prose supports a small inline syntax: `$math$`, `**bold**`, `*italic*`, `` `code
 
 ### Adding library resources
 
-`content/library/index.ts`. The rule: a `url` may only point to a legitimately free copy — an author's own page, open courseware, a public technical report, an open-source project. Commercial titles are catalogued with `access: 'reference'`, full bibliographic data and **no link**. To add material your institution has licensed, drop the PDF in `web/public/books/` and reference it with `access: 'local'` and a `file` path.
+`content/library/index.ts`. The rule: a `url` may only point to a legitimately free copy - an author's own page, open courseware, a public technical report, an open-source project. Commercial titles are catalogued with `access: 'reference'`, full bibliographic data and **no link**. To add material your institution has licensed, drop the PDF in `web/public/books/` and reference it with `access: 'local'` and a `file` path.
 
 ---
 

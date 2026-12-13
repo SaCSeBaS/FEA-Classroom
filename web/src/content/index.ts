@@ -45,7 +45,7 @@ export function lessonHref(moduleId: string, lessonId: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// Flat lesson order — powers prev/next and overall progress
+// Flat lesson order - powers prev/next and overall progress
 // ---------------------------------------------------------------------------
 
 export interface FlatLesson {
@@ -63,7 +63,7 @@ export const totalLessons = allLessons.length
 
 const flatIndex = new Map(allLessons.map((f) => [`${f.module.id}/${f.lesson.id}`, f.index]))
 
-/** Lessons of the course track only — the guided path. */
+/** Lessons of the course track only - the guided path. */
 export const courseLessons: FlatLesson[] = allLessons.filter((f) => f.module.track === 'course')
 export const totalCourseLessons = courseLessons.length
 
@@ -85,7 +85,7 @@ export function lessonNeighbours(
 }
 
 // ---------------------------------------------------------------------------
-// Formulary — derived, never authored twice
+// Formulary - derived, never authored twice
 // ---------------------------------------------------------------------------
 
 /**
@@ -116,7 +116,7 @@ export const equations: EquationEntry[] = modules.flatMap((module) =>
   ),
 )
 
-/** Distinct formulary tags, alphabetised — drives the `/equations` filter. */
+/** Distinct formulary tags, alphabetised - drives the `/equations` filter. */
 export const equationTags: string[] = [...new Set(equations.flatMap((e) => e.tags))].sort()
 
 // Duplicate equation ids would silently break the anchor links from the
@@ -126,7 +126,7 @@ if (import.meta.env?.DEV) {
   for (const eq of equations) {
     if (seen.has(eq.id)) {
       console.error(
-        `[content] Duplicate equation id "${eq.id}" — ids must be unique across the whole course.`,
+        `[content] Duplicate equation id "${eq.id}" - ids must be unique across the whole course.`,
       )
     }
     seen.add(eq.id)

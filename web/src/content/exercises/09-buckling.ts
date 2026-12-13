@@ -46,8 +46,8 @@ export const bucklingExercises: Exercise[] = [
       {
         title: { es: 'Propiedades de la sección', en: 'Section properties' },
         text: {
-          es: 'Un tubo cuadrado es la diferencia entre dos cuadrados macizos: el exterior de 60 mm y el interior de $60 - 2(3) = 54$ mm. Por simetría, $I_x = I_y$, así que no hay eje débil que buscar — ésa es justamente la razón por la que se eligen secciones cerradas simétricas para montantes comprimidos.',
-          en: 'A square tube is the difference of two solid squares: the 60 mm outer one and the $60 - 2(3) = 54$ mm inner one. By symmetry $I_x = I_y$, so there is no weak axis to hunt for — which is precisely why closed symmetric sections are chosen for compression struts.',
+          es: 'Un tubo cuadrado es la diferencia entre dos cuadrados macizos: el exterior de 60 mm y el interior de $60 - 2(3) = 54$ mm. Por simetría, $I_x = I_y$, así que no hay eje débil que buscar - ésa es justamente la razón por la que se eligen secciones cerradas simétricas para montantes comprimidos.',
+          en: 'A square tube is the difference of two solid squares: the 60 mm outer one and the $60 - 2(3) = 54$ mm inner one. By symmetry $I_x = I_y$, so there is no weak axis to hunt for - which is precisely why closed symmetric sections are chosen for compression struts.',
         },
         tex: 'A = 60^2 - 54^2 = 684\\ \\mathrm{mm^2} \\qquad I = \\frac{60^4 - 54^4}{12} = 371\\,412\\ \\mathrm{mm^4}',
       },
@@ -62,8 +62,8 @@ export const bucklingExercises: Exercise[] = [
       {
         title: { es: '¿Vale Euler aquí?', en: 'Does Euler apply here?' },
         text: {
-          es: 'Antes de usar la fórmula hay que comprobar que el pandeo es elástico. La esbeltez de transición para este acero marca la frontera: por encima de ella manda Euler; por debajo habría que usar la parábola de Johnson. Con $128.8 > 119.8$ estamos — por poco — en pandeo elástico. **Siempre haz esta comprobación antes de aplicar Euler.**',
-          en: 'Before using the formula we must confirm the buckling is elastic. The transition slenderness for this steel marks the boundary: above it Euler governs; below it we would need the Johnson parabola. With $128.8 > 119.8$ we are — barely — in elastic buckling. **Always run this check before applying Euler.**',
+          es: 'Antes de usar la fórmula hay que comprobar que el pandeo es elástico. La esbeltez de transición para este acero marca la frontera: por encima de ella manda Euler; por debajo habría que usar la parábola de Johnson. Con $128.8 > 119.8$ estamos - por poco - en pandeo elástico. **Siempre haz esta comprobación antes de aplicar Euler.**',
+          en: 'Before using the formula we must confirm the buckling is elastic. The transition slenderness for this steel marks the boundary: above it Euler governs; below it we would need the Johnson parabola. With $128.8 > 119.8$ we are - barely - in elastic buckling. **Always run this check before applying Euler.**',
         },
         tex: '\\lambda_t = \\pi\\sqrt{\\frac{2E}{\\sigma_y}} = \\pi\\sqrt{\\frac{2(200\\,000)}{275}} = 119.8 \\quad < \\quad \\lambda_s = 128.8 \\ \\checkmark',
       },
@@ -78,16 +78,16 @@ export const bucklingExercises: Exercise[] = [
       {
         title: { es: 'Esfuerzo crítico y comprobación cruzada', en: 'Critical stress and cross-check' },
         text: {
-          es: 'Dos caminos para el mismo número — hazlo siempre, cuesta diez segundos y detecta errores de inercia o de unidades. Y observa el dato clave: la pieza pandea a **119 MPa**, muy por debajo de los 275 MPa que aguanta el material. El acero no llega siquiera a enterarse.',
-          en: 'Two routes to the same number — always do it, it costs ten seconds and catches inertia or unit errors. And note the key fact: the part buckles at **119 MPa**, far below the 275 MPa the material can carry. The steel never even notices.',
+          es: 'Dos caminos para el mismo número - hazlo siempre, cuesta diez segundos y detecta errores de inercia o de unidades. Y observa el dato clave: la pieza pandea a **119 MPa**, muy por debajo de los 275 MPa que aguanta el material. El acero no llega siquiera a enterarse.',
+          en: 'Two routes to the same number - always do it, it costs ten seconds and catches inertia or unit errors. And note the key fact: the part buckles at **119 MPa**, far below the 275 MPa the material can carry. The steel never even notices.',
         },
         tex: '\\sigma_{cr} = \\frac{P_{cr}}{A} = \\frac{81\\,460}{684} = 119.1\\ \\mathrm{MPa} \\qquad\\equiv\\qquad \\frac{\\pi^2 E}{\\lambda_s^2} = \\frac{\\pi^2(200\\,000)}{128.8^2} = 119.0\\ \\mathrm{MPa}\\ \\checkmark',
       },
       {
         title: { es: 'Comparar con el fallo por resistencia', en: 'Compare against strength failure' },
         text: {
-          es: 'Si esta misma sección se comprimiera sin posibilidad de pandear — por ejemplo, perfectamente arriostrada a lo largo de toda su longitud — aguantaría 188 kN. El pandeo recorta la capacidad al **43 %**. Ésta es la medida real de lo que te está costando la esbeltez.',
-          en: 'If the same section were compressed with no chance of buckling — perfectly braced along its whole length, say — it would carry 188 kN. Buckling cuts the capacity to **43 %**. This is the real measure of what slenderness is costing you.',
+          es: 'Si esta misma sección se comprimiera sin posibilidad de pandear - por ejemplo, perfectamente arriostrada a lo largo de toda su longitud - aguantaría 188 kN. El pandeo recorta la capacidad al **43 %**. Ésta es la medida real de lo que te está costando la esbeltez.',
+          en: 'If the same section were compressed with no chance of buckling - perfectly braced along its whole length, say - it would carry 188 kN. Buckling cuts the capacity to **43 %**. This is the real measure of what slenderness is costing you.',
         },
         tex: 'P_y = \\sigma_y A = 275 \\times 684 = 188\\,100\\ \\mathrm{N} = 188\\ \\mathrm{kN} \\qquad \\frac{P_{cr}}{P_y} = 0.43',
       },
@@ -102,14 +102,14 @@ export const bucklingExercises: Exercise[] = [
       {
         title: { es: 'Veredicto de ingeniería', en: 'Engineering verdict' },
         text: {
-          es: 'Un margen de 2.72 sobre un cálculo que ya sabemos que es optimista es escaso para una barra que, además, está justo en la frontera entre pandeo elástico e inelástico. Lo honesto aquí es un análisis no lineal con una imperfección de $L/1000 = 3$ mm, o subir a un tubo de 70 × 70 × 3 — que con $I = 601\\,000$ mm⁴ daría $P_{cr} = 132$ kN y un margen de 4.4 por un 17 % más de peso.',
-          en: 'A margin of 2.72 on a calculation we already know is optimistic is thin for a bar that is, moreover, right on the elastic–inelastic buckling boundary. The honest move here is a nonlinear analysis with an $L/1000 = 3$ mm imperfection, or stepping up to a 70 × 70 × 3 tube — which at $I = 601{,}000$ mm⁴ would give $P_{cr} = 132$ kN and a margin of 4.4 for 17 % more weight.',
+          es: 'Un margen de 2.72 sobre un cálculo que ya sabemos que es optimista es escaso para una barra que, además, está justo en la frontera entre pandeo elástico e inelástico. Lo honesto aquí es un análisis no lineal con una imperfección de $L/1000 = 3$ mm, o subir a un tubo de 70 × 70 × 3 - que con $I = 601\\,000$ mm⁴ daría $P_{cr} = 132$ kN y un margen de 4.4 por un 17 % más de peso.',
+          en: 'A margin of 2.72 on a calculation we already know is optimistic is thin for a bar that is, moreover, right on the elastic–inelastic buckling boundary. The honest move here is a nonlinear analysis with an $L/1000 = 3$ mm imperfection, or stepping up to a 70 × 70 × 3 tube - which at $I = 601{,}000$ mm⁴ would give $P_{cr} = 132$ kN and a margin of 4.4 for 17 % more weight.',
         },
       },
     ],
     answer: {
-      es: '$A = 684$ mm², $I = 371\\,412$ mm⁴, $r = 23.3$ mm, $\\lambda_s = 128.8 > \\lambda_t = 119.8$ (pandeo elástico). $P_{cr} = 81.5$ kN, $\\sigma_{cr} = 119$ MPa — el 43 % de la carga de fluencia. Con 30 kN de servicio, $\\lambda_1 = 2.72$.',
-      en: '$A = 684$ mm², $I = 371{,}412$ mm⁴, $r = 23.3$ mm, $\\lambda_s = 128.8 > \\lambda_t = 119.8$ (elastic buckling). $P_{cr} = 81.5$ kN, $\\sigma_{cr} = 119$ MPa — 43 % of the squash load. With 30 kN of service load, $\\lambda_1 = 2.72$.',
+      es: '$A = 684$ mm², $I = 371\\,412$ mm⁴, $r = 23.3$ mm, $\\lambda_s = 128.8 > \\lambda_t = 119.8$ (pandeo elástico). $P_{cr} = 81.5$ kN, $\\sigma_{cr} = 119$ MPa - el 43 % de la carga de fluencia. Con 30 kN de servicio, $\\lambda_1 = 2.72$.',
+      en: '$A = 684$ mm², $I = 371{,}412$ mm⁴, $r = 23.3$ mm, $\\lambda_s = 128.8 > \\lambda_t = 119.8$ (elastic buckling). $P_{cr} = 81.5$ kN, $\\sigma_{cr} = 119$ MPa - 43 % of the squash load. With 30 kN of service load, $\\lambda_1 = 2.72$.',
     },
     answerTex: 'P_{cr} = 81.5\\ \\mathrm{kN}, \\quad \\sigma_{cr} = 119\\ \\mathrm{MPa}, \\quad \\lambda_1 = 2.72',
   },
@@ -130,8 +130,8 @@ export const bucklingExercises: Exercise[] = [
       {
         kind: 'p',
         text: {
-          es: 'Toma el montante del ejercicio anterior — tubo 60 × 60 × 3 mm, $L = 3.0$ m, $A = 684$ mm², $I = 371\\,412$ mm⁴, $r = 23.30$ mm, acero $E = 200$ GPa, $\\sigma_y = 275$ MPa — y recalcula su capacidad a compresión para las cuatro condiciones de extremo clásicas.',
-          en: 'Take the strut from the previous exercise — 60 × 60 × 3 mm tube, $L = 3.0$ m, $A = 684$ mm², $I = 371{,}412$ mm⁴, $r = 23.30$ mm, steel at $E = 200$ GPa, $\\sigma_y = 275$ MPa — and recompute its compressive capacity for the four classical end conditions.',
+          es: 'Toma el montante del ejercicio anterior - tubo 60 × 60 × 3 mm, $L = 3.0$ m, $A = 684$ mm², $I = 371\\,412$ mm⁴, $r = 23.30$ mm, acero $E = 200$ GPa, $\\sigma_y = 275$ MPa - y recalcula su capacidad a compresión para las cuatro condiciones de extremo clásicas.',
+          en: 'Take the strut from the previous exercise - 60 × 60 × 3 mm tube, $L = 3.0$ m, $A = 684$ mm², $I = 371{,}412$ mm⁴, $r = 23.30$ mm, steel at $E = 200$ GPa, $\\sigma_y = 275$ MPa - and recompute its compressive capacity for the four classical end conditions.',
         },
       },
       {
@@ -171,8 +171,8 @@ export const bucklingExercises: Exercise[] = [
         en: 'Where $\\lambda_s > \\lambda_t$, use $P_{cr} = \\pi^2 EI/(KL)^2$, which is simply $81.5/K^2$ kN. Where $\\lambda_s < \\lambda_t$, Euler would give a stress above $\\sigma_y$ and you must switch to Johnson.',
       },
       {
-        es: 'La parábola de Johnson: $\\sigma_{cr} = \\sigma_y\\left[1 - \\dfrac{\\sigma_y \\lambda_s^2}{4\\pi^2 E}\\right]$, y luego $P_{cr} = \\sigma_{cr} A$. Nunca puede superar $P_y = 188$ kN — úsalo como comprobación.',
-        en: 'The Johnson parabola: $\\sigma_{cr} = \\sigma_y\\left[1 - \\dfrac{\\sigma_y \\lambda_s^2}{4\\pi^2 E}\\right]$, then $P_{cr} = \\sigma_{cr} A$. It can never exceed $P_y = 188$ kN — use that as a check.',
+        es: 'La parábola de Johnson: $\\sigma_{cr} = \\sigma_y\\left[1 - \\dfrac{\\sigma_y \\lambda_s^2}{4\\pi^2 E}\\right]$, y luego $P_{cr} = \\sigma_{cr} A$. Nunca puede superar $P_y = 188$ kN - úsalo como comprobación.',
+        en: 'The Johnson parabola: $\\sigma_{cr} = \\sigma_y\\left[1 - \\dfrac{\\sigma_y \\lambda_s^2}{4\\pi^2 E}\\right]$, then $P_{cr} = \\sigma_{cr} A$. It can never exceed $P_y = 188$ kN - use that as a check.',
       },
       {
         es: 'Para el último apartado, con $K = 0.65$ la esbeltez es 83.7 y sigue estando en zona de Johnson. Compara el resultado con el $81.5/0.65^2 = 193$ kN que daría Euler ingenuamente.',
@@ -181,7 +181,7 @@ export const bucklingExercises: Exercise[] = [
     ],
     answer: {
       es: '**(1) $K=1.0$:** $\\lambda_s = 128.8 > \\lambda_t$ → Euler, $P_{cr} = 81.5$ kN. **(2) $K=0.5$:** $\\lambda_s = 64.4 < \\lambda_t$ → Johnson, $\\sigma_{cr} = 235$ MPa, $P_{cr} = 161$ kN (Euler habría dado 326 kN, un **102 % de sobreestimación** y por encima incluso de la carga de fluencia). **(3) $K=0.7$:** $\\lambda_s = 90.2 < \\lambda_t$ → Johnson, $\\sigma_{cr} = 197$ MPa, $P_{cr} = 135$ kN (Euler: 166 kN). **(4) $K=2.0$:** $\\lambda_s = 257.6$ → Euler, $P_{cr} = 20.4$ kN. **Con $K = 0.65$:** $\\lambda_s = 83.7$, Johnson da $\\sigma_{cr} = 208$ MPa y $P_{cr} = 142$ kN, un 12 % menos que con el $K = 0.5$ teórico. Dos lecciones: entre el mejor y el peor apoyo hay un factor de 8 en capacidad real (y 16 si te creyeras Euler siempre), y **cuanto más rígidos son los apoyos, más probable es que Euler deje de valer**.',
-      en: '**(1) $K=1.0$:** $\\lambda_s = 128.8 > \\lambda_t$ → Euler, $P_{cr} = 81.5$ kN. **(2) $K=0.5$:** $\\lambda_s = 64.4 < \\lambda_t$ → Johnson, $\\sigma_{cr} = 235$ MPa, $P_{cr} = 161$ kN (Euler would have given 326 kN — a **102 % overprediction**, above even the squash load). **(3) $K=0.7$:** $\\lambda_s = 90.2 < \\lambda_t$ → Johnson, $\\sigma_{cr} = 197$ MPa, $P_{cr} = 135$ kN (Euler: 166 kN). **(4) $K=2.0$:** $\\lambda_s = 257.6$ → Euler, $P_{cr} = 20.4$ kN. **With $K = 0.65$:** $\\lambda_s = 83.7$, Johnson gives $\\sigma_{cr} = 208$ MPa and $P_{cr} = 142$ kN, 12 % below the theoretical $K = 0.5$ value. Two lessons: between the best and worst support there is a factor of 8 in real capacity (16 if you believed Euler throughout), and **the stiffer the supports, the more likely Euler stops being valid**.',
+      en: '**(1) $K=1.0$:** $\\lambda_s = 128.8 > \\lambda_t$ → Euler, $P_{cr} = 81.5$ kN. **(2) $K=0.5$:** $\\lambda_s = 64.4 < \\lambda_t$ → Johnson, $\\sigma_{cr} = 235$ MPa, $P_{cr} = 161$ kN (Euler would have given 326 kN - a **102 % overprediction**, above even the squash load). **(3) $K=0.7$:** $\\lambda_s = 90.2 < \\lambda_t$ → Johnson, $\\sigma_{cr} = 197$ MPa, $P_{cr} = 135$ kN (Euler: 166 kN). **(4) $K=2.0$:** $\\lambda_s = 257.6$ → Euler, $P_{cr} = 20.4$ kN. **With $K = 0.65$:** $\\lambda_s = 83.7$, Johnson gives $\\sigma_{cr} = 208$ MPa and $P_{cr} = 142$ kN, 12 % below the theoretical $K = 0.5$ value. Two lessons: between the best and worst support there is a factor of 8 in real capacity (16 if you believed Euler throughout), and **the stiffer the supports, the more likely Euler stops being valid**.',
     },
   },
 
@@ -262,16 +262,16 @@ export const bucklingExercises: Exercise[] = [
       {
         title: { es: 'Comprobar también la fluencia', en: 'Check yielding too' },
         text: {
-          es: 'Nunca se acaba un cálculo de pandeo sin mirar el esfuerzo. Aquí el esfuerzo de servicio es $1\\,180\\,000/28\\,274 = 41.7$ MPa, cómodo frente a 235 MPa. Pero fíjate en lo interesante: el esfuerzo crítico **clásico** de 242 MPa estaba por encima del límite elástico, de modo que el pandeo lineal era inválido por partida doble — ni siquiera habría habido material elástico para llegar ahí.',
-          en: 'You never finish a buckling calculation without looking at the stress. Here the service stress is $1{,}180{,}000/28{,}274 = 41.7$ MPa, comfortable against 235 MPa. But notice something interesting: the **classical** critical stress of 242 MPa sat above yield, so the linear buckling result was invalid twice over — there would not even have been elastic material left to get there.',
+          es: 'Nunca se acaba un cálculo de pandeo sin mirar el esfuerzo. Aquí el esfuerzo de servicio es $1\\,180\\,000/28\\,274 = 41.7$ MPa, cómodo frente a 235 MPa. Pero fíjate en lo interesante: el esfuerzo crítico **clásico** de 242 MPa estaba por encima del límite elástico, de modo que el pandeo lineal era inválido por partida doble - ni siquiera habría habido material elástico para llegar ahí.',
+          en: 'You never finish a buckling calculation without looking at the stress. Here the service stress is $1{,}180{,}000/28{,}274 = 41.7$ MPa, comfortable against 235 MPa. But notice something interesting: the **classical** critical stress of 242 MPa sat above yield, so the linear buckling result was invalid twice over - there would not even have been elastic material left to get there.',
         },
         tex: '\\sigma_{\\mathrm{serv}} = 41.7\\ \\mathrm{MPa} \\ \\checkmark \\qquad\\text{pero}\\qquad \\sigma_{cr}^{\\,\\mathrm{clás}} = 242\\ \\mathrm{MPa} > \\sigma_y = 235\\ \\mathrm{MPa}',
       },
       {
         title: { es: 'Qué sembrar en el análisis no lineal', en: 'What to seed in the nonlinear analysis' },
         text: {
-          es: 'Si quieres un número defendible en lugar de un factor empírico, hay que hacer el no lineal con imperfecciones. La amplitud se toma de la clase de calidad de fabricación: para soldadura normal (clase B del EN 1993-1-6), $w_0 \\approx 1.0\\,t$. Con $t = 3$ mm, se siembran **3 mm** con la forma del primer modo — que en un cilindro será un patrón de rombos o de arrugas axisimétricas cerca del borde.',
-          en: 'If you want a defensible number instead of an empirical factor, you must run the nonlinear analysis with imperfections. The amplitude comes from the fabrication quality class: for normal welding (EN 1993-1-6 class B), $w_0 \\approx 1.0\\,t$. With $t = 3$ mm you seed **3 mm** in the shape of the first mode — which in a cylinder will be a diamond pattern or axisymmetric wrinkles near the edge.',
+          es: 'Si quieres un número defendible en lugar de un factor empírico, hay que hacer el no lineal con imperfecciones. La amplitud se toma de la clase de calidad de fabricación: para soldadura normal (clase B del EN 1993-1-6), $w_0 \\approx 1.0\\,t$. Con $t = 3$ mm, se siembran **3 mm** con la forma del primer modo - que en un cilindro será un patrón de rombos o de arrugas axisimétricas cerca del borde.',
+          en: 'If you want a defensible number instead of an empirical factor, you must run the nonlinear analysis with imperfections. The amplitude comes from the fabrication quality class: for normal welding (EN 1993-1-6 class B), $w_0 \\approx 1.0\\,t$. With $t = 3$ mm you seed **3 mm** in the shape of the first mode - which in a cylinder will be a diamond pattern or axisymmetric wrinkles near the edge.',
         },
         tex: 'w_0 = 1.0\\,t = 3\\ \\mathrm{mm} \\qquad \\mathbf{x}_{\\mathrm{imp}} = \\mathbf{x}_0 + 3\\,\\frac{\\{\\phi_1\\}}{\\lVert\\phi_1\\rVert_\\infty}',
       },
@@ -313,8 +313,8 @@ export const bucklingExercises: Exercise[] = [
       {
         kind: 'p',
         text: {
-          es: 'Un puntal de acero biarticulado de 4.0 m soporta una plataforma. La carga axial se compone de 80 kN permanentes — peso propio de la estructura superior, que no va a cambiar nunca — y de hasta 20 kN de sobrecarga de uso, que sí puede crecer. Se lanza un pandeo lineal con los 100 kN aplicados juntos y el solver devuelve $\\lambda_1 = 2.47$.',
-          en: 'A 4.0 m pin-ended steel prop supports a platform. The axial load consists of 80 kN of permanent load — the self-weight of the structure above, which will never change — plus up to 20 kN of imposed load, which can grow. A linear buckling run with all 100 kN applied together returns $\\lambda_1 = 2.47$.',
+          es: 'Un puntal de acero biarticulado de 4.0 m soporta una plataforma. La carga axial se compone de 80 kN permanentes - peso propio de la estructura superior, que no va a cambiar nunca - y de hasta 20 kN de sobrecarga de uso, que sí puede crecer. Se lanza un pandeo lineal con los 100 kN aplicados juntos y el solver devuelve $\\lambda_1 = 2.47$.',
+          en: 'A 4.0 m pin-ended steel prop supports a platform. The axial load consists of 80 kN of permanent load - the self-weight of the structure above, which will never change - plus up to 20 kN of imposed load, which can grow. A linear buckling run with all 100 kN applied together returns $\\lambda_1 = 2.47$.',
         },
       },
       {

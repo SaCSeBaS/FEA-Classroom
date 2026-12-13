@@ -13,7 +13,7 @@ import type { VideoRef } from '@/content/types'
  * (youtube-nocookie.com) iframe with captions requested in the UI language.
  *
  * The `summary` ("what to watch for") is always rendered under the player, so
- * nothing in the lesson depends on actually being able to watch the video —
+ * nothing in the lesson depends on actually being able to watch the video -
  * offline, on a metered plan, or with the video taken down.
  *
  * SSR-safe: `navigator` is only read inside the click handler and effects.

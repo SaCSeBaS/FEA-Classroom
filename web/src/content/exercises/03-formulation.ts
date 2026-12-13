@@ -49,8 +49,8 @@ export const formulationExercises: Exercise[] = [
       {
         title: { es: 'Multiplicar por el peso e integrar', en: 'Multiply by the weight and integrate' },
         text: {
-          es: 'Tomamos una función de peso $w(x)$ con la única restricción $w(0) = 0$ — se anula donde el desplazamiento está impuesto. Multiplicamos el residuo por ella e integramos sobre la barra.',
-          en: 'Take a weight function $w(x)$ with the single restriction $w(0) = 0$ — it vanishes where displacement is prescribed. Multiply the residual by it and integrate over the bar.',
+          es: 'Tomamos una función de peso $w(x)$ con la única restricción $w(0) = 0$ - se anula donde el desplazamiento está impuesto. Multiplicamos el residuo por ella e integramos sobre la barra.',
+          en: 'Take a weight function $w(x)$ with the single restriction $w(0) = 0$ - it vanishes where displacement is prescribed. Multiply the residual by it and integrate over the bar.',
         },
         tex: '\\int_0^L w\\left[\\frac{\\dd}{\\dd x}\\!\\left(EA\\,u\'\\right) + q\\right]\\dd x = 0',
       },
@@ -239,8 +239,8 @@ export const formulationExercises: Exercise[] = [
       {
         title: { es: 'Cerrar el círculo', en: 'Close the loop' },
         text: {
-          es: 'Compara con la matriz del resorte del [Módulo 1](/learn/foundations/what-is-fem): es la misma, con $k = EA/L$. Lo que en aquella sesión parecía una analogía intuitiva resulta ser el valor exacto de una integral. Si repites estos siete pasos con un $\\mat{B}$ de $3\\times8$ y un $\\mat{D}$ de plano esfuerzo obtienes el Q4 — mismo guion, más álgebra.',
-          en: 'Compare with the spring matrix from [Module 1](/learn/foundations/what-is-fem): it is the same one, with $k = EA/L$. What looked like an intuitive analogy back then turns out to be the exact value of an integral. Repeat these seven steps with a $3\\times8$ $\\mat{B}$ and a plane-stress $\\mat{D}$ and you get the Q4 — same script, more algebra.',
+          es: 'Compara con la matriz del resorte del [Módulo 1](/learn/foundations/what-is-fem): es la misma, con $k = EA/L$. Lo que en aquella sesión parecía una analogía intuitiva resulta ser el valor exacto de una integral. Si repites estos siete pasos con un $\\mat{B}$ de $3\\times8$ y un $\\mat{D}$ de plano esfuerzo obtienes el Q4 - mismo guion, más álgebra.',
+          en: 'Compare with the spring matrix from [Module 1](/learn/foundations/what-is-fem): it is the same one, with $k = EA/L$. What looked like an intuitive analogy back then turns out to be the exact value of an integral. Repeat these seven steps with a $3\\times8$ $\\mat{B}$ and a plane-stress $\\mat{D}$ and you get the Q4 - same script, more algebra.',
         },
       },
     ],
@@ -309,7 +309,7 @@ export const formulationExercises: Exercise[] = [
         },
       },
       {
-        title: { es: 'I₁ — valor exacto', en: 'I₁ — exact value' },
+        title: { es: 'I₁ - valor exacto', en: 'I₁ - exact value' },
         text: {
           es: 'Las potencias impares integran a cero sobre un intervalo simétrico, lo que simplifica mucho el cálculo.',
           en: 'Odd powers integrate to zero over a symmetric interval, which simplifies the calculation a lot.',
@@ -317,7 +317,7 @@ export const formulationExercises: Exercise[] = [
         tex: 'I_1 = \\underbrace{0}_{2\\xi^3} - 3\\cdot\\tfrac{2}{3} + \\underbrace{0}_{4\\xi} + 5\\cdot 2 = -2 + 10 = 8',
       },
       {
-        title: { es: 'I₁ — cuadratura de 2 puntos', en: 'I₁ — 2-point quadrature' },
+        title: { es: 'I₁ - cuadratura de 2 puntos', en: 'I₁ - 2-point quadrature' },
         text: {
           es: 'Evaluamos el polinomio en $\\xi = \\pm 0.5773503$, donde $\\xi^2 = 1/3$ y $\\xi^3 = 0.1924501$, y sumamos con peso 1 cada uno.',
           en: 'Evaluate the polynomial at $\\xi = \\pm 0.5773503$, where $\\xi^2 = 1/3$ and $\\xi^3 = 0.1924501$, and sum with weight 1 each.',
@@ -325,7 +325,7 @@ export const formulationExercises: Exercise[] = [
         tex: 'f(+) = 6.694301, \\quad f(-) = 1.305699 \\quad\\Longrightarrow\\quad I_1 \\approx 6.694301 + 1.305699 = 8.000000 \\ \\checkmark',
       },
       {
-        title: { es: 'I₂ con 2 puntos — el fallo', en: 'I₂ with 2 points — the failure' },
+        title: { es: 'I₂ con 2 puntos - el fallo', en: 'I₂ with 2 points - the failure' },
         text: {
           es: 'Valor exacto: $\\int_{-1}^{1}\\xi^4\\dd\\xi = 2/5 = 0.4$. Con dos puntos, $\\xi^4 = (1/3)^2 = 1/9$ en ambos.',
           en: 'Exact value: $\\int_{-1}^{1}\\xi^4\\dd\\xi = 2/5 = 0.4$. With two points, $\\xi^4 = (1/3)^2 = 1/9$ at both.',
@@ -333,7 +333,7 @@ export const formulationExercises: Exercise[] = [
         tex: 'I_2^{(2)} = 1\\cdot\\tfrac{1}{9} + 1\\cdot\\tfrac{1}{9} = \\tfrac{2}{9} = 0.2222 \\quad\\text{frente a}\\quad 0.4 \\;\\Longrightarrow\\; \\text{error } 44.4\\,\\%',
       },
       {
-        title: { es: 'I₂ con 3 puntos — exacta otra vez', en: 'I₂ with 3 points — exact again' },
+        title: { es: 'I₂ con 3 puntos - exacta otra vez', en: 'I₂ with 3 points - exact again' },
         text: {
           es: 'En $\\xi = \\pm\\sqrt{3/5}$ se tiene $\\xi^4 = (3/5)^2 = 0.36$; en $\\xi = 0$ el integrando se anula, así que el peso central no aporta nada.',
           en: 'At $\\xi = \\pm\\sqrt{3/5}$ we have $\\xi^4 = (3/5)^2 = 0.36$; at $\\xi = 0$ the integrand vanishes, so the central weight contributes nothing.',
@@ -341,7 +341,7 @@ export const formulationExercises: Exercise[] = [
         tex: 'I_2^{(3)} = 2\\cdot\\tfrac{5}{9}\\cdot 0.36 + \\tfrac{8}{9}\\cdot 0 = 0.400000 \\ \\checkmark',
       },
       {
-        title: { es: 'I₃ — cambiar de intervalo', en: 'I₃ — map the interval' },
+        title: { es: 'I₃ - cambiar de intervalo', en: 'I₃ - map the interval' },
         text: {
           es: 'Gauss sólo está tabulado en $[-1,1]$. Se mapea con $x = \\frac{a+b}{2} + \\frac{b-a}{2}\\xi = 1 + \\xi$, y el jacobiano del cambio es $(b-a)/2 = 1$. Es exactamente el mismo factor $\\det\\mat{J}$ que aparece en los elementos isoparamétricos.',
           en: 'Gauss is only tabulated on $[-1,1]$. Map with $x = \\frac{a+b}{2} + \\frac{b-a}{2}\\xi = 1 + \\xi$, and the Jacobian of the change is $(b-a)/2 = 1$. It is exactly the same $\\det\\mat{J}$ factor that appears in isoparametric elements.',
@@ -349,7 +349,7 @@ export const formulationExercises: Exercise[] = [
         tex: '\\int_0^2 x^3\\,\\dd x = 1\\cdot\\int_{-1}^{1}(1+\\xi)^3\\,\\dd\\xi',
       },
       {
-        title: { es: 'I₃ — evaluar', en: 'I₃ — evaluate' },
+        title: { es: 'I₃ - evaluar', en: 'I₃ - evaluate' },
         text: {
           es: '$x_1 = 1 - 0.5773503 = 0.4226497$ y $x_2 = 1 + 0.5773503 = 1.5773503$. Elevando al cubo y sumando con peso 1:',
           en: '$x_1 = 1 - 0.5773503 = 0.4226497$ and $x_2 = 1 + 0.5773503 = 1.5773503$. Cube and sum with weight 1:',
@@ -359,8 +359,8 @@ export const formulationExercises: Exercise[] = [
       {
         title: { es: 'Qué significa esto para tu malla', en: 'What this means for your mesh' },
         text: {
-          es: 'Para un Q4 **no distorsionado**, el integrando de $\\mat{B}\\T\\mat{D}\\mat{B}\\det\\mat{J}$ es de grado 2 en cada dirección, y $2\\times2$ puntos lo integran exactamente. Pero en cuanto el elemento se distorsiona, $\\mat{J}^{-1}$ introduce un **cociente** de polinomios que ya no es polinómico: ninguna regla de Gauss lo integra exacto. Esa es, en una frase, la razón matemática de que los elementos distorsionados pierdan precisión — y de que el *Jacobian ratio* sea una métrica de calidad de malla.',
-          en: 'For an **undistorted** Q4, the integrand $\\mat{B}\\T\\mat{D}\\mat{B}\\det\\mat{J}$ is degree 2 in each direction, and $2\\times2$ points integrate it exactly. But as soon as the element distorts, $\\mat{J}^{-1}$ introduces a **ratio** of polynomials that is no longer polynomial: no Gauss rule integrates it exactly. That is, in one sentence, the mathematical reason distorted elements lose accuracy — and why the Jacobian ratio is a mesh quality metric.',
+          es: 'Para un Q4 **no distorsionado**, el integrando de $\\mat{B}\\T\\mat{D}\\mat{B}\\det\\mat{J}$ es de grado 2 en cada dirección, y $2\\times2$ puntos lo integran exactamente. Pero en cuanto el elemento se distorsiona, $\\mat{J}^{-1}$ introduce un **cociente** de polinomios que ya no es polinómico: ninguna regla de Gauss lo integra exacto. Esa es, en una frase, la razón matemática de que los elementos distorsionados pierdan precisión - y de que el *Jacobian ratio* sea una métrica de calidad de malla.',
+          en: 'For an **undistorted** Q4, the integrand $\\mat{B}\\T\\mat{D}\\mat{B}\\det\\mat{J}$ is degree 2 in each direction, and $2\\times2$ points integrate it exactly. But as soon as the element distorts, $\\mat{J}^{-1}$ introduces a **ratio** of polynomials that is no longer polynomial: no Gauss rule integrates it exactly. That is, in one sentence, the mathematical reason distorted elements lose accuracy - and why the Jacobian ratio is a mesh quality metric.',
         },
       },
     ],
@@ -438,8 +438,8 @@ export const formulationExercises: Exercise[] = [
         en: 'With equally spaced nodes the Jacobian is constant: $J = \\dd x/\\dd\\xi = L/2 = 0.3$ m. The strain is $\\varepsilon = J^{-1}\\sum (\\dd N_i/\\dd\\xi)\\,u_i$.',
       },
       {
-        es: 'Las derivadas son $\\dd N_1/\\dd\\xi = \\xi - \\tfrac{1}{2}$, $\\dd N_2/\\dd\\xi = -2\\xi$ y $\\dd N_3/\\dd\\xi = \\xi + \\tfrac{1}{2}$. Comprueba que suman cero para cualquier $\\xi$ — es la partición de la unidad derivada, y garantiza deformación nula bajo traslación rígida.',
-        en: 'The derivatives are $\\dd N_1/\\dd\\xi = \\xi - \\tfrac{1}{2}$, $\\dd N_2/\\dd\\xi = -2\\xi$ and $\\dd N_3/\\dd\\xi = \\xi + \\tfrac{1}{2}$. Check they sum to zero for any $\\xi$ — that is the differentiated partition of unity, and it guarantees zero strain under rigid translation.',
+        es: 'Las derivadas son $\\dd N_1/\\dd\\xi = \\xi - \\tfrac{1}{2}$, $\\dd N_2/\\dd\\xi = -2\\xi$ y $\\dd N_3/\\dd\\xi = \\xi + \\tfrac{1}{2}$. Comprueba que suman cero para cualquier $\\xi$ - es la partición de la unidad derivada, y garantiza deformación nula bajo traslación rígida.',
+        en: 'The derivatives are $\\dd N_1/\\dd\\xi = \\xi - \\tfrac{1}{2}$, $\\dd N_2/\\dd\\xi = -2\\xi$ and $\\dd N_3/\\dd\\xi = \\xi + \\tfrac{1}{2}$. Check they sum to zero for any $\\xi$ - that is the differentiated partition of unity, and it guarantees zero strain under rigid translation.',
       },
     ],
     answer: {
@@ -512,8 +512,8 @@ export const formulationExercises: Exercise[] = [
         en: 'At the centre ($\\xi=\\eta=0$) the derivatives simplify a lot: $\\partial N_i/\\partial\\xi = \\tfrac{1}{4}\\xi_i$ and $\\partial N_i/\\partial\\eta = \\tfrac{1}{4}\\eta_i$. That is, $\\tfrac{1}{4}[-1,+1,+1,-1]$ and $\\tfrac{1}{4}[-1,-1,+1,+1]$.',
       },
       {
-        es: 'El área real del cuadrilátero sale de la fórmula del zapatero (shoelace). Si tu $\\det\\mat{J}$ en el centro multiplicado por 4 — el área del elemento padre — coincide con ella, el cálculo es correcto.',
-        en: 'The real area of the quadrilateral comes from the shoelace formula. If your centre $\\det\\mat{J}$ times 4 — the parent element’s area — matches it, the calculation is right.',
+        es: 'El área real del cuadrilátero sale de la fórmula del zapatero (shoelace). Si tu $\\det\\mat{J}$ en el centro multiplicado por 4 - el área del elemento padre - coincide con ella, el cálculo es correcto.',
+        en: 'The real area of the quadrilateral comes from the shoelace formula. If your centre $\\det\\mat{J}$ times 4 - the parent element’s area - matches it, the calculation is right.',
       },
       {
         es: 'Para el apartado 4, antes de calcular dibuja el cuadrilátero con el nodo 3 en $(1.5, 1)$. ¿Sigue siendo convexo? Un ángulo interior mayor de 180° anticipa el signo que vas a obtener.',
@@ -521,8 +521,8 @@ export const formulationExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '**(1)** En el centro: $\\partial x/\\partial\\xi = \\tfrac{1}{4}(-0+4+5-0) = 2.25$, $\\partial y/\\partial\\xi = \\tfrac{1}{4}(0+0+3-3) = 0$, $\\partial x/\\partial\\eta = \\tfrac{1}{4}(0-4+5+0) = 0.25$, $\\partial y/\\partial\\eta = \\tfrac{1}{4}(0-0+3+3) = 1.5$. Luego $\\det\\mat{J} = 2.25(1.5) - 0(0.25) = 3.375$ m². **(2)** Área por shoelace $= 13.5$ m²; y $3.375 \\times 4 = 13.5$ ✓ (vale la comprobación porque $\\det\\mat{J}$ es bilineal y su media coincide con el valor central). **(3)** Nodos 1 y 2: $\\det\\mat{J} = 3.0$; nodos 3 y 4: $\\det\\mat{J} = 3.75$. *Jacobian ratio* $= 3.75/3.0 = 1.25$, excelente — un elemento sin distorsión daría exactamente 1. **(4)** Con el nodo 3 en $(1.5,1)$: $\\partial x/\\partial\\xi = 0.75$, $\\partial y/\\partial\\xi = -1$, $\\partial x/\\partial\\eta = -1.25$, $\\partial y/\\partial\\eta = 0.5$, de donde $\\det\\mat{J} = 0.375 - 1.25 = -0.875$ m². **Negativo**: el cuadrilátero se ha vuelto cóncavo en ese vértice y el mapeo ha dejado de ser biunívoco. El elemento es matemáticamente inválido, $\\mat{J}^{-1}$ no tiene sentido físico allí y el solver se detendrá con el error *negative Jacobian*. No se arregla bajando la tolerancia de calidad: hay que remallar.',
-      en: '**(1)** At the centre: $\\partial x/\\partial\\xi = \\tfrac{1}{4}(-0+4+5-0) = 2.25$, $\\partial y/\\partial\\xi = \\tfrac{1}{4}(0+0+3-3) = 0$, $\\partial x/\\partial\\eta = \\tfrac{1}{4}(0-4+5+0) = 0.25$, $\\partial y/\\partial\\eta = \\tfrac{1}{4}(0-0+3+3) = 1.5$. Hence $\\det\\mat{J} = 2.25(1.5) - 0(0.25) = 3.375$ m². **(2)** Shoelace area $= 13.5$ m²; and $3.375 \\times 4 = 13.5$ ✓ (the check works because $\\det\\mat{J}$ is bilinear and its mean equals the centre value). **(3)** Nodes 1 and 2: $\\det\\mat{J} = 3.0$; nodes 3 and 4: $\\det\\mat{J} = 3.75$. Jacobian ratio $= 3.75/3.0 = 1.25$, excellent — an undistorted element would give exactly 1. **(4)** With node 3 at $(1.5,1)$: $\\partial x/\\partial\\xi = 0.75$, $\\partial y/\\partial\\xi = -1$, $\\partial x/\\partial\\eta = -1.25$, $\\partial y/\\partial\\eta = 0.5$, giving $\\det\\mat{J} = 0.375 - 1.25 = -0.875$ m². **Negative**: the quadrilateral has become concave at that vertex and the mapping is no longer one-to-one. The element is mathematically invalid, $\\mat{J}^{-1}$ has no physical meaning there, and the solver will stop with a *negative Jacobian* error. Lowering the quality tolerance does not fix it: you must remesh.',
+      es: '**(1)** En el centro: $\\partial x/\\partial\\xi = \\tfrac{1}{4}(-0+4+5-0) = 2.25$, $\\partial y/\\partial\\xi = \\tfrac{1}{4}(0+0+3-3) = 0$, $\\partial x/\\partial\\eta = \\tfrac{1}{4}(0-4+5+0) = 0.25$, $\\partial y/\\partial\\eta = \\tfrac{1}{4}(0-0+3+3) = 1.5$. Luego $\\det\\mat{J} = 2.25(1.5) - 0(0.25) = 3.375$ m². **(2)** Área por shoelace $= 13.5$ m²; y $3.375 \\times 4 = 13.5$ ✓ (vale la comprobación porque $\\det\\mat{J}$ es bilineal y su media coincide con el valor central). **(3)** Nodos 1 y 2: $\\det\\mat{J} = 3.0$; nodos 3 y 4: $\\det\\mat{J} = 3.75$. *Jacobian ratio* $= 3.75/3.0 = 1.25$, excelente - un elemento sin distorsión daría exactamente 1. **(4)** Con el nodo 3 en $(1.5,1)$: $\\partial x/\\partial\\xi = 0.75$, $\\partial y/\\partial\\xi = -1$, $\\partial x/\\partial\\eta = -1.25$, $\\partial y/\\partial\\eta = 0.5$, de donde $\\det\\mat{J} = 0.375 - 1.25 = -0.875$ m². **Negativo**: el cuadrilátero se ha vuelto cóncavo en ese vértice y el mapeo ha dejado de ser biunívoco. El elemento es matemáticamente inválido, $\\mat{J}^{-1}$ no tiene sentido físico allí y el solver se detendrá con el error *negative Jacobian*. No se arregla bajando la tolerancia de calidad: hay que remallar.',
+      en: '**(1)** At the centre: $\\partial x/\\partial\\xi = \\tfrac{1}{4}(-0+4+5-0) = 2.25$, $\\partial y/\\partial\\xi = \\tfrac{1}{4}(0+0+3-3) = 0$, $\\partial x/\\partial\\eta = \\tfrac{1}{4}(0-4+5+0) = 0.25$, $\\partial y/\\partial\\eta = \\tfrac{1}{4}(0-0+3+3) = 1.5$. Hence $\\det\\mat{J} = 2.25(1.5) - 0(0.25) = 3.375$ m². **(2)** Shoelace area $= 13.5$ m²; and $3.375 \\times 4 = 13.5$ ✓ (the check works because $\\det\\mat{J}$ is bilinear and its mean equals the centre value). **(3)** Nodes 1 and 2: $\\det\\mat{J} = 3.0$; nodes 3 and 4: $\\det\\mat{J} = 3.75$. Jacobian ratio $= 3.75/3.0 = 1.25$, excellent - an undistorted element would give exactly 1. **(4)** With node 3 at $(1.5,1)$: $\\partial x/\\partial\\xi = 0.75$, $\\partial y/\\partial\\xi = -1$, $\\partial x/\\partial\\eta = -1.25$, $\\partial y/\\partial\\eta = 0.5$, giving $\\det\\mat{J} = 0.375 - 1.25 = -0.875$ m². **Negative**: the quadrilateral has become concave at that vertex and the mapping is no longer one-to-one. The element is mathematically invalid, $\\mat{J}^{-1}$ has no physical meaning there, and the solver will stop with a *negative Jacobian* error. Lowering the quality tolerance does not fix it: you must remesh.',
     },
     answerTex: '\\det\\mat{J}\\big|_{\\text{centro}} = 3.375\\ \\mathrm{m^2}, \\qquad \\det\\mat{J}\\big|_{\\text{nodo 3 movido}} = -0.875\\ \\mathrm{m^2}',
   },
@@ -596,8 +596,8 @@ export const formulationExercises: Exercise[] = [
         en: 'Each element contributes $\\frac{EA}{L_e}\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}$ in the rows and columns of **its** nodes. Node 2 belongs to both elements, so its diagonal term receives both contributions.',
       },
       {
-        es: 'Para ver la singularidad no hace falta calcular el determinante: fíjate en que todas las filas suman cero. Eso significa que el vector $\\{1,1,1\\}$ — una traslación rígida — está en el núcleo de la matriz.',
-        en: 'To see the singularity you need not compute a determinant: notice every row sums to zero. That means the vector $\\{1,1,1\\}$ — a rigid translation — lies in the matrix null space.',
+        es: 'Para ver la singularidad no hace falta calcular el determinante: fíjate en que todas las filas suman cero. Eso significa que el vector $\\{1,1,1\\}$ - una traslación rígida - está en el núcleo de la matriz.',
+        en: 'To see the singularity you need not compute a determinant: notice every row sums to zero. That means the vector $\\{1,1,1\\}$ - a rigid translation - lies in the matrix null space.',
       },
       {
         es: 'En la eliminación, tacha la fila y la columna 1 y resuelve el sistema $2\\times2$ restante. La fila tachada se usa **después** para obtener $R_1 = k(u_1 - u_2)$.',

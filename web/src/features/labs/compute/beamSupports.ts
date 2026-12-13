@@ -3,7 +3,7 @@
  * (5 nodes × [u, v, θ] = 15 DOF), uniform downward load w over the full length.
  * The student chooses the support at the left end, the middle and the right
  * end. We report the rank of K, the rigid-body modes left (mechanisms), the
- * degree of static indeterminacy, and — when the system is solvable — the
+ * degree of static indeterminacy, and - when the system is solvable - the
  * deflection and reactions.
  *
  * Element (length ℓ): axial EA/ℓ·[1 −1; −1 1] on u; bending

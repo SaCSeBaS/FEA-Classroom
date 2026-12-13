@@ -163,7 +163,7 @@ export default function BoundaryConditionsLab({ mode, preset, caption }: LabProp
       key: 'dsi',
       label: Lz({ es: 'Grado de hiperestaticidad', en: 'Degree of static indeterminacy' }),
       sym: 'r - 3 + m',
-      value: c.mechanisms > 0 ? '—' : String(c.indeterminacy),
+      value: c.mechanisms > 0 ? '-' : String(c.indeterminacy),
       note:
         c.mechanisms > 0
           ? Lz({ es: 'no aplica: la viga es inestable', en: 'not applicable: the beam is unstable' })
@@ -236,8 +236,8 @@ export default function BoundaryConditionsLab({ mode, preset, caption }: LabProp
     if (classic.reaction) {
       const fe = solved.reactions.find((x) => x.position === classic.reaction!.position)?.Ry ?? NaN
       classicRows.push(
-        { key: 'rfe', label: `${Lz(classic.reaction.label)} — ${Lz({ es: 'MEF', en: 'FEM' })}`, sym: 'R_{mid}', value: fe, unit: 'N' },
-        { key: 'rcf', label: `${Lz(classic.reaction.label)} — ${Lz({ es: 'fórmula', en: 'formula' })}`, sym: classic.reaction.tex, value: classic.reaction.value, unit: 'N' },
+        { key: 'rfe', label: `${Lz(classic.reaction.label)} - ${Lz({ es: 'MEF', en: 'FEM' })}`, sym: 'R_{mid}', value: fe, unit: 'N' },
+        { key: 'rcf', label: `${Lz(classic.reaction.label)} - ${Lz({ es: 'fórmula', en: 'formula' })}`, sym: classic.reaction.tex, value: classic.reaction.value, unit: 'N' },
       )
     }
   }
@@ -435,15 +435,15 @@ export default function BoundaryConditionsLab({ mode, preset, caption }: LabProp
                 {Lz(POSITION_LABEL[rc.position])}
                 <span className="block text-xs text-ink-500 dark:text-ink-400">{supportName(rc.support)}</span>
               </th>
-              <td className="py-1 pr-2 text-right font-mono tabular-nums">{rc.support === 'roller' ? '—' : fmt(rc.Rx)}</td>
+              <td className="py-1 pr-2 text-right font-mono tabular-nums">{rc.support === 'roller' ? '-' : fmt(rc.Rx)}</td>
               <td className="py-1 pr-2 text-right font-mono tabular-nums">{fmt(rc.Ry)}</td>
-              <td className="py-1 text-right font-mono tabular-nums">{rc.support === 'fixed' ? fmt(rc.M) : '—'}</td>
+              <td className="py-1 text-right font-mono tabular-nums">{rc.support === 'fixed' ? fmt(rc.M) : '-'}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
-        {Lz({ es: '— = esa componente no está restringida. Ry + hacia arriba; M + antihorario.', en: '— = that component is not restrained. Ry + upward; M + counter-clockwise.' })}
+        {Lz({ es: '- = esa componente no está restringida. Ry + hacia arriba; M + antihorario.', en: '- = that component is not restrained. Ry + upward; M + counter-clockwise.' })}
       </p>
     </div>
   )
@@ -520,8 +520,8 @@ export default function BoundaryConditionsLab({ mode, preset, caption }: LabProp
                     {configText(s.supports)}
                   </th>
                   <td className="py-1 pr-2 text-right font-mono tabular-nums">{fmt(s.w)}</td>
-                  <td className="py-1 pr-2 text-right font-mono tabular-nums">{s.status === 'solved' ? fmt(s.mid) : '—'}</td>
-                  <td className="py-1 pr-2 text-xs">{s.status === 'solved' ? reactionSummary(s) : '—'}</td>
+                  <td className="py-1 pr-2 text-right font-mono tabular-nums">{s.status === 'solved' ? fmt(s.mid) : '-'}</td>
+                  <td className="py-1 pr-2 text-xs">{s.status === 'solved' ? reactionSummary(s) : '-'}</td>
                   <td className="py-1 text-xs">
                     {s.status === 'mechanism'
                       ? Lz({ es: `mecanismo (${s.mechanisms} modo/s)`, en: `mechanism (${s.mechanisms} mode/s)` })

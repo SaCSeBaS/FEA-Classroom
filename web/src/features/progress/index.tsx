@@ -55,7 +55,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     } catch {
-      /* quota or private mode — progress is a convenience, not critical */
+      /* quota or private mode - progress is a convenience, not critical */
     }
   }, [state])
 

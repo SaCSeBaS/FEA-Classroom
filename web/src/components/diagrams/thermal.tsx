@@ -190,7 +190,7 @@ function HeatTransferModes() {
 
 /**
  * Left: exponential approach to equilibrium with the τ, 3τ, 5τ marks.
- * Right: what the time step does to a thermal shock — clipped peak versus
+ * Right: what the time step does to a thermal shock - clipped peak versus
  * spurious oscillation.
  */
 function ThermalTransient() {
@@ -211,7 +211,7 @@ function ThermalTransient() {
   const exact = (s: number) => 1 - Math.exp(-3.2 * s)
   const ry = (v: number) => roy - rhgt * 0.82 * v
 
-  // A coarse implicit step: too few, too large — the rise is lagged and flattened.
+  // A coarse implicit step: too few, too large - the rise is lagged and flattened.
   const coarse: [number, number][] = [0, 0.25, 0.5, 0.75, 1].map((s) => [
     rox + rlen * s,
     ry(exact(Math.max(0, s - 0.16))),

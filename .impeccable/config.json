@@ -10,7 +10,7 @@
           "web/src/features/labs/labs/ThermalLab.tsx"
         ],
         "createdAt": "2026-12-13T16:18:33.604Z",
-        "reason": "Claude triage: selected-tab underline (role=tab, border-b-2) on a rounded-t-lg button; radius is top-only so the bottom indicator does not clash with rounded corners — standard tab pattern"
+        "reason": "Claude triage: selected-tab underline (role=tab, border-b-2) on a rounded-t-lg button; radius is top-only so the bottom indicator does not clash with rounded corners - standard tab pattern"
       }
     ]
   }

@@ -57,8 +57,8 @@ export const nonlinearExercises: Exercise[] = [
       {
         title: { es: 'Convertir el punto de fluencia', en: 'Convert the yield point' },
         text: {
-          es: 'A deformaciones tan pequeñas la corrección es despreciable — un 0.17 % — pero hazla de todas formas: acostúmbrate a que **todos** los puntos pasen por la misma conversión.',
-          en: 'At such small strains the correction is negligible — 0.17 % — but do it anyway: get used to **every** point going through the same conversion.',
+          es: 'A deformaciones tan pequeñas la corrección es despreciable - un 0.17 % - pero hazla de todas formas: acostúmbrate a que **todos** los puntos pasen por la misma conversión.',
+          en: 'At such small strains the correction is negligible - 0.17 % - but do it anyway: get used to **every** point going through the same conversion.',
         },
         tex: '\\sigma_t = 345(1.00168) = 345.6\\ \\mathrm{MPa}, \\qquad \\varepsilon_t = \\ln(1.00168) = 0.00168',
       },
@@ -105,8 +105,8 @@ export const nonlinearExercises: Exercise[] = [
       {
         title: { es: 'Hasta dónde extender la tabla', en: 'How far to extend the table' },
         text: {
-          es: 'El último punto está en $\\varepsilon^p = 0.128$. Si tu análisis alcanza deformaciones plásticas mayores — muy probable en un conformado o en una zona de concentración — el solver extrapolará plano y estarás trabajando con plasticidad perfecta sin saberlo. En ese caso hay que extender la tabla con datos corregidos de estricción o con un ajuste potencial, y **vigilar siempre** el máximo de $\\varepsilon^p_{eq}$ en el resultado.',
-          en: 'The last point is at $\\varepsilon^p = 0.128$. If your analysis reaches larger plastic strains — very likely in forming or at a concentration — the solver will extrapolate flat and you will be running perfect plasticity without knowing it. In that case extend the table with necking-corrected data or a power-law fit, and **always watch** the peak $\\varepsilon^p_{eq}$ in the result.',
+          es: 'El último punto está en $\\varepsilon^p = 0.128$. Si tu análisis alcanza deformaciones plásticas mayores - muy probable en un conformado o en una zona de concentración - el solver extrapolará plano y estarás trabajando con plasticidad perfecta sin saberlo. En ese caso hay que extender la tabla con datos corregidos de estricción o con un ajuste potencial, y **vigilar siempre** el máximo de $\\varepsilon^p_{eq}$ en el resultado.',
+          en: 'The last point is at $\\varepsilon^p = 0.128$. If your analysis reaches larger plastic strains - very likely in forming or at a concentration - the solver will extrapolate flat and you will be running perfect plasticity without knowing it. In that case extend the table with necking-corrected data or a power-law fit, and **always watch** the peak $\\varepsilon^p_{eq}$ in the result.',
         },
       },
     ],
@@ -184,16 +184,16 @@ export const nonlinearExercises: Exercise[] = [
       {
         title: { es: 'Recuperación elástica al descargar', en: 'Elastic recovery on unloading' },
         text: {
-          es: 'Al quitar la carga, la barra recorre hacia abajo una recta de pendiente $E$ — la rigidez elástica original, intacta. La deformación que recupera es simplemente la parte elástica del estado final.',
-          en: 'When the load is removed, the bar travels back down a line of slope $E$ — the original elastic stiffness, intact. The strain it recovers is just the elastic part of the final state.',
+          es: 'Al quitar la carga, la barra recorre hacia abajo una recta de pendiente $E$ - la rigidez elástica original, intacta. La deformación que recupera es simplemente la parte elástica del estado final.',
+          en: 'When the load is removed, the bar travels back down a line of slope $E$ - the original elastic stiffness, intact. The strain it recovers is just the elastic part of the final state.',
         },
         tex: '\\varepsilon^{e} = \\frac{\\sigma}{E} = \\frac{287.5}{200\\,000} = 0.0014375',
       },
       {
         title: { es: 'Deformación permanente', en: 'Permanent set' },
         text: {
-          es: 'Esto es lo que mides con un calibre después del ensayo. En una barra de 500 mm, el alargamiento permanente es de 9.28 mm — y la recuperación, de solo 0.72 mm.',
-          en: 'This is what you measure with a caliper after the test. On a 500 mm bar the permanent elongation is 9.28 mm — and the springback only 0.72 mm.',
+          es: 'Esto es lo que mides con un calibre después del ensayo. En una barra de 500 mm, el alargamiento permanente es de 9.28 mm - y la recuperación, de solo 0.72 mm.',
+          en: 'This is what you measure with a caliper after the test. On a 500 mm bar the permanent elongation is 9.28 mm - and the springback only 0.72 mm.',
         },
         tex: '\\varepsilon^{p}_{\\text{final}} = 0.020 - 0.0014375 = 0.018563 = 1.856\\,\\%',
       },
@@ -208,22 +208,22 @@ export const nonlinearExercises: Exercise[] = [
       {
         title: { es: 'Fluencia en compresión: endurecimiento cinemático', en: 'Compressive yield: kinematic hardening' },
         text: {
-          es: 'Ahora la superficie **no ha crecido**: se ha trasladado. Su diámetro sigue siendo $2\\sigma_y = 500$ MPa, con el centro desplazado hasta $287.5 - 250 = 37.5$ MPa. El material fluirá en compresión a $-212.5$ MPa — **un 26 % antes** que con el modelo isótropo.',
-          en: 'Now the surface **has not grown**: it has translated. Its diameter is still $2\\sigma_y = 500$ MPa, with the centre shifted to $287.5 - 250 = 37.5$ MPa. The material will yield in compression at $-212.5$ MPa — **26 % sooner** than with the isotropic model.',
+          es: 'Ahora la superficie **no ha crecido**: se ha trasladado. Su diámetro sigue siendo $2\\sigma_y = 500$ MPa, con el centro desplazado hasta $287.5 - 250 = 37.5$ MPa. El material fluirá en compresión a $-212.5$ MPa - **un 26 % antes** que con el modelo isótropo.',
+          en: 'Now the surface **has not grown**: it has translated. Its diameter is still $2\\sigma_y = 500$ MPa, with the centre shifted to $287.5 - 250 = 37.5$ MPa. The material will yield in compression at $-212.5$ MPa - **26 % sooner** than with the isotropic model.',
         },
         tex: '\\sigma_{y}^{-} = \\sigma - 2\\sigma_y = 287.5 - 500 = -212.5\\ \\mathrm{MPa}',
       },
       {
         title: { es: 'Qué modelo elegir', en: 'Which model to choose' },
         text: {
-          es: '75 MPa de diferencia entre un modelo y otro — un 35 % — en un problema de carga invertida. Si la pieza va a sufrir ciclos, el isótropo predice que nunca vuelve a plastificar y te regala una vida infinita que no existe. El efecto Bauschinger es real y el modelo cinemático es el que lo reproduce. Para carga monótona, en cambio, los dos dan exactamente lo mismo y el isótropo converge mejor.',
-          en: '75 MPa between the two models — 35 % — in a reversed-loading problem. If the part will see cycles, isotropic predicts it never yields again and hands you an infinite life that does not exist. The Bauschinger effect is real and the kinematic model is the one that reproduces it. Under monotonic loading, by contrast, the two give exactly the same answer and isotropic converges better.',
+          es: '75 MPa de diferencia entre un modelo y otro - un 35 % - en un problema de carga invertida. Si la pieza va a sufrir ciclos, el isótropo predice que nunca vuelve a plastificar y te regala una vida infinita que no existe. El efecto Bauschinger es real y el modelo cinemático es el que lo reproduce. Para carga monótona, en cambio, los dos dan exactamente lo mismo y el isótropo converge mejor.',
+          en: '75 MPa between the two models - 35 % - in a reversed-loading problem. If the part will see cycles, isotropic predicts it never yields again and hands you an infinite life that does not exist. The Bauschinger effect is real and the kinematic model is the one that reproduces it. Under monotonic loading, by contrast, the two give exactly the same answer and isotropic converges better.',
         },
       },
     ],
     answer: {
-      es: '$\\sigma = 287.5$ MPa, $\\varepsilon^p = 1.856\\,\\%$ permanente tras la descarga (recuperación elástica del 0.144 %). Fluencia en compresión: $-287.5$ MPa con endurecimiento isótropo y $-212.5$ MPa con cinemático — una diferencia del 35 % que decide por completo un análisis de fatiga de bajo ciclo.',
-      en: '$\\sigma = 287.5$ MPa, $\\varepsilon^p = 1.856\\,\\%$ permanent after unloading (0.144 % elastic recovery). Compressive yield: $-287.5$ MPa with isotropic hardening and $-212.5$ MPa with kinematic — a 35 % difference that entirely decides a low-cycle fatigue analysis.',
+      es: '$\\sigma = 287.5$ MPa, $\\varepsilon^p = 1.856\\,\\%$ permanente tras la descarga (recuperación elástica del 0.144 %). Fluencia en compresión: $-287.5$ MPa con endurecimiento isótropo y $-212.5$ MPa con cinemático - una diferencia del 35 % que decide por completo un análisis de fatiga de bajo ciclo.',
+      en: '$\\sigma = 287.5$ MPa, $\\varepsilon^p = 1.856\\,\\%$ permanent after unloading (0.144 % elastic recovery). Compressive yield: $-287.5$ MPa with isotropic hardening and $-212.5$ MPa with kinematic - a 35 % difference that entirely decides a low-cycle fatigue analysis.',
     },
     answerTex: '\\sigma = 287.5\\ \\mathrm{MPa}, \\quad \\varepsilon^p_{\\text{final}} = 1.856\\,\\%, \\quad \\sigma_y^{-} = -287.5\\ /\\ -212.5\\ \\mathrm{MPa}',
   },
@@ -271,8 +271,8 @@ export const nonlinearExercises: Exercise[] = [
       {
         title: { es: 'La rigidez tangente', en: 'The tangent stiffness' },
         text: {
-          es: 'Derivando la ley de fuerzas internas. Fíjate en que **disminuye** con $u$: el sistema se ablanda. En $u = 1$ m la rigidez tangente sería cero — ahí estaría el punto límite.',
-          en: 'Differentiate the internal force law. Note it **decreases** with $u$: the system softens. At $u = 1$ m the tangent stiffness would be zero — that is where the limit point sits.',
+          es: 'Derivando la ley de fuerzas internas. Fíjate en que **disminuye** con $u$: el sistema se ablanda. En $u = 1$ m la rigidez tangente sería cero - ahí estaría el punto límite.',
+          en: 'Differentiate the internal force law. Note it **decreases** with $u$: the system softens. At $u = 1$ m the tangent stiffness would be zero - that is where the limit point sits.',
         },
         tex: 'K_T(u) = \\frac{\\dd F^{int}}{\\dd u} = k_1 - 2c\\,u = 1000 - 1000\\,u',
       },
@@ -295,8 +295,8 @@ export const nonlinearExercises: Exercise[] = [
       {
         title: { es: 'Iteración 1', en: 'Iteration 1' },
         text: {
-          es: 'Recalculamos las fuerzas internas en el nuevo estado — el paso caro en un modelo real, donde hay que recorrer todos los elementos — y medimos lo que falta por equilibrar.',
-          en: 'Recompute the internal forces in the new state — the expensive step in a real model, where every element must be traversed — and measure what remains unbalanced.',
+          es: 'Recalculamos las fuerzas internas en el nuevo estado - el paso caro en un modelo real, donde hay que recorrer todos los elementos - y medimos lo que falta por equilibrar.',
+          en: 'Recompute the internal forces in the new state - the expensive step in a real model, where every element must be traversed - and measure what remains unbalanced.',
         },
         tex: 'F^{int} = 400 - 80 = 320, \\quad R_1 = 80, \\quad K_T = 600, \\quad \\Delta u = 0.13333 \\;\\Rightarrow\\; u_2 = 0.53333',
       },
@@ -327,8 +327,8 @@ export const nonlinearExercises: Exercise[] = [
       {
         title: { es: 'Qué habría dicho un análisis lineal', en: 'What a linear analysis would have said' },
         text: {
-          es: 'El análisis lineal se queda en la primera iteración: $u = 0.400$ m frente a los $0.553$ m reales. **Subestima el desplazamiento un 28 %** — y en un sistema que se ablanda, subestimar es exactamente la dirección peligrosa.',
-          en: 'The linear analysis stops at the first iteration: $u = 0.400$ m against the real $0.553$ m. It **underestimates the displacement by 28 %** — and in a softening system, underestimating is precisely the dangerous direction.',
+          es: 'El análisis lineal se queda en la primera iteración: $u = 0.400$ m frente a los $0.553$ m reales. **Subestima el desplazamiento un 28 %** - y en un sistema que se ablanda, subestimar es exactamente la dirección peligrosa.',
+          en: 'The linear analysis stops at the first iteration: $u = 0.400$ m against the real $0.553$ m. It **underestimates the displacement by 28 %** - and in a softening system, underestimating is precisely the dangerous direction.',
         },
         tex: '\\frac{0.553 - 0.400}{0.553} = 28\\,\\%',
       },
@@ -390,8 +390,8 @@ export const nonlinearExercises: Exercise[] = [
     },
     hints: [
       {
-        es: 'Para un Neo-Hookeano, $C_{10} = \\mu/2$. Y para un material incompresible, $E = 3\\mu$ — no $2\\mu(1+\\nu)$ con $\\nu = 0.3$, que es el reflejo habitual.',
-        en: 'For a Neo-Hookean, $C_{10} = \\mu/2$. And for an incompressible material, $E = 3\\mu$ — not $2\\mu(1+\\nu)$ with $\\nu = 0.3$, which is the usual reflex.',
+        es: 'Para un Neo-Hookeano, $C_{10} = \\mu/2$. Y para un material incompresible, $E = 3\\mu$ - no $2\\mu(1+\\nu)$ con $\\nu = 0.3$, que es el reflejo habitual.',
+        en: 'For a Neo-Hookean, $C_{10} = \\mu/2$. And for an incompressible material, $E = 3\\mu$ - not $2\\mu(1+\\nu)$ with $\\nu = 0.3$, which is the usual reflex.',
       },
       {
         es: 'La tensión nominal uniaxial es $P = 2C_{10}(\\lambda - \\lambda^{-2})$. El estiramiento se relaciona con la deformación ingenieril por $\\lambda = 1 + \\varepsilon_e$.',
@@ -479,8 +479,8 @@ export const nonlinearExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: '**A — Movimiento de cuerpo rígido.** Con una holgura de 0.1 mm, en la primera iteración el contacto está abierto y el pasador no está sujeto por nada: la matriz es singular. Comprobación: un modal libre-libre, que mostrará modos de cuerpo rígido de más. Remedio: cerrar la holgura con *adjust to touch*, o añadir un resorte débil a tierra, o un pequeño desplazamiento impuesto inicial que ponga las superficies en contacto antes de cargar. **B — *Chattering* de contacto.** Los nodos entran y salen del contacto en iteraciones sucesivas, así que la tangente cambia constantemente y el residuo nunca baja. Comprobación: el número de cambios de estado por iteración y la penetración máxima. Remedio: bajar la rigidez normal de contacto, pasar a Lagrange aumentado, admitir más penetración, activar búsqueda lineal y, si hace falta, estabilización de contacto. Reducir el paso **no** ayuda aquí. **C — Punto límite.** Esto no es un fallo: es un resultado. Has encontrado la carga de colapso por *snap-through*, el 78 % de la carga que pediste. En el punto límite $[K_T]$ es singular y, a carga impuesta, **no existe solución** por encima; por eso bisectar solo acerca al punto sin pasarlo. Remedio: pasar al método de longitud de arco (Riks), o a control por desplazamiento si hay un GDL que gobierne el fenómeno. **D — Tabla de material agotada.** Convergió porque numéricamente todo estaba bien; lo que falla son los datos. A partir de $\\varepsilon^p = 0.08$ el solver extrapoló plano, es decir trabajó con **plasticidad perfecta** en casi todas las zonas interesantes, y por eso la fuerza sale baja y la curva suave. Comprobación: el máximo de $\\varepsilon^p_{eq}$ frente al último punto de la tabla — una comparación de diez segundos. Remedio: extender la tabla hasta $\\varepsilon^p \\approx 0.5$ con datos corregidos de estricción o un ajuste potencial, y volver a lanzar.',
-      en: '**A — Rigid-body motion.** With a 0.1 mm clearance, on the first iteration contact is open and the pin is held by nothing: the matrix is singular. Check: a free-free modal, which will show extra rigid-body modes. Remedy: close the gap with *adjust to touch*, or add a weak spring to ground, or a small initial prescribed displacement that brings the surfaces together before loading. **B — Contact chattering.** Nodes enter and leave contact on successive iterations, so the tangent changes constantly and the residual never drops. Check: the number of status changes per iteration and the maximum penetration. Remedy: lower the normal contact stiffness, switch to augmented Lagrange, allow more penetration, turn on line search and, if needed, contact stabilisation. Cutting the step does **not** help here. **C — A limit point.** This is not a failure: it is a result. You have found the snap-through collapse load, 78 % of the load you requested. At the limit point $[K_T]$ is singular and, under load control, **no solution exists** above it; that is why bisecting only creeps towards the point without passing it. Remedy: switch to the arc-length (Riks) method, or to displacement control if one DOF governs the phenomenon. **D — Exhausted material table.** It converged because numerically everything was fine; the data is what failed. Beyond $\\varepsilon^p = 0.08$ the solver extrapolated flat, i.e. ran **perfect plasticity** across most of the interesting regions, which is why the force is low and the curve smooth. Check: peak $\\varepsilon^p_{eq}$ against the last table point — a ten-second comparison. Remedy: extend the table to $\\varepsilon^p \\approx 0.5$ with necking-corrected data or a power-law fit, and rerun.',
+      es: '**A - Movimiento de cuerpo rígido.** Con una holgura de 0.1 mm, en la primera iteración el contacto está abierto y el pasador no está sujeto por nada: la matriz es singular. Comprobación: un modal libre-libre, que mostrará modos de cuerpo rígido de más. Remedio: cerrar la holgura con *adjust to touch*, o añadir un resorte débil a tierra, o un pequeño desplazamiento impuesto inicial que ponga las superficies en contacto antes de cargar. **B - *Chattering* de contacto.** Los nodos entran y salen del contacto en iteraciones sucesivas, así que la tangente cambia constantemente y el residuo nunca baja. Comprobación: el número de cambios de estado por iteración y la penetración máxima. Remedio: bajar la rigidez normal de contacto, pasar a Lagrange aumentado, admitir más penetración, activar búsqueda lineal y, si hace falta, estabilización de contacto. Reducir el paso **no** ayuda aquí. **C - Punto límite.** Esto no es un fallo: es un resultado. Has encontrado la carga de colapso por *snap-through*, el 78 % de la carga que pediste. En el punto límite $[K_T]$ es singular y, a carga impuesta, **no existe solución** por encima; por eso bisectar solo acerca al punto sin pasarlo. Remedio: pasar al método de longitud de arco (Riks), o a control por desplazamiento si hay un GDL que gobierne el fenómeno. **D - Tabla de material agotada.** Convergió porque numéricamente todo estaba bien; lo que falla son los datos. A partir de $\\varepsilon^p = 0.08$ el solver extrapoló plano, es decir trabajó con **plasticidad perfecta** en casi todas las zonas interesantes, y por eso la fuerza sale baja y la curva suave. Comprobación: el máximo de $\\varepsilon^p_{eq}$ frente al último punto de la tabla - una comparación de diez segundos. Remedio: extender la tabla hasta $\\varepsilon^p \\approx 0.5$ con datos corregidos de estricción o un ajuste potencial, y volver a lanzar.',
+      en: '**A - Rigid-body motion.** With a 0.1 mm clearance, on the first iteration contact is open and the pin is held by nothing: the matrix is singular. Check: a free-free modal, which will show extra rigid-body modes. Remedy: close the gap with *adjust to touch*, or add a weak spring to ground, or a small initial prescribed displacement that brings the surfaces together before loading. **B - Contact chattering.** Nodes enter and leave contact on successive iterations, so the tangent changes constantly and the residual never drops. Check: the number of status changes per iteration and the maximum penetration. Remedy: lower the normal contact stiffness, switch to augmented Lagrange, allow more penetration, turn on line search and, if needed, contact stabilisation. Cutting the step does **not** help here. **C - A limit point.** This is not a failure: it is a result. You have found the snap-through collapse load, 78 % of the load you requested. At the limit point $[K_T]$ is singular and, under load control, **no solution exists** above it; that is why bisecting only creeps towards the point without passing it. Remedy: switch to the arc-length (Riks) method, or to displacement control if one DOF governs the phenomenon. **D - Exhausted material table.** It converged because numerically everything was fine; the data is what failed. Beyond $\\varepsilon^p = 0.08$ the solver extrapolated flat, i.e. ran **perfect plasticity** across most of the interesting regions, which is why the force is low and the curve smooth. Check: peak $\\varepsilon^p_{eq}$ against the last table point - a ten-second comparison. Remedy: extend the table to $\\varepsilon^p \\approx 0.5$ with necking-corrected data or a power-law fit, and rerun.',
     },
   },
 ]

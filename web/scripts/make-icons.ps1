@@ -33,7 +33,7 @@ function New-Icon {
         $g.FillRectangle($bgBrush, 0, 0, $Size, $Size)
     } else {
         # Rounded square, radius 22% of the side.
-        # NB: not named $path — PowerShell variables are case-insensitive and
+        # NB: not named $path - PowerShell variables are case-insensitive and
         # that would clobber the $Path parameter.
         $r = [int]($Size * 0.22)
         $rounded = New-Object System.Drawing.Drawing2D.GraphicsPath

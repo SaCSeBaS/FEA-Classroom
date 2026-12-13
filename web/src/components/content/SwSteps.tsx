@@ -7,10 +7,10 @@ import type { Lang, Localized, SwStep, SwStepsBlock, SwTier } from '@/content/ty
 /**
  * A SOLIDWORKS procedure with three reader-side selectors:
  *
- *  - licence tier  — steps a tier can't run are dimmed and labelled; a block
+ *  - licence tier  - steps a tier can't run are dimmed and labelled; a block
  *                    the tier can't run at all collapses to one notice;
- *  - release year  — applies a step's documented `variants`;
- *  - interface language — renders the menu `path` as it reads in the Spanish
+ *  - release year  - applies a step's documented `variants`;
+ *  - interface language - renders the menu `path` as it reads in the Spanish
  *                    or English SOLIDWORKS UI, independent of the page language.
  *
  * The three choices are one preference shared by every block on the site:
@@ -62,7 +62,7 @@ function hydrate() {
   try {
     prefs = parsePrefs(window.localStorage.getItem(STORAGE_KEY))
   } catch {
-    /* private mode — keep the defaults */
+    /* private mode - keep the defaults */
   }
 }
 
@@ -99,7 +99,7 @@ function setPrefs(patch: Partial<SwPrefs>) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs))
   } catch {
-    /* private mode — the choice still lasts for this page view */
+    /* private mode - the choice still lasts for this page view */
   }
   emit()
 }

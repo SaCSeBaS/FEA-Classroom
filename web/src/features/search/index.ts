@@ -269,7 +269,7 @@ function createIndex(docs: SearchDoc[]): MiniSearch<SearchDoc> {
 }
 
 // Building the index walks all course text, so do it once per language and
-// only on first use — a student who never searches never pays for it.
+// only on first use - a student who never searches never pays for it.
 const cache = new Map<Lang, { docs: SearchDoc[]; index: MiniSearch<SearchDoc> }>()
 
 export function getSearchIndex(lang: Lang) {
@@ -294,7 +294,7 @@ export function search(lang: Lang, query: string, limit = 20): SearchHit[] {
 
   let results = index.search(q)
   // A multi-word query that matches nothing with AND is usually a user typing
-  // a phrase loosely — fall back to OR before declaring no results.
+  // a phrase loosely - fall back to OR before declaring no results.
   if (results.length === 0) {
     results = index.search(q, { combineWith: 'OR' })
   }

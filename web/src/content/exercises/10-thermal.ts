@@ -42,8 +42,8 @@ export const thermalExercises: Exercise[] = [
       { sym: 'T_\\infty', value: '40\\,^\\circ\\text{C}', desc: { es: 'Temperatura del aire y del entorno', en: 'Air and surroundings temperature' } },
     ],
     find: {
-      es: 'La temperatura del módulo con ventilador, la resistencia dominante, y la temperatura cuando el ventilador falla — con y sin tener en cuenta la radiación.',
-      en: 'The module temperature with the fan running, the dominant resistance, and the temperature when the fan fails — with and without accounting for radiation.',
+      es: 'La temperatura del módulo con ventilador, la resistencia dominante, y la temperatura cuando el ventilador falla - con y sin tener en cuenta la radiación.',
+      en: 'The module temperature with the fan running, the dominant resistance, and the temperature when the fan fails - with and without accounting for radiation.',
     },
     steps: [
       {
@@ -97,8 +97,8 @@ export const thermalExercises: Exercise[] = [
       {
         title: { es: 'Combinar en paralelo', en: 'Combine in parallel' },
         text: {
-          es: 'La radiación mejora el resultado en **un grado**. Con convección forzada y aletas, la radiación es irrelevante — tal como anticipaba la regla de la sesión: por debajo de 100 °C y con convección forzada, ignórala.',
-          en: 'Radiation improves the result by **one degree**. With forced convection and fins, radiation is irrelevant — exactly as the session’s rule anticipated: below 100 °C with forced convection, ignore it.',
+          es: 'La radiación mejora el resultado en **un grado**. Con convección forzada y aletas, la radiación es irrelevante - tal como anticipaba la regla de la sesión: por debajo de 100 °C y con convección forzada, ignórala.',
+          en: 'Radiation improves the result by **one degree**. With forced convection and fins, radiation is irrelevant - exactly as the session’s rule anticipated: below 100 °C with forced convection, ignore it.',
         },
         tex: 'R_{\\mathrm{sup}} = \\left(\\frac{1}{0.3333}+\\frac{1}{4.98}\\right)^{-1} = 0.312\\ \\mathrm{K/W} \\ \\Rightarrow\\ T_{\\mathrm{mód}} = 40 + 50(0.379) = 59\\ ^\\circ\\mathrm{C}',
       },
@@ -111,7 +111,7 @@ export const thermalExercises: Exercise[] = [
         tex: 'R_{\\mathrm{conv}} = \\frac{1}{6 \\times 0.12} = 1.389 \\ \\Rightarrow\\ \\sum R = 1.456 \\ \\Rightarrow\\ T_{\\mathrm{mód}} = 40 + 72.8 = 113\\ ^\\circ\\mathrm{C}',
       },
       {
-        title: { es: 'Ahora sí, con radiación — e iterando', en: 'Now with radiation — and iterating' },
+        title: { es: 'Ahora sí, con radiación - e iterando', en: 'Now with radiation - and iterating' },
         text: {
           es: 'A 113 °C la radiación ya no es despreciable. Recalculamos $h_r$ con $T_s \\approx 370$ K: sube a 8.2 W/(m²·K), porque depende de $T^3$. El resultado final, tras una iteración, es **95 °C**: la radiación salva 18 grados. Aquí sí había que modelarla.',
           en: 'At 113 °C radiation is no longer negligible. Recompute $h_r$ at $T_s \\approx 370$ K: it rises to 8.2 W/(m²·K), because it goes as $T^3$. The final result, after one iteration, is **95 °C**: radiation saves 18 degrees. Here it did need modelling.',
@@ -234,14 +234,14 @@ export const thermalExercises: Exercise[] = [
         title: { es: 'Y la razón por la que el MEF sigue haciendo falta', en: 'And why FEM is still needed' },
         text: {
           es: 'El modelo concentrado da bien la **temperatura media**, pero no el gradiente, y el gradiente es lo que rompe la pieza. En el primer instante el flujo es $q^{\\prime\\prime} = h(800-60) = 296$ kW/m², lo que produce una diferencia centro-superficie de unos 33 K. Con $E\\alpha_T/(1-\\nu) = 3.43$ MPa/K para el acero, eso son **113 MPa** de esfuerzo de temple instantáneo. Para eso sí hace falta el modelo de campo, y el acoplamiento del que habla la [última sesión](/learn/thermal/thermal-structural-coupling).',
-          en: 'The lumped model gets the **mean temperature** right, but not the gradient — and the gradient is what cracks the part. At the first instant the flux is $q^{\\prime\\prime} = h(800-60) = 296$ kW/m², giving a centre-to-surface difference of about 33 K. With $E\\alpha_T/(1-\\nu) = 3.43$ MPa/K for steel, that is **113 MPa** of instantaneous quench stress. That is what the field model is for, and the coupling discussed in the [last session](/learn/thermal/thermal-structural-coupling).',
+          en: 'The lumped model gets the **mean temperature** right, but not the gradient - and the gradient is what cracks the part. At the first instant the flux is $q^{\\prime\\prime} = h(800-60) = 296$ kW/m², giving a centre-to-surface difference of about 33 K. With $E\\alpha_T/(1-\\nu) = 3.43$ MPa/K for steel, that is **113 MPa** of instantaneous quench stress. That is what the field model is for, and the coupling discussed in the [last session](/learn/thermal/thermal-structural-coupling).',
         },
         tex: '\\Delta T_{\\mathrm{centro-sup}} \\approx \\frac{q^{\\prime\\prime} L}{2k} = \\frac{296\\,000 \\times 0.010}{2 \\times 45} = 33\\ \\mathrm{K}',
       },
     ],
     answer: {
-      es: '$\\alpha = 1.19\\times10^{-5}$ m²/s, $L_c = 8.82$ mm, $\\mathrm{Bi} = 0.078 < 0.1$ (capacitancia concentrada aceptable para la media). $\\tau = 83$ s; alcanza 200 °C a los **138 s**; simular hasta $5\\tau = 416$ s. Con 5 elementos en el espesor ($\\delta = 4$ mm), $\\Delta t \\gtrsim 0.27$ s — se elige 1 s. El gradiente interno inicial de 33 K produce unos 113 MPa de esfuerzo de temple.',
-      en: '$\\alpha = 1.19\\times10^{-5}$ m²/s, $L_c = 8.82$ mm, $\\mathrm{Bi} = 0.078 < 0.1$ (lumped capacitance acceptable for the mean). $\\tau = 83$ s; it reaches 200 °C at **138 s**; simulate out to $5\\tau = 416$ s. With 5 elements through the thickness ($\\delta = 4$ mm), $\\Delta t \\gtrsim 0.27$ s — choose 1 s. The initial 33 K internal gradient produces about 113 MPa of quench stress.',
+      es: '$\\alpha = 1.19\\times10^{-5}$ m²/s, $L_c = 8.82$ mm, $\\mathrm{Bi} = 0.078 < 0.1$ (capacitancia concentrada aceptable para la media). $\\tau = 83$ s; alcanza 200 °C a los **138 s**; simular hasta $5\\tau = 416$ s. Con 5 elementos en el espesor ($\\delta = 4$ mm), $\\Delta t \\gtrsim 0.27$ s - se elige 1 s. El gradiente interno inicial de 33 K produce unos 113 MPa de esfuerzo de temple.',
+      en: '$\\alpha = 1.19\\times10^{-5}$ m²/s, $L_c = 8.82$ mm, $\\mathrm{Bi} = 0.078 < 0.1$ (lumped capacitance acceptable for the mean). $\\tau = 83$ s; it reaches 200 °C at **138 s**; simulate out to $5\\tau = 416$ s. With 5 elements through the thickness ($\\delta = 4$ mm), $\\Delta t \\gtrsim 0.27$ s - choose 1 s. The initial 33 K internal gradient produces about 113 MPa of quench stress.',
     },
     answerTex: '\\mathrm{Bi} = 0.078, \\quad \\tau = 83\\ \\mathrm{s}, \\quad t_{200^\\circ} = 138\\ \\mathrm{s}, \\quad \\Delta t \\ge 0.27\\ \\mathrm{s}',
   },
@@ -300,8 +300,8 @@ export const thermalExercises: Exercise[] = [
         en: 'The thermal penetration depth after a time $t$ is of order $\\sqrt{\\alpha t}$. Ask how far heat has penetrated in the first half second, and demand at least three elements inside that layer.',
       },
       {
-        es: 'Con la malla ya fijada, aplica $\\Delta t \\gtrsim 0.2\\,\\delta^2/\\alpha$. Verás que la malla fina te obliga a pasos muy pequeños — es el precio de resolver un choque.',
-        en: 'With the mesh fixed, apply $\\Delta t \\gtrsim 0.2\\,\\delta^2/\\alpha$. You will see the fine mesh forces very small steps — that is the price of resolving a shock.',
+        es: 'Con la malla ya fijada, aplica $\\Delta t \\gtrsim 0.2\\,\\delta^2/\\alpha$. Verás que la malla fina te obliga a pasos muy pequeños - es el precio de resolver un choque.',
+        en: 'With the mesh fixed, apply $\\Delta t \\gtrsim 0.2\\,\\delta^2/\\alpha$. You will see the fine mesh forces very small steps - that is the price of resolving a shock.',
       },
       {
         es: 'Aquí no hay convección en la cara exterior, así que no existe una $\\tau$ de capacitancia. El reloj del problema es el tiempo de difusión a través del espesor, $t \\sim t_w^2/\\alpha$; simula unas tres veces eso.',
@@ -364,8 +364,8 @@ export const thermalExercises: Exercise[] = [
       {
         title: { es: 'Dilatación libre', en: 'Free expansion' },
         text: {
-          es: 'Si la tubería no estuviera sujeta, se alargaría 23 mm. Ese es el movimiento que hay que acomodar de alguna forma: con una lira, un fuelle, o — si no se hace nada — con esfuerzo.',
-          en: 'Unrestrained, the pipe would lengthen by 23 mm. That is the movement that must be accommodated somehow: with an expansion loop, a bellows, or — if nothing is done — with stress.',
+          es: 'Si la tubería no estuviera sujeta, se alargaría 23 mm. Ese es el movimiento que hay que acomodar de alguna forma: con una lira, un fuelle, o - si no se hace nada - con esfuerzo.',
+          en: 'Unrestrained, the pipe would lengthen by 23 mm. That is the movement that must be accommodated somehow: with an expansion loop, a bellows, or - if nothing is done - with stress.',
         },
         tex: '\\delta_{\\mathrm{libre}} = \\alpha_T\\,\\Delta T\\,L = 12\\times10^{-6}(160)(12\\,000) = 23.0\\ \\mathrm{mm}',
       },
@@ -388,8 +388,8 @@ export const thermalExercises: Exercise[] = [
       {
         title: { es: 'La fuerza sobre los anclajes', en: 'The force on the anchors' },
         text: {
-          es: 'Aunque el acero limite el esfuerzo a 275 MPa, la fuerza que llega a cada anclaje es de 550 kN — el peso de 55 toneladas. Este es el número que de verdad arruina instalaciones: no se rompe la tubería, se arranca el anclaje del hormigón.',
-          en: 'Even with the steel capping the stress at 275 MPa, the force reaching each anchor is 550 kN — the weight of 55 tonnes. This is the number that actually wrecks installations: the pipe does not break, the anchor tears out of the concrete.',
+          es: 'Aunque el acero limite el esfuerzo a 275 MPa, la fuerza que llega a cada anclaje es de 550 kN - el peso de 55 toneladas. Este es el número que de verdad arruina instalaciones: no se rompe la tubería, se arranca el anclaje del hormigón.',
+          en: 'Even with the steel capping the stress at 275 MPa, the force reaching each anchor is 550 kN - the weight of 55 tonnes. This is the number that actually wrecks installations: the pipe does not break, the anchor tears out of the concrete.',
         },
         tex: 'F = \\sigma_y A = 275 \\times 2000 = 550\\,000\\ \\mathrm{N} = 550\\ \\mathrm{kN}',
       },
@@ -433,8 +433,8 @@ export const thermalExercises: Exercise[] = [
       },
     ],
     answer: {
-      es: 'Dilatación libre $\\delta = 23.0$ mm. Con anclajes rígidos, $\\sigma = -384$ MPa, por encima de los 275 MPa de límite elástico: **plastifica**, con 550 kN de fuerza sobre cada anclaje. Con anclajes reales de 50 kN/mm, $F = 329$ kN y $\\sigma = 165$ MPa, dentro del régimen elástico — un 57 % menos que el modelo empotrado.',
-      en: 'Free expansion $\\delta = 23.0$ mm. With rigid anchors, $\\sigma = -384$ MPa, above the 275 MPa yield: **it yields**, with 550 kN on each anchor. With real 50 kN/mm anchors, $F = 329$ kN and $\\sigma = 165$ MPa, safely elastic — 57 % below the fully fixed model.',
+      es: 'Dilatación libre $\\delta = 23.0$ mm. Con anclajes rígidos, $\\sigma = -384$ MPa, por encima de los 275 MPa de límite elástico: **plastifica**, con 550 kN de fuerza sobre cada anclaje. Con anclajes reales de 50 kN/mm, $F = 329$ kN y $\\sigma = 165$ MPa, dentro del régimen elástico - un 57 % menos que el modelo empotrado.',
+      en: 'Free expansion $\\delta = 23.0$ mm. With rigid anchors, $\\sigma = -384$ MPa, above the 275 MPa yield: **it yields**, with 550 kN on each anchor. With real 50 kN/mm anchors, $F = 329$ kN and $\\sigma = 165$ MPa, safely elastic - 57 % below the fully fixed model.',
     },
     answerTex: '\\sigma_{\\mathrm{r\\acute{\\imath}gido}} = -384\\ \\mathrm{MPa}, \\qquad \\sigma_{\\mathrm{real}} = -165\\ \\mathrm{MPa}',
   },

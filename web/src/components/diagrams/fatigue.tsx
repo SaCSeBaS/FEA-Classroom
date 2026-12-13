@@ -54,7 +54,7 @@ function SnCurve() {
       )}
     >
       <Label x={202} y={13} className={C.solid} size={11} bold>
-        {d('Curva S-N (Wöhler) — ejes logarítmicos', 'S-N (Wöhler) curve — logarithmic axes')}
+        {d('Curva S-N (Wöhler) - ejes logarítmicos', 'S-N (Wöhler) curve - logarithmic axes')}
       </Label>
 
       <LogGrid x={ox} y={oy - h} w={w} h={h} cols={5} rows={5} />
@@ -113,7 +113,7 @@ function SnCurve() {
         strokeDasharray="7 4"
       />
       <Label x={X(7.0)} y={Y(Math.log10(108)) + 12} className={C.warm} size={9} anchor="end" bold>
-        {d('aluminio — sin rodilla', 'aluminium — no knee')}
+        {d('aluminio - sin rodilla', 'aluminium - no knee')}
       </Label>
 
       {/* Regimes. */}
@@ -204,7 +204,7 @@ function StrainLife() {
         εa
       </Label>
 
-      {/* Plastic branch — steep. */}
+      {/* Plastic branch - steep. */}
       <path
         d={plot((l) => [X(l), Y(logPl(l))], 1, 7, 40)}
         className={C.load}
@@ -213,7 +213,7 @@ function StrainLife() {
         strokeWidth={1.6}
         strokeDasharray="6 3"
       />
-      {/* Elastic branch — nearly flat. */}
+      {/* Elastic branch - nearly flat. */}
       <path
         d={plot((l) => [X(l), Y(logEl(l))], 1, 7, 40)}
         className={C.fixed}
@@ -222,7 +222,7 @@ function StrainLife() {
         strokeWidth={1.6}
         strokeDasharray="6 3"
       />
-      {/* Total — what you actually use. */}
+      {/* Total - what you actually use. */}
       <path
         d={plot((l) => [X(l), Y(logTot(l))], 1, 7, 90)}
         className={C.accent}
@@ -426,7 +426,7 @@ function MeanStressDiagram() {
       )}
     >
       <Label x={202} y={13} className={C.solid} size={11} bold>
-        {d('Diagrama de Haigh — efecto del esfuerzo medio', 'Haigh diagram — the mean stress effect')}
+        {d('Diagrama de Haigh - efecto del esfuerzo medio', 'Haigh diagram - the mean stress effect')}
       </Label>
 
       <Arrow x1={ox} y1={oy} x2={ox + w + 18} y2={oy} className={C.muted} width={1.2} head={6} />
@@ -549,9 +549,9 @@ function CrackModes() {
   const centres = [70, 202, 334]
 
   const modes = [
-    { es: 'Modo I — apertura', en: 'Mode I — opening' },
-    { es: 'Modo II — cizalladura', en: 'Mode II — in-plane shear' },
-    { es: 'Modo III — desgarro', en: 'Mode III — tearing' },
+    { es: 'Modo I - apertura', en: 'Mode I - opening' },
+    { es: 'Modo II - cizalladura', en: 'Mode II - in-plane shear' },
+    { es: 'Modo III - desgarro', en: 'Mode III - tearing' },
   ]
 
   return (

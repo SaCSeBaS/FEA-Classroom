@@ -39,8 +39,8 @@ export const fluid: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Ese cambio de punto de vista — de seguir a una partícula (*lagrangiano*) a mirar un volumen fijo (*euleriano*) — es el origen de todo lo que sigue, incluida la dificultad.',
-            en: 'That change of viewpoint — from following a particle (*Lagrangian*) to watching a fixed volume (*Eulerian*) — is the origin of everything that follows, difficulty included.',
+            es: 'Ese cambio de punto de vista - de seguir a una partícula (*lagrangiano*) a mirar un volumen fijo (*euleriano*) - es el origen de todo lo que sigue, incluida la dificultad.',
+            en: 'That change of viewpoint - from following a particle (*Lagrangian*) to watching a fixed volume (*Eulerian*) - is the origin of everything that follows, difficulty included.',
           },
         },
         {
@@ -79,8 +79,8 @@ export const fluid: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Si la densidad es constante — líquidos, y gases por debajo de $\\mathrm{Ma} \\approx 0.3$ — la ecuación colapsa a una restricción puramente cinemática sobre el campo de velocidad:',
-            en: 'If density is constant — liquids, and gases below $\\mathrm{Ma} \\approx 0.3$ — the equation collapses to a purely kinematic constraint on the velocity field:',
+            es: 'Si la densidad es constante - líquidos, y gases por debajo de $\\mathrm{Ma} \\approx 0.3$ - la ecuación colapsa a una restricción puramente cinemática sobre el campo de velocidad:',
+            en: 'If density is constant - liquids, and gases below $\\mathrm{Ma} \\approx 0.3$ - the equation collapses to a purely kinematic constraint on the velocity field:',
           },
         },
         {
@@ -90,8 +90,8 @@ export const fluid: Module = {
           tex: '\\nabla \\cdot \\vec{u} = 0',
           tags: ['cfd', 'conservation', 'incompressible'],
           caption: {
-            es: 'El campo de velocidad es solenoidal: ningún punto es fuente ni sumidero. Esta inocente ecuación es la que obliga a los algoritmos tipo SIMPLE o PISO, porque la presión ya no tiene ecuación propia — aparece sólo como el multiplicador que **impone** esta restricción.',
-            en: 'The velocity field is solenoidal: no point is a source or a sink. This innocent equation is what forces SIMPLE- or PISO-type algorithms, because pressure no longer has an equation of its own — it appears only as the multiplier that **enforces** this constraint.',
+            es: 'El campo de velocidad es solenoidal: ningún punto es fuente ni sumidero. Esta inocente ecuación es la que obliga a los algoritmos tipo SIMPLE o PISO, porque la presión ya no tiene ecuación propia - aparece sólo como el multiplicador que **impone** esta restricción.',
+            en: 'The velocity field is solenoidal: no point is a source or a sink. This innocent equation is what forces SIMPLE- or PISO-type algorithms, because pressure no longer has an equation of its own - it appears only as the multiplier that **enforces** this constraint.',
           },
         },
         {
@@ -160,27 +160,27 @@ export const fluid: Module = {
           ],
           rows: [
             [
-              { es: '$\\rho\\,\\partial\\vec{u}/\\partial t$ — **transitorio**', en: '$\\rho\\,\\partial\\vec{u}/\\partial t$ — **transient**' },
+              { es: '$\\rho\\,\\partial\\vec{u}/\\partial t$ - **transitorio**', en: '$\\rho\\,\\partial\\vec{u}/\\partial t$ - **transient**' },
               { es: 'Inercia por variación temporal en el punto', en: 'Inertia from temporal variation at the point' },
               { es: 'Arranques, pulsaciones, desprendimiento de vórtices', en: 'Start-ups, pulsations, vortex shedding' },
             ],
             [
-              { es: '$\\rho\\,(\\vec{u}\\cdot\\nabla)\\vec{u}$ — **convectivo**', en: '$\\rho\\,(\\vec{u}\\cdot\\nabla)\\vec{u}$ — **convective**' },
+              { es: '$\\rho\\,(\\vec{u}\\cdot\\nabla)\\vec{u}$ - **convectivo**', en: '$\\rho\\,(\\vec{u}\\cdot\\nabla)\\vec{u}$ - **convective**' },
               { es: 'Inercia por transporte: el fluido se lleva su propia cantidad de movimiento', en: 'Transport inertia: the fluid carries its own momentum along' },
               { es: 'Siempre que $\\mathrm{Re}$ es alto. **Es el término no lineal**', en: 'Whenever $\\mathrm{Re}$ is high. **This is the nonlinear term**' },
             ],
             [
-              { es: '$-\\nabla p$ — **presión**', en: '$-\\nabla p$ — **pressure**' },
+              { es: '$-\\nabla p$ - **presión**', en: '$-\\nabla p$ - **pressure**' },
               { es: 'Fuerza normal por unidad de volumen', en: 'Normal force per unit volume' },
               { es: 'Siempre; es el motor de casi todo flujo interno', en: 'Always; it drives nearly every internal flow' },
             ],
             [
-              { es: '$\\mu \\nabla^{2}\\vec{u}$ — **viscoso**', en: '$\\mu \\nabla^{2}\\vec{u}$ — **viscous**' },
+              { es: '$\\mu \\nabla^{2}\\vec{u}$ - **viscoso**', en: '$\\mu \\nabla^{2}\\vec{u}$ - **viscous**' },
               { es: 'Difusión de cantidad de movimiento por rozamiento interno', en: 'Momentum diffusion by internal friction' },
               { es: 'Cerca de las paredes y a $\\mathrm{Re}$ bajo (lubricación, microfluídica)', en: 'Near walls and at low $\\mathrm{Re}$ (lubrication, microfluidics)' },
             ],
             [
-              { es: '$\\rho\\,\\vec{g}$ — **fuerza másica**', en: '$\\rho\\,\\vec{g}$ — **body force**' },
+              { es: '$\\rho\\,\\vec{g}$ - **fuerza másica**', en: '$\\rho\\,\\vec{g}$ - **body force**' },
               { es: 'Peso, flotación, fuerzas centrífugas en marco rotante', en: 'Weight, buoyancy, centrifugal forces in a rotating frame' },
               { es: 'Convección natural, superficie libre, separadores', en: 'Natural convection, free surfaces, separators' },
             ],
@@ -191,15 +191,15 @@ export const fluid: Module = {
           tone: 'key',
           title: { es: 'Aquí está toda la dificultad del CFD', en: 'All of CFD’s difficulty is right here' },
           text: {
-            es: 'El término convectivo contiene la incógnita **multiplicada por su propia derivada**: $u\\,\\partial u/\\partial x$. Es cuadrático en $\\vec{u}$, y por tanto **no lineal**. Esa única palabra tiene tres consecuencias que vas a pagar en cada simulación: no hay superposición (no puedes sumar casos de carga como en el [Módulo 6](/learn/statics)), el sistema discreto hay que resolverlo **iterando**, y para $\\mathrm{Re}$ grande la solución deja de ser estable y única — eso se llama turbulencia.',
-            en: 'The convective term contains the unknown **multiplied by its own derivative**: $u\\,\\partial u/\\partial x$. It is quadratic in $\\vec{u}$, hence **nonlinear**. That single word has three consequences you will pay for in every simulation: no superposition (you cannot add load cases the way you do in [Module 6](/learn/statics)), the discrete system must be solved by **iteration**, and at large $\\mathrm{Re}$ the solution stops being stable and unique — that is turbulence.',
+            es: 'El término convectivo contiene la incógnita **multiplicada por su propia derivada**: $u\\,\\partial u/\\partial x$. Es cuadrático en $\\vec{u}$, y por tanto **no lineal**. Esa única palabra tiene tres consecuencias que vas a pagar en cada simulación: no hay superposición (no puedes sumar casos de carga como en el [Módulo 6](/learn/statics)), el sistema discreto hay que resolverlo **iterando**, y para $\\mathrm{Re}$ grande la solución deja de ser estable y única - eso se llama turbulencia.',
+            en: 'The convective term contains the unknown **multiplied by its own derivative**: $u\\,\\partial u/\\partial x$. It is quadratic in $\\vec{u}$, hence **nonlinear**. That single word has three consequences you will pay for in every simulation: no superposition (you cannot add load cases the way you do in [Module 6](/learn/statics)), the discrete system must be solved by **iteration**, and at large $\\mathrm{Re}$ the solution stops being stable and unique - that is turbulence.',
           },
         },
         {
           kind: 'p',
           text: {
-            es: 'Compáralo con el análisis estático lineal: allí $[K]\\{u\\}=\\{F\\}$ se resuelve **una vez**. Aquí la matriz depende de la solución, así que hay que construirla, resolver, actualizar y repetir, igual que en el [Módulo 8](/learn/nonlinear) — pero con miles de iteraciones en lugar de decenas.',
-            en: 'Compare that with linear statics: there, $[K]\\{u\\}=\\{F\\}$ is solved **once**. Here the matrix depends on the solution, so you build it, solve, update and repeat — just as in [Module 8](/learn/nonlinear), but with thousands of iterations instead of tens.',
+            es: 'Compáralo con el análisis estático lineal: allí $[K]\\{u\\}=\\{F\\}$ se resuelve **una vez**. Aquí la matriz depende de la solución, así que hay que construirla, resolver, actualizar y repetir, igual que en el [Módulo 8](/learn/nonlinear) - pero con miles de iteraciones en lugar de decenas.',
+            en: 'Compare that with linear statics: there, $[K]\\{u\\}=\\{F\\}$ is solved **once**. Here the matrix depends on the solution, so you build it, solve, update and repeat - just as in [Module 8](/learn/nonlinear), but with thousands of iterations instead of tens.',
           },
         },
 
@@ -253,8 +253,8 @@ export const fluid: Module = {
           tex: '\\mathrm{Re} = \\frac{\\rho\\,U\\,L}{\\mu} = \\frac{U\\,L}{\\nu} = \\frac{\\text{fuerzas de inercia}}{\\text{fuerzas viscosas}}',
           tags: ['cfd', 'dimensionless', 'turbulence'],
           caption: {
-            es: 'Adimensional. $L$ es la **longitud característica** que corresponda al problema: el diámetro en una tubería, la cuerda en un perfil, la distancia al borde de ataque en una placa plana. Cambiar de $L$ cambia el valor y el criterio de transición — conviene decir siempre cuál usaste.',
-            en: 'Dimensionless. $L$ is whichever **characteristic length** the problem calls for: diameter in a pipe, chord on an aerofoil, distance from the leading edge on a flat plate. Changing $L$ changes both the value and the transition criterion — always state which one you used.',
+            es: 'Adimensional. $L$ es la **longitud característica** que corresponda al problema: el diámetro en una tubería, la cuerda en un perfil, la distancia al borde de ataque en una placa plana. Cambiar de $L$ cambia el valor y el criterio de transición - conviene decir siempre cuál usaste.',
+            en: 'Dimensionless. $L$ is whichever **characteristic length** the problem calls for: diameter in a pipe, chord on an aerofoil, distance from the leading edge on a flat plate. Changing $L$ changes both the value and the transition criterion - always state which one you used.',
           },
           vars: [
             { sym: 'U', desc: { es: 'Velocidad característica del flujo', en: 'Characteristic flow velocity' }, unit: '\\mathrm{m/s}' },
@@ -313,8 +313,8 @@ export const fluid: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Nadie ha demostrado todavía que las ecuaciones de Navier-Stokes en 3D tengan solución suave para todo tiempo — es uno de los problemas del milenio, con un millón de dólares esperando. Mientras tanto, nosotros las resolvemos numéricamente todos los días. Cómo se discretizan es lo que viene en la [siguiente sesión](/learn/fluid/fvm-vs-fem).',
-            en: 'Nobody has yet proved that the 3-D Navier–Stokes equations admit a smooth solution for all time — it is one of the Millennium Prize problems, with a million dollars waiting. Meanwhile we solve them numerically every day. How they get discretised is the [next session](/learn/fluid/fvm-vs-fem).',
+            es: 'Nadie ha demostrado todavía que las ecuaciones de Navier-Stokes en 3D tengan solución suave para todo tiempo - es uno de los problemas del milenio, con un millón de dólares esperando. Mientras tanto, nosotros las resolvemos numéricamente todos los días. Cómo se discretizan es lo que viene en la [siguiente sesión](/learn/fluid/fvm-vs-fem).',
+            en: 'Nobody has yet proved that the 3-D Navier–Stokes equations admit a smooth solution for all time - it is one of the Millennium Prize problems, with a million dollars waiting. Meanwhile we solve them numerically every day. How they get discretised is the [next session](/learn/fluid/fvm-vs-fem).',
           },
         },
       ],
@@ -327,7 +327,7 @@ export const fluid: Module = {
       title: { es: 'Volúmenes finitos contra elementos finitos', en: 'Finite volumes versus finite elements' },
       summary: {
         es: 'Por qué el CFD comercial se construyó sobre volúmenes finitos y la mecánica de sólidos sobre elementos finitos. No es historia: es conservación local.',
-        en: 'Why commercial CFD was built on finite volumes and solid mechanics on finite elements. It is not history — it is local conservation.',
+        en: 'Why commercial CFD was built on finite volumes and solid mechanics on finite elements. It is not history - it is local conservation.',
       },
       objectives: [
         { es: 'Explicar qué conserva exactamente el método de volúmenes finitos.', en: 'Explain what the finite volume method conserves exactly.' },
@@ -342,7 +342,7 @@ export const fluid: Module = {
           kind: 'p',
           text: {
             es: 'Los dos métodos parten del mismo problema y acaban en un sistema algebraico. La diferencia está en **qué se impone exactamente y qué sólo en promedio**, y en un flujo esa diferencia tiene consecuencias físicas inmediatas.',
-            en: 'Both methods start from the same problem and end in an algebraic system. The difference is **what gets enforced exactly and what only on average** — and in a flow that difference has immediate physical consequences.',
+            en: 'Both methods start from the same problem and end in an algebraic system. The difference is **what gets enforced exactly and what only on average** - and in a flow that difference has immediate physical consequences.',
           },
         },
         {
@@ -398,7 +398,7 @@ export const fluid: Module = {
           },
           vars: [
             { sym: 'F_f', desc: { es: 'Flujo másico a través de la cara $f$', en: 'Mass flux through face $f$' }, unit: '\\mathrm{kg/s}' },
-            { sym: '\\phi_f', desc: { es: 'Valor de $\\phi$ interpolado en la cara — **aquí está el esquema**', en: 'Value of $\\phi$ interpolated at the face — **this is where the scheme lives**' }, unit: '-' },
+            { sym: '\\phi_f', desc: { es: 'Valor de $\\phi$ interpolado en la cara - **aquí está el esquema**', en: 'Value of $\\phi$ interpolated at the face - **this is where the scheme lives**' }, unit: '-' },
             { sym: 'd_{PN}', desc: { es: 'Distancia entre centroides vecinos', en: 'Distance between neighbouring centroids' }, unit: '\\mathrm{m}' },
           ],
         },
@@ -408,7 +408,7 @@ export const fluid: Module = {
           title: { es: 'Por qué esto importa en un fluido', en: 'Why this matters in a fluid' },
           text: {
             es: 'Como el flujo de cara es idéntico para las dos celdas vecinas, al sumar el balance de **todas** las celdas los términos internos se cancelan y queda exactamente el balance global: lo que entra por la entrada sale por la salida, hasta el último dígito, con malla gruesa o fina. En un problema donde el caudal, el empuje o la potencia térmica son el resultado, esa garantía no es un detalle: es el motivo por el que el CFD industrial se construyó sobre MVF.',
-            en: 'Because the face flux is identical for the two neighbouring cells, summing the balance over **all** cells cancels the interior terms and leaves exactly the global balance: what enters the inlet leaves the outlet, to the last digit, on a coarse mesh or a fine one. In a problem whose answer *is* the flow rate, the thrust or the heat duty, that guarantee is not a detail — it is why industrial CFD was built on FVM.',
+            en: 'Because the face flux is identical for the two neighbouring cells, summing the balance over **all** cells cancels the interior terms and leaves exactly the global balance: what enters the inlet leaves the outlet, to the last digit, on a coarse mesh or a fine one. In a problem whose answer *is* the flow rate, the thrust or the heat duty, that guarantee is not a detail - it is why industrial CFD was built on FVM.',
           },
         },
         {
@@ -479,8 +479,8 @@ export const fluid: Module = {
               en: '**Central differencing (CDS).** $\\phi_f$ is the average of the two neighbours. Second order, exact for pure diffusion, but **unstable** when convection dominates: it produces unphysical wiggles (negative velocities, temperatures below the domain minimum).',
             },
             {
-              es: '**Upwind de primer orden (UDS).** $\\phi_f$ se toma de la celda situada **aguas arriba**. Incondicionalmente estable, siempre acotado, y por eso el valor por defecto de arranque. Precio: introduce **difusión numérica** — un término de difusión artificial que alisa gradientes reales y puede borrar una estela entera.',
-              en: '**First-order upwind (UDS).** $\\phi_f$ is taken from the **upstream** cell. Unconditionally stable, always bounded, which is why it is the default for start-up. Price: it introduces **numerical diffusion** — an artificial diffusion term that smears real gradients and can erase an entire wake.',
+              es: '**Upwind de primer orden (UDS).** $\\phi_f$ se toma de la celda situada **aguas arriba**. Incondicionalmente estable, siempre acotado, y por eso el valor por defecto de arranque. Precio: introduce **difusión numérica** - un término de difusión artificial que alisa gradientes reales y puede borrar una estela entera.',
+              en: '**First-order upwind (UDS).** $\\phi_f$ is taken from the **upstream** cell. Unconditionally stable, always bounded, which is why it is the default for start-up. Price: it introduces **numerical diffusion** - an artificial diffusion term that smears real gradients and can erase an entire wake.',
             },
             {
               es: '**Upwind de segundo orden / QUICK / limitadores.** Usan dos celdas aguas arriba, o una mezcla limitada de centrado y upwind. Es el **estándar de calidad**: con lo que debes presentar tus resultados finales.',
@@ -593,7 +593,7 @@ export const fluid: Module = {
           kind: 'p',
           text: {
             es: 'Las métricas del [Módulo 5](/learn/meshing) siguen valiendo, pero el MVF añade dos que en estructuras ni se miran, y que son las que de verdad rompen un caso de CFD:',
-            en: 'The metrics from [Module 5](/learn/meshing) still apply, but FVM adds two that nobody looks at in structures — and they are the ones that actually break a CFD case:',
+            en: 'The metrics from [Module 5](/learn/meshing) still apply, but FVM adds two that nobody looks at in structures - and they are the ones that actually break a CFD case:',
           },
         },
         {
@@ -626,8 +626,8 @@ export const fluid: Module = {
             ],
           ],
           caption: {
-            es: 'Fíjate en la relación de aspecto: en un análisis estructural, 1000 sería un elemento inaceptable. En CFD es exactamente lo que quieres junto a la pared, porque el gradiente es enorme en la dirección normal y prácticamente nulo en la tangencial. La métrica no es mala — el criterio depende de la física.',
-            en: 'Note the aspect ratio: in a structural analysis, 1000 would be an unacceptable element. In CFD it is exactly what you want at the wall, because the gradient is enormous normal to it and nearly zero along it. The metric is not wrong — the criterion depends on the physics.',
+            es: 'Fíjate en la relación de aspecto: en un análisis estructural, 1000 sería un elemento inaceptable. En CFD es exactamente lo que quieres junto a la pared, porque el gradiente es enorme en la dirección normal y prácticamente nulo en la tangencial. La métrica no es mala - el criterio depende de la física.',
+            en: 'Note the aspect ratio: in a structural analysis, 1000 would be an unacceptable element. In CFD it is exactly what you want at the wall, because the gradient is enormous normal to it and nearly zero along it. The metric is not wrong - the criterion depends on the physics.',
           },
         },
         {
@@ -635,8 +635,8 @@ export const fluid: Module = {
           tone: 'warning',
           title: { es: 'La peor celda manda', en: 'The worst cell rules' },
           text: {
-            es: 'En CFD basta **una** celda con asimetría de 0.99 — típicamente en una esquina de la capa de inflación o donde dos superficies se cortan en ángulo agudo — para que un caso entero diverja sin un mensaje de error útil. El promedio de calidad de la malla no te sirve de nada: mira siempre el **máximo** y localiza dónde está.',
-            en: 'In CFD a **single** cell with 0.99 skewness — typically in a corner of the inflation layer, or where two surfaces meet at an acute angle — is enough to diverge an entire case with no useful error message. The mesh’s average quality tells you nothing: always look at the **maximum** and find out where it is.',
+            es: 'En CFD basta **una** celda con asimetría de 0.99 - típicamente en una esquina de la capa de inflación o donde dos superficies se cortan en ángulo agudo - para que un caso entero diverja sin un mensaje de error útil. El promedio de calidad de la malla no te sirve de nada: mira siempre el **máximo** y localiza dónde está.',
+            en: 'In CFD a **single** cell with 0.99 skewness - typically in a corner of the inflation layer, or where two surfaces meet at an acute angle - is enough to diverge an entire case with no useful error message. The mesh’s average quality tells you nothing: always look at the **maximum** and find out where it is.',
           },
         },
       ],
@@ -702,7 +702,7 @@ export const fluid: Module = {
         {
           kind: 'p',
           text: {
-            es: 'Pon números: el aire alrededor de un automóvil tiene $\\mathrm{Re} \\approx 5\\times10^{6}$. Eso da $N \\sim (5\\times10^{6})^{9/4} \\approx 10^{15}$ celdas. No hay — ni habrá en décadas — una máquina que guarde eso. La DNS es una herramienta de investigación sobre geometrías elementales a $\\mathrm{Re}$ modesto; no es una opción de ingeniería.',
+            es: 'Pon números: el aire alrededor de un automóvil tiene $\\mathrm{Re} \\approx 5\\times10^{6}$. Eso da $N \\sim (5\\times10^{6})^{9/4} \\approx 10^{15}$ celdas. No hay - ni habrá en décadas - una máquina que guarde eso. La DNS es una herramienta de investigación sobre geometrías elementales a $\\mathrm{Re}$ modesto; no es una opción de ingeniería.',
             en: 'Put numbers on it: air around a car is at $\\mathrm{Re} \\approx 5\\times10^{6}$. That gives $N \\sim (5\\times10^{6})^{9/4} \\approx 10^{15}$ cells. No machine stores that, and none will for decades. DNS is a research tool for elementary geometries at modest $\\mathrm{Re}$; it is not an engineering option.',
           },
         },
@@ -723,7 +723,7 @@ export const fluid: Module = {
           tags: ['cfd', 'turbulence', 'rans'],
           caption: {
             es: 'La media de la fluctuación es cero por definición. Lo que **no** es cero es la media de un producto de fluctuaciones, y ahí empieza el problema.',
-            en: 'The mean of the fluctuation is zero by definition. What is **not** zero is the mean of a product of fluctuations — and that is where the trouble starts.',
+            en: 'The mean of the fluctuation is zero by definition. What is **not** zero is the mean of a product of fluctuations - and that is where the trouble starts.',
           },
           vars: [
             { sym: '\\overline{u_i}', desc: { es: 'Velocidad media (lo que calcula RANS)', en: 'Mean velocity (what RANS computes)' }, unit: '\\mathrm{m/s}' },
@@ -774,8 +774,8 @@ export const fluid: Module = {
           tex: '-\\rho\\,\\overline{u_i\'u_j\'} = \\mu_t \\left( \\pd{\\overline{u_i}}{x_j} + \\pd{\\overline{u_j}}{x_i} \\right) - \\frac{2}{3}\\rho k\\,\\delta_{ij}',
           tags: ['cfd', 'turbulence', 'closure'],
           caption: {
-            es: 'Reduce 6 incógnitas a 1: la viscosidad turbulenta $\\mu_t$. El precio es una hipótesis fuerte — que los esfuerzos de Reynolds están alineados con el gradiente de velocidad media — que falla en flujos con curvatura, rotación o chorros en impacto.',
-            en: 'It reduces 6 unknowns to 1: the eddy viscosity $\\mu_t$. The price is a strong assumption — that the Reynolds stresses align with the mean velocity gradient — which fails in flows with curvature, rotation or impinging jets.',
+            es: 'Reduce 6 incógnitas a 1: la viscosidad turbulenta $\\mu_t$. El precio es una hipótesis fuerte - que los esfuerzos de Reynolds están alineados con el gradiente de velocidad media - que falla en flujos con curvatura, rotación o chorros en impacto.',
+            en: 'It reduces 6 unknowns to 1: the eddy viscosity $\\mu_t$. The price is a strong assumption - that the Reynolds stresses align with the mean velocity gradient - which fails in flows with curvature, rotation or impinging jets.',
           },
           vars: [
             { sym: '\\mu_t', desc: { es: 'Viscosidad turbulenta: **no es una propiedad del fluido**, es una propiedad del flujo', en: 'Eddy viscosity: **not a fluid property**, a property of the flow' }, unit: '\\mathrm{Pa\\,s}' },
@@ -858,7 +858,7 @@ export const fluid: Module = {
           title: { es: 'k-ε y separación', en: 'k-ε and separation' },
           text: {
             es: 'El fallo clásico de $k$-$\\varepsilon$: sobreestima $\\mu_t$ bajo gradiente de presión adverso, lo que mantiene la capa límite adherida más de lo debido. El resultado práctico es una resistencia aerodinámica baja, una zona de recirculación pequeña y una pérdida de carga optimista. Si tu problema trata sobre **dónde se separa el flujo**, $k$-$\\varepsilon$ no es una elección conservadora: es una elección equivocada.',
-            en: 'The classic $k$-$\\varepsilon$ failure: it overestimates $\\mu_t$ under an adverse pressure gradient, keeping the boundary layer attached longer than it should. The practical outcome is low drag, a short recirculation zone and an optimistic pressure drop. If your problem is about **where the flow separates**, $k$-$\\varepsilon$ is not a conservative choice — it is the wrong one.',
+            en: 'The classic $k$-$\\varepsilon$ failure: it overestimates $\\mu_t$ under an adverse pressure gradient, keeping the boundary layer attached longer than it should. The practical outcome is low drag, a short recirculation zone and an optimistic pressure drop. If your problem is about **where the flow separates**, $k$-$\\varepsilon$ is not a conservative choice - it is the wrong one.',
           },
         },
 
@@ -866,8 +866,8 @@ export const fluid: Module = {
         {
           kind: 'p',
           text: {
-            es: 'RANS da el campo **medio**. Si tu pregunta se refiere al campo medio — fuerza, caudal, temperatura media de salida — RANS suele bastar. Si tu pregunta involucra las fluctuaciones, RANS no puede responderla por principio, no por falta de malla.',
-            en: 'RANS gives the **mean** field. If your question concerns the mean field — force, flow rate, mean outlet temperature — RANS is usually enough. If your question involves the fluctuations, RANS cannot answer it in principle, not for want of mesh.',
+            es: 'RANS da el campo **medio**. Si tu pregunta se refiere al campo medio - fuerza, caudal, temperatura media de salida - RANS suele bastar. Si tu pregunta involucra las fluctuaciones, RANS no puede responderla por principio, no por falta de malla.',
+            en: 'RANS gives the **mean** field. If your question concerns the mean field - force, flow rate, mean outlet temperature - RANS is usually enough. If your question involves the fluctuations, RANS cannot answer it in principle, not for want of mesh.',
           },
         },
         {
@@ -894,8 +894,8 @@ export const fluid: Module = {
         {
           kind: 'p',
           text: {
-            es: 'La respuesta es **LES**: filtrar espacialmente en lugar de promediar temporalmente, resolver los remolinos mayores que el tamaño de celda y modelar sólo los menores — que son más isótropos y universales, y por tanto mucho más fáciles de modelar bien. El costo típico es de 10 a 100 veces el de un RANS equivalente, porque LES es **inherentemente transitorio y tridimensional**: no existe un LES 2D ni un LES estacionario.',
-            en: 'The answer is **LES**: filter in space instead of averaging in time, resolve the eddies larger than the cell and model only the smaller ones — which are more isotropic and universal, and therefore far easier to model well. Typical cost is 10 to 100 times an equivalent RANS, because LES is **inherently unsteady and three-dimensional**: there is no 2-D LES and no steady LES.',
+            es: 'La respuesta es **LES**: filtrar espacialmente en lugar de promediar temporalmente, resolver los remolinos mayores que el tamaño de celda y modelar sólo los menores - que son más isótropos y universales, y por tanto mucho más fáciles de modelar bien. El costo típico es de 10 a 100 veces el de un RANS equivalente, porque LES es **inherentemente transitorio y tridimensional**: no existe un LES 2D ni un LES estacionario.',
+            en: 'The answer is **LES**: filter in space instead of averaging in time, resolve the eddies larger than the cell and model only the smaller ones - which are more isotropic and universal, and therefore far easier to model well. Typical cost is 10 to 100 times an equivalent RANS, because LES is **inherently unsteady and three-dimensional**: there is no 2-D LES and no steady LES.',
           },
         },
         {
@@ -903,8 +903,8 @@ export const fluid: Module = {
           tone: 'tip',
           title: { es: 'El término medio: DES / SBES', en: 'The middle ground: DES / SBES' },
           text: {
-            es: 'Los modelos híbridos resuelven RANS en la capa límite — donde LES sería ruinoso — y conmutan a LES en las regiones separadas, donde está la física interesante. DES, DDES, SBES: para aerodinámica de vehículos y estelas de obstáculos es hoy la relación calidad/precio más razonable. Exigen, eso sí, malla fina **y** paso de tiempo controlado por el número de Courant.',
-            en: 'Hybrid models run RANS in the boundary layer — where LES would be ruinous — and switch to LES in the separated regions, where the interesting physics is. DES, DDES, SBES: for vehicle aerodynamics and bluff-body wakes this is today the best value for money. They do demand a fine mesh **and** a Courant-controlled time step.',
+            es: 'Los modelos híbridos resuelven RANS en la capa límite - donde LES sería ruinoso - y conmutan a LES en las regiones separadas, donde está la física interesante. DES, DDES, SBES: para aerodinámica de vehículos y estelas de obstáculos es hoy la relación calidad/precio más razonable. Exigen, eso sí, malla fina **y** paso de tiempo controlado por el número de Courant.',
+            en: 'Hybrid models run RANS in the boundary layer - where LES would be ruinous - and switch to LES in the separated regions, where the interesting physics is. DES, DDES, SBES: for vehicle aerodynamics and bluff-body wakes this is today the best value for money. They do demand a fine mesh **and** a Courant-controlled time step.',
           },
         },
         {
@@ -995,7 +995,7 @@ export const fluid: Module = {
           title: { es: 'Centroide, no altura de celda', en: 'Centroid, not cell height' },
           text: {
             es: 'En un solver de volúmenes finitos centrado en celda, $y$ es la distancia de la pared al **centroide** de la primera celda, es decir **la mitad de su altura**. Si apuntas a $y^+ = 1$ y calculas $y = 15\\ \\mu$m, la primera celda debe tener $30\\ \\mu$m de alto. Confundir ambas cosas es el error de factor 2 más repetido del CFD.',
-            en: 'In a cell-centred finite volume solver, $y$ is the distance from the wall to the first cell **centroid** — that is, **half its height**. If you target $y^+ = 1$ and compute $y = 15\\ \\mu$m, the first cell must be $30\\ \\mu$m tall. Confusing the two is the most repeated factor-of-two error in CFD.',
+            en: 'In a cell-centred finite volume solver, $y$ is the distance from the wall to the first cell **centroid** - that is, **half its height**. If you target $y^+ = 1$ and compute $y = 15\\ \\mu$m, the first cell must be $30\\ \\mu$m tall. Confusing the two is the most repeated factor-of-two error in CFD.',
           },
         },
 
@@ -1102,8 +1102,8 @@ export const fluid: Module = {
           tone: 'key',
           title: { es: 'La regla que no se negocia', en: 'The rule you do not negotiate' },
           text: {
-            es: '**Nunca dejes el primer nodo entre $y^+ = 5$ y $y^+ = 30$.** Allí no vale la relación lineal ni la logarítmica: el solver aplicará una u otra y ambas estarán equivocadas en ese punto. Es el único tramo del problema donde una malla *más fina* puede dar un resultado **peor** que una más gruesa — refinar desde $y^+=50$ hasta $y^+=10$ empeora el cálculo. O bajas hasta 1, o te quedas por encima de 30.',
-            en: '**Never leave the first node between $y^+ = 5$ and $y^+ = 30$.** Neither the linear relation nor the logarithmic one holds there: the solver will apply one of them and both are wrong at that point. It is the one place in the problem where a *finer* mesh can give a **worse** answer than a coarser one — refining from $y^+=50$ to $y^+=10$ makes the calculation worse. Either go down to 1, or stay above 30.',
+            es: '**Nunca dejes el primer nodo entre $y^+ = 5$ y $y^+ = 30$.** Allí no vale la relación lineal ni la logarítmica: el solver aplicará una u otra y ambas estarán equivocadas en ese punto. Es el único tramo del problema donde una malla *más fina* puede dar un resultado **peor** que una más gruesa - refinar desde $y^+=50$ hasta $y^+=10$ empeora el cálculo. O bajas hasta 1, o te quedas por encima de 30.',
+            en: '**Never leave the first node between $y^+ = 5$ and $y^+ = 30$.** Neither the linear relation nor the logarithmic one holds there: the solver will apply one of them and both are wrong at that point. It is the one place in the problem where a *finer* mesh can give a **worse** answer than a coarser one - refining from $y^+=50$ to $y^+=10$ makes the calculation worse. Either go down to 1, or stay above 30.',
           },
         },
 
@@ -1172,8 +1172,8 @@ export const fluid: Module = {
           tone: 'tip',
           title: { es: 'Transición al núcleo de la malla', en: 'Transition to the mesh core' },
           text: {
-            es: 'La última capa de inflación debe tener una altura parecida al tamaño del tetraedro o hexaedro adyacente — una relación de 1 : 1.5 es sana, 1 : 5 no. Un salto brusco ahí introduce difusión numérica justo donde más daño hace. Este criterio es idéntico al de transición de tamaños del [Módulo 5](/learn/meshing).',
-            en: 'The last inflation layer should be of a height comparable to the adjacent tetrahedron or hexahedron — a 1 : 1.5 ratio is healthy, 1 : 5 is not. An abrupt jump there injects numerical diffusion exactly where it does most harm. This criterion is identical to the size-transition rule of [Module 5](/learn/meshing).',
+            es: 'La última capa de inflación debe tener una altura parecida al tamaño del tetraedro o hexaedro adyacente - una relación de 1 : 1.5 es sana, 1 : 5 no. Un salto brusco ahí introduce difusión numérica justo donde más daño hace. Este criterio es idéntico al de transición de tamaños del [Módulo 5](/learn/meshing).',
+            en: 'The last inflation layer should be of a height comparable to the adjacent tetrahedron or hexahedron - a 1 : 1.5 ratio is healthy, 1 : 5 is not. An abrupt jump there injects numerical diffusion exactly where it does most harm. This criterion is identical to the size-transition rule of [Module 5](/learn/meshing).',
           },
         },
         {
@@ -1277,8 +1277,8 @@ export const fluid: Module = {
           tex: '\\underbrace{\\vec{u}_f = \\dot{\\vec{d}}_s}_{\\text{cinemática}} \\qquad\\qquad \\underbrace{\\mat{\\sigma}_f \\cdot \\vec{n} = \\mat{\\sigma}_s \\cdot \\vec{n}}_{\\text{dinámica}} \\qquad \\text{en } \\Gamma_{fs}',
           tags: ['cfd', 'fsi', 'multiphysics'],
           caption: {
-            es: 'Izquierda: el fluido se pega a la pared y la sigue (no deslizamiento sobre una pared que se mueve). Derecha: tercera ley de Newton — la tracción que el fluido ejerce sobre el sólido es la que el sólido ejerce sobre el fluido.',
-            en: 'Left: the fluid sticks to the wall and follows it (no slip on a moving wall). Right: Newton’s third law — the traction the fluid exerts on the solid equals the one the solid exerts on the fluid.',
+            es: 'Izquierda: el fluido se pega a la pared y la sigue (no deslizamiento sobre una pared que se mueve). Derecha: tercera ley de Newton - la tracción que el fluido ejerce sobre el sólido es la que el sólido ejerce sobre el fluido.',
+            en: 'Left: the fluid sticks to the wall and follows it (no slip on a moving wall). Right: Newton’s third law - the traction the fluid exerts on the solid equals the one the solid exerts on the fluid.',
           },
           vars: [
             { sym: '\\vec{u}_f', desc: { es: 'Velocidad del fluido en la interfaz', en: 'Fluid velocity at the interface' }, unit: '\\mathrm{m/s}' },
@@ -1336,8 +1336,8 @@ export const fluid: Module = {
           tone: 'key',
           title: { es: 'El criterio práctico', en: 'The practical criterion' },
           text: {
-            es: 'Corre primero un caso **unidireccional**. Lleva el campo de presión al FEA, obtén el desplazamiento máximo y compáralo con una dimensión característica del paso de flujo — la altura del canal, el espesor de la capa límite, el radio del conducto. Si el desplazamiento es menor que un 1–2 % de esa dimensión, el acoplamiento unidireccional ya ha respondido tu pregunta y no necesitas más. Si es mayor, no te queda más remedio que bidireccional.',
-            en: 'Run a **one-way** case first. Map the pressure field to FEA, get the peak displacement and compare it with a characteristic dimension of the flow passage — channel height, boundary-layer thickness, duct radius. If the displacement is under 1–2 % of that dimension, the one-way coupling has already answered your question and you need nothing more. If it is larger, two-way is unavoidable.',
+            es: 'Corre primero un caso **unidireccional**. Lleva el campo de presión al FEA, obtén el desplazamiento máximo y compáralo con una dimensión característica del paso de flujo - la altura del canal, el espesor de la capa límite, el radio del conducto. Si el desplazamiento es menor que un 1–2 % de esa dimensión, el acoplamiento unidireccional ya ha respondido tu pregunta y no necesitas más. Si es mayor, no te queda más remedio que bidireccional.',
+            en: 'Run a **one-way** case first. Map the pressure field to FEA, get the peak displacement and compare it with a characteristic dimension of the flow passage - channel height, boundary-layer thickness, duct radius. If the displacement is under 1–2 % of that dimension, the one-way coupling has already answered your question and you need nothing more. If it is larger, two-way is unavoidable.',
           },
         },
         {
@@ -1378,8 +1378,8 @@ export const fluid: Module = {
           tex: '(\\mat{M}_s + \\mat{M}_a)\\,\\ddot{\\vec{d}} + \\mat{C}\\,\\dot{\\vec{d}} + \\mat{K}\\,\\vec{d} = \\vec{F}_f, \\qquad \\frac{\\|\\mat{M}_a\\|}{\\|\\mat{M}_s\\|} \\sim \\frac{\\rho_f}{\\rho_s}\\,\\frac{L}{h}',
           tags: ['cfd', 'fsi', 'dynamics', 'stability'],
           caption: {
-            es: 'Cuando la razón se acerca o supera la unidad, el esquema particionado explícito — resolver CFD, luego FEA, y pasar al siguiente paso de tiempo — **diverge incondicionalmente**: reducir el paso de tiempo lo empeora, no lo mejora.',
-            en: 'When that ratio approaches or exceeds unity, the explicit partitioned scheme — solve CFD, then FEA, then step on — **diverges unconditionally**: reducing the time step makes it worse, not better.',
+            es: 'Cuando la razón se acerca o supera la unidad, el esquema particionado explícito - resolver CFD, luego FEA, y pasar al siguiente paso de tiempo - **diverge incondicionalmente**: reducir el paso de tiempo lo empeora, no lo mejora.',
+            en: 'When that ratio approaches or exceeds unity, the explicit partitioned scheme - solve CFD, then FEA, then step on - **diverges unconditionally**: reducing the time step makes it worse, not better.',
           },
           vars: [
             { sym: '\\mat{M}_a', desc: { es: 'Matriz de masa añadida aportada por el fluido', en: 'Added-mass matrix contributed by the fluid' }, unit: '\\mathrm{kg}' },
@@ -1393,7 +1393,7 @@ export const fluid: Module = {
           title: { es: 'El síntoma que debes reconocer', en: 'The symptom to recognise' },
           text: {
             es: 'Un FSI bidireccional que diverge a los pocos pasos de tiempo, con desplazamientos que oscilan creciendo exponencialmente y **empeora al reducir $\\Delta t$**, casi siempre es masa añadida, no un error de malla ni de condiciones de frontera. Ocurre con cualquier líquido sobre una estructura delgada: agua en una tubería de pared fina, sangre en una arteria, aceite en una membrana.',
-            en: 'A two-way FSI that diverges after a handful of time steps, with displacements oscillating and growing exponentially, and that **gets worse when you reduce $\\Delta t$**, is almost always added mass — not a mesh or boundary-condition error. It happens with any liquid on a thin structure: water in a thin-walled pipe, blood in an artery, oil on a membrane.',
+            en: 'A two-way FSI that diverges after a handful of time steps, with displacements oscillating and growing exponentially, and that **gets worse when you reduce $\\Delta t$**, is almost always added mass - not a mesh or boundary-condition error. It happens with any liquid on a thin structure: water in a thin-walled pipe, blood in an artery, oil on a membrane.',
           },
         },
         {
@@ -1434,8 +1434,8 @@ export const fluid: Module = {
               en: '**Mesh morphing (ALE).** Interior nodes are displaced by solving an elastic or diffusion analogy. Cheap and clean, but cell quality degrades; it only works for moderate displacements.',
             },
             {
-              es: '**Remallado local.** Cuando una celda cae por debajo del umbral de calidad, se vuelve a mallar esa región. Permite desplazamientos grandes, a costa de interpolar la solución a la malla nueva — lo que introduce difusión y puede romper la conservación.',
-              en: '**Local remeshing.** When a cell drops below the quality threshold, that region is re-meshed. It allows large displacements, at the cost of interpolating the solution onto the new mesh — which injects diffusion and can break conservation.',
+              es: '**Remallado local.** Cuando una celda cae por debajo del umbral de calidad, se vuelve a mallar esa región. Permite desplazamientos grandes, a costa de interpolar la solución a la malla nueva - lo que introduce difusión y puede romper la conservación.',
+              en: '**Local remeshing.** When a cell drops below the quality threshold, that region is re-meshed. It allows large displacements, at the cost of interpolating the solution onto the new mesh - which injects diffusion and can break conservation.',
             },
             {
               es: '**Capas deslizantes o interfaces no conformes.** La solución estándar cuando el movimiento es sobre todo de traslación o rotación: válvulas, turbomáquinas.',
@@ -1493,8 +1493,8 @@ export const fluid: Module = {
           tone: 'tip',
           title: { es: 'Antes de montar un FSI', en: 'Before you set up an FSI' },
           text: {
-            es: 'Un análisis FSI bidireccional combina **todas** las fuentes de incertidumbre del curso a la vez: modelo de turbulencia, calidad de malla de pared, no linealidad geométrica, amortiguamiento estructural y un esquema de acoplamiento. Verificarlo es difícil y validarlo sin ensayo, imposible. Monta uno sólo cuando puedas justificar por escrito que el unidireccional no responde la pregunta — y documenta esa justificación en el informe, como se explica en el [Módulo 13](/learn/validation/simulation-reporting).',
-            en: 'A two-way FSI combines **every** uncertainty source in this course at once: turbulence model, near-wall mesh quality, geometric nonlinearity, structural damping, and a coupling scheme. Verifying it is hard and validating it without a test is impossible. Build one only when you can justify in writing that one-way does not answer the question — and record that justification in the report, as explained in [Module 13](/learn/validation/simulation-reporting).',
+            es: 'Un análisis FSI bidireccional combina **todas** las fuentes de incertidumbre del curso a la vez: modelo de turbulencia, calidad de malla de pared, no linealidad geométrica, amortiguamiento estructural y un esquema de acoplamiento. Verificarlo es difícil y validarlo sin ensayo, imposible. Monta uno sólo cuando puedas justificar por escrito que el unidireccional no responde la pregunta - y documenta esa justificación en el informe, como se explica en el [Módulo 13](/learn/validation/simulation-reporting).',
+            en: 'A two-way FSI combines **every** uncertainty source in this course at once: turbulence model, near-wall mesh quality, geometric nonlinearity, structural damping, and a coupling scheme. Verifying it is hard and validating it without a test is impossible. Build one only when you can justify in writing that one-way does not answer the question - and record that justification in the report, as explained in [Module 13](/learn/validation/simulation-reporting).',
           },
         },
       ],

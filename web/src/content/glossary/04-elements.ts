@@ -16,8 +16,8 @@ export const elementsGlossary: GlossaryEntry[] = [
     moduleId: 'elements',
     term: { es: 'Elemento viga', en: 'Beam element' },
     definition: {
-      es: 'Elemento 1D con grados de libertad de **rotación** además de traslación — 3 por nodo en 2D, 6 en 3D — lo que le permite transmitir flexión y torsión. Con cargas nodales, un solo elemento reproduce la solución exacta.',
-      en: 'A 1-D element with **rotational** degrees of freedom on top of translations — 3 per node in 2-D, 6 in 3-D — which lets it carry bending and torsion. Under nodal loads, a single element reproduces the exact solution.',
+      es: 'Elemento 1D con grados de libertad de **rotación** además de traslación - 3 por nodo en 2D, 6 en 3D - lo que le permite transmitir flexión y torsión. Con cargas nodales, un solo elemento reproduce la solución exacta.',
+      en: 'A 1-D element with **rotational** degrees of freedom on top of translations - 3 per node in 2-D, 6 in 3-D - which lets it carry bending and torsion. Under nodal loads, a single element reproduces the exact solution.',
     },
     see: ['truss-element', 'euler-bernoulli-beam', 'timoshenko-beam'],
   },
@@ -76,8 +76,8 @@ export const elementsGlossary: GlossaryEntry[] = [
     moduleId: 'elements',
     term: { es: 'Elemento hexaédrico', en: 'Hexahedral element' },
     definition: {
-      es: 'Elemento sólido de 8 nodos (Hex8) o 20 (Hex20). Es el más preciso por grado de libertad, pero solo se puede mallar automáticamente en geometrías barribles — extrusiones y revoluciones. Esa dificultad es la razón por la que la industria usa tetraedros.',
-      en: 'A solid element with 8 nodes (Hex8) or 20 (Hex20). The most accurate per degree of freedom, but only automatically meshable on sweepable geometry — extrusions and revolutions. That difficulty is why industry uses tetrahedra.',
+      es: 'Elemento sólido de 8 nodos (Hex8) o 20 (Hex20). Es el más preciso por grado de libertad, pero solo se puede mallar automáticamente en geometrías barribles - extrusiones y revoluciones. Esa dificultad es la razón por la que la industria usa tetraedros.',
+      en: 'A solid element with 8 nodes (Hex8) or 20 (Hex20). The most accurate per degree of freedom, but only automatically meshable on sweepable geometry - extrusions and revolutions. That difficulty is why industry uses tetrahedra.',
     },
     see: ['tetrahedral-element', 'reduced-integration'],
   },
@@ -136,8 +136,8 @@ export const elementsGlossary: GlossaryEntry[] = [
     moduleId: 'elements',
     term: { es: 'Integración reducida', en: 'Reduced integration' },
     definition: {
-      es: 'Evaluar la integral de rigidez con menos puntos de Gauss de los exactos — uno en lugar de $2\\times2$ para un Q4. Abarata el ensamblaje y cura el bloqueo, porque los términos parásitos se anulan justo en el centro del elemento. A cambio, la matriz pierde rango.',
-      en: 'Evaluating the stiffness integral with fewer Gauss points than exactness requires — one instead of $2\\times2$ for a Q4. It cheapens assembly and cures locking, because the parasitic terms vanish exactly at the element centre. In exchange, the matrix loses rank.',
+      es: 'Evaluar la integral de rigidez con menos puntos de Gauss de los exactos - uno en lugar de $2\\times2$ para un Q4. Abarata el ensamblaje y cura el bloqueo, porque los términos parásitos se anulan justo en el centro del elemento. A cambio, la matriz pierde rango.',
+      en: 'Evaluating the stiffness integral with fewer Gauss points than exactness requires - one instead of $2\\times2$ for a Q4. It cheapens assembly and cures locking, because the parasitic terms vanish exactly at the element centre. In exchange, the matrix loses rank.',
     },
     see: ['hourglassing', 'shear-locking', 'volumetric-locking'],
   },

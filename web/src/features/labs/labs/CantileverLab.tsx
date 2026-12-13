@@ -44,8 +44,8 @@ export default function CantileverLab({ mode, preset, caption }: LabProps) {
         { key: 'sigma', label: Lz({ es: 'Esfuerzo nominal en el empotramiento', en: 'Nominal stress at the root' }), sym: '\\sigma_{nom}', value: r.stress, unit: 'MPa', strong: true },
         { key: 'R', label: Lz({ es: 'Reacción vertical (magnitud)', en: 'Vertical reaction (magnitude)' }), sym: 'R', value: Math.abs(r.R), unit: 'N' },
         { key: 'M', label: Lz({ es: 'Momento de reacción (magnitud)', en: 'Reaction moment (magnitude)' }), sym: 'M = FL', value: Math.abs(r.M), unit: 'N·mm' },
-        { key: 'dL', label: Lz({ es: 'Deflexión relativa', en: 'Relative deflection' }), sym: '\\delta/L', value: r.deltaOverL, unit: '—', sig: 3 },
-        { key: 'Lh', label: Lz({ es: 'Esbeltez', en: 'Slenderness' }), sym: 'L/h', value: r.LoverH, unit: '—', sig: 3 },
+        { key: 'dL', label: Lz({ es: 'Deflexión relativa', en: 'Relative deflection' }), sym: '\\delta/L', value: r.deltaOverL, unit: '-', sig: 3 },
+        { key: 'Lh', label: Lz({ es: 'Esbeltez', en: 'Slenderness' }), sym: 'L/h', value: r.LoverH, unit: '-', sig: 3 },
         {
           key: 'shear',
           label: Lz({ es: 'Aporte estimado del cortante', en: 'Estimated shear contribution' }),
@@ -166,7 +166,7 @@ export default function CantileverLab({ mode, preset, caption }: LabProps) {
                   <th scope="row" className="py-1.5 pr-3 text-left font-normal">
                     <InlineText text={w.label} />
                   </th>
-                  <td className="py-1.5 pr-3 text-right font-mono tabular-nums">{w.res.ok ? fmt(w.res.result.delta) : '—'}</td>
+                  <td className="py-1.5 pr-3 text-right font-mono tabular-nums">{w.res.ok ? fmt(w.res.result.delta) : '-'}</td>
                   <td className="py-1.5 text-right font-mono tabular-nums">×{w.ratio}</td>
                 </tr>
               ))}

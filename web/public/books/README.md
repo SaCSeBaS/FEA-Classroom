@@ -1,7 +1,7 @@
 # Local course materials
 
 PDFs placed in this folder are served by the classroom. They are **not**
-precached — a few large books would dwarf the app and make the first install
+precached - a few large books would dwarf the app and make the first install
 crawl. Instead each PDF is cached the first time a student opens it, so it then
 works offline.
 
@@ -11,7 +11,7 @@ To make one appear in the library, add an entry to
 ```ts
 {
   id: 'apuntes-mef-2026',
-  title: 'Apuntes del curso — Simulación y Análisis de Elementos Finitos',
+  title: 'Apuntes del curso - Simulación y Análisis de Elementos Finitos',
   authors: ['Nombre del docente'],
   year: 2026,
   kind: 'book',
@@ -27,7 +27,7 @@ To make one appear in the library, add an entry to
 ```
 
 **Only add material the institution is licensed to distribute.** Commercial
-textbooks belong in the library as `access: 'reference'` entries — full
+textbooks belong in the library as `access: 'reference'` entries - full
 bibliographic detail, no file and no link.
 
 Cached PDFs are kept for 180 days, up to 40 files.

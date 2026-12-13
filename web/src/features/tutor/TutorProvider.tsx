@@ -17,7 +17,7 @@ export interface TutorMessage {
   id: string
   role: 'user' | 'model'
   text: string
-  /** Course material the answer drew on — rendered as source links. */
+  /** Course material the answer drew on - rendered as source links. */
   sources?: RetrievedChunk[]
 }
 

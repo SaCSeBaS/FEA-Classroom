@@ -5,7 +5,7 @@
  *   npm run diagrams       # writes diagram-sheet.html
  *
  * Open the result in a browser to eyeball all ~50 figures at once, in both
- * languages and both themes, without walking 66 lessons. Purely a review aid —
+ * languages and both themes, without walking 66 lessons. Purely a review aid -
  * it is not part of the deployed app.
  */
 import { createElement as h } from 'react'
@@ -73,7 +73,7 @@ try {
   /* handled below */
 }
 if (!css) {
-  console.error('No compiled CSS found in dist/assets — run `npm run build` first.')
+  console.error('No compiled CSS found in dist/assets - run `npm run build` first.')
   process.exit(1)
 }
 
@@ -84,7 +84,7 @@ const cards = ordered
 <section class="card">
   <header>
     <code>${u.id}</code>
-    <span>Module ${u.moduleNumber} — ${escapeHtml(u.moduleTitle)}</span>
+    <span>Module ${u.moduleNumber} - ${escapeHtml(u.moduleTitle)}</span>
     <small>${escapeHtml(lessons)}</small>
   </header>
   <div class="pair">
@@ -104,7 +104,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Course diagrams — contact sheet (${ordered.length})</title>
+<title>Course diagrams - contact sheet (${ordered.length})</title>
 <style>${css}</style>
 <style>
   body { margin: 0; font-family: Inter, system-ui, sans-serif; }
@@ -137,7 +137,7 @@ const html = `<!doctype html>
 </head>
 <body class="bg-white text-ink-900 dark:bg-ink-950 dark:text-ink-100">
   <div class="bar">
-    <strong>Course diagrams — ${ordered.length} figures</strong>
+    <strong>Course diagrams - ${ordered.length} figures</strong>
     <button onclick="document.documentElement.classList.toggle('dark')">Toggle dark mode</button>
     <small style="margin-left:auto;color:#94a3b8">Review aid; not part of the deployed app.</small>
   </div>
@@ -147,4 +147,4 @@ const html = `<!doctype html>
 
 const out = join(root, 'diagram-sheet.html')
 writeFileSync(out, html, 'utf8')
-console.log(`Wrote ${out} — ${ordered.length} diagrams, both languages.`)
+console.log(`Wrote ${out} - ${ordered.length} diagrams, both languages.`)

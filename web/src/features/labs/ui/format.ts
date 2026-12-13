@@ -22,7 +22,7 @@ function group(intPart: string): string {
 }
 
 export function fmt(x: number, sig = 4, trim = false): string {
-  if (Number.isNaN(x)) return '—'
+  if (Number.isNaN(x)) return '-'
   if (!Number.isFinite(x)) return x > 0 ? '∞' : '−∞'
   if (x === 0) return '0'
   const neg = x < 0
