@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const validation: Module = {
   id: 'validation',
+  track: 'reference',
   number: 13,
   icon: 'validation',
   title: { es: 'Verificación, validación y buenas prácticas', en: 'Verification, Validation and Best Practices' },

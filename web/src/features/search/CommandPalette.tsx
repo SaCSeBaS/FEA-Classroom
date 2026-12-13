@@ -12,6 +12,8 @@ const typeIcon: Record<SearchDoc['type'], IconName> = {
   glossary: 'list',
   resource: 'library',
   analysis: 'target',
+  lab: 'flask',
+  benchmark: 'shield-check',
 }
 
 const typeLabelKey = {
@@ -21,6 +23,8 @@ const typeLabelKey = {
   glossary: 'search.type.glossary',
   resource: 'search.type.resource',
   analysis: 'search.type.analysis',
+  lab: 'search.type.lab',
+  benchmark: 'search.type.benchmark',
 } as const
 
 export default function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {

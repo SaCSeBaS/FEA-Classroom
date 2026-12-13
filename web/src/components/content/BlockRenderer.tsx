@@ -7,6 +7,10 @@ import { DisplayMath, InlineMath } from './Math'
 import InlineText, { stripInline } from './InlineText'
 import Diagram from '@/components/diagrams/Diagram'
 import StepList from './StepList'
+import VideoEmbed from './VideoEmbed'
+import SwSteps from './SwSteps'
+import LabBlock from '@/features/labs/LabBlock'
+import QuizBlock from '@/features/quiz/QuizBlock'
 
 export function BlockRenderer({ blocks }: { blocks: Block[] }) {
   return (
@@ -168,6 +172,25 @@ function BlockView({ block }: { block: Block }) {
           )}
         </figure>
       )
+    case 'video':
+      return (
+        <VideoEmbed video={block.video} caption={block.caption ? L(block.caption) : undefined} />
+      )
+
+    case 'lab':
+      return (
+        <LabBlock
+          lab={block.lab}
+          preset={block.preset}
+          caption={block.caption ? L(block.caption) : undefined}
+        />
+      )
+
+    case 'quiz':
+      return <QuizBlock quizId={block.quiz} />
+
+    case 'sw-steps':
+      return <SwSteps block={block} />
   }
 }
 

@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const thermal: Module = {
   id: 'thermal',
+  track: 'reference',
   number: 10,
   icon: 'thermal',
   title: { es: 'Análisis térmico', en: 'Thermal analysis' },

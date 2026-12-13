@@ -16,6 +16,9 @@ const LibraryPage = lazy(() => import('@/pages/LibraryPage'))
 const GlossaryPage = lazy(() => import('@/pages/GlossaryPage'))
 const TutorPage = lazy(() => import('@/pages/TutorPage'))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'))
+const LabsPage = lazy(() => import('@/pages/LabsPage'))
+const VerificationPage = lazy(() => import('@/pages/VerificationPage'))
+const EvaluationPage = lazy(() => import('@/pages/EvaluationPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 function PageFallback() {
@@ -43,6 +46,10 @@ export default function App() {
             <Route path="/equations" element={<EquationsPage />} />
             <Route path="/library" element={<LibraryPage />} />
             <Route path="/glossary" element={<GlossaryPage />} />
+            <Route path="/labs" element={<LabsPage />} />
+            <Route path="/labs/:labId" element={<LabsPage />} />
+            <Route path="/verification" element={<VerificationPage />} />
+            <Route path="/evaluation" element={<EvaluationPage />} />
             <Route path="/tutor" element={<TutorPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             {/* Friendly aliases for the Spanish-language URLs people guess. */}
@@ -51,6 +58,9 @@ export default function App() {
             <Route path="/formulario" element={<Navigate to="/equations" replace />} />
             <Route path="/biblioteca" element={<Navigate to="/library" replace />} />
             <Route path="/glosario" element={<Navigate to="/glossary" replace />} />
+            <Route path="/laboratorio" element={<Navigate to="/labs" replace />} />
+            <Route path="/verificacion" element={<Navigate to="/verification" replace />} />
+            <Route path="/evaluacion" element={<Navigate to="/evaluation" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

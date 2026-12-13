@@ -1,4 +1,8 @@
 import type { GlossaryEntry } from '../types'
+import { courseAGlossary } from './course-a'
+import { courseBGlossary } from './course-b'
+import { courseCGlossary } from './course-c'
+import { courseDGlossary } from './course-d'
 import { foundationsGlossary } from './01-foundations'
 import { mechanicsGlossary } from './02-mechanics'
 import { formulationGlossary } from './03-formulation'
@@ -34,6 +38,10 @@ export const glossary: GlossaryEntry[] = [
   ...fatigueGlossary,
   ...fluidGlossary,
   ...validationGlossary,
+  ...courseAGlossary,
+  ...courseBGlossary,
+  ...courseCGlossary,
+  ...courseDGlossary,
 ]
 
 const byId = new Map(glossary.map((g) => [g.id, g]))

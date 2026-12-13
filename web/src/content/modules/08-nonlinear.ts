@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const nonlinear: Module = {
   id: 'nonlinear',
+  track: 'reference',
   number: 8,
   icon: 'nonlinear',
   title: { es: 'Análisis no lineal', en: 'Nonlinear analysis' },

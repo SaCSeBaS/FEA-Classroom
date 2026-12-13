@@ -1,7 +1,9 @@
-import type { EquationEntry, Lesson, Module } from './types'
-import { modules } from './modules'
+import type { EquationEntry, Lesson, Module, Track } from './types'
+import { courseModules, modules, referenceModules } from './modules'
 
-export { modules }
+export { modules, courseModules, referenceModules }
+export { quizzes, getQuiz, quizzesForModule } from './quizzes'
+export { LAB_IDS } from './labs'
 export * from './types'
 export { exercises, getExercise, exercisesForModule, exercisesForLesson } from './exercises'
 export { glossary, getGlossaryEntry } from './glossary'
@@ -28,6 +30,16 @@ export function getLesson(
   return lesson ? { module, lesson } : undefined
 }
 
+export function modulesInTrack(track: Track): Module[] {
+  return track === 'course' ? courseModules : referenceModules
+}
+
+/** Short label for a module, e.g. `Módulo 3` (course) or `Referencia 3` (reference). */
+export function moduleLabel(module: Module, lang: 'es' | 'en'): string {
+  if (module.track === 'course') return `${lang === 'es' ? 'Módulo' : 'Module'} ${module.number}`
+  return `${lang === 'es' ? 'Referencia' : 'Reference'} ${module.number}`
+}
+
 export function lessonHref(moduleId: string, lessonId: string): string {
   return `/learn/${moduleId}/${lessonId}`
 }
@@ -51,18 +63,25 @@ export const totalLessons = allLessons.length
 
 const flatIndex = new Map(allLessons.map((f) => [`${f.module.id}/${f.lesson.id}`, f.index]))
 
-/** The lessons either side of the given one, in course order. */
+/** Lessons of the course track only — the guided path. */
+export const courseLessons: FlatLesson[] = allLessons.filter((f) => f.module.track === 'course')
+export const totalCourseLessons = courseLessons.length
+
+/**
+ * The lessons either side of the given one, in teaching order. Prev/next never
+ * crosses tracks: the end of the course does not lead into the reference.
+ */
 export function lessonNeighbours(
   moduleId: string,
   lessonId: string,
 ): { prev?: FlatLesson; next?: FlatLesson; current?: FlatLesson } {
   const i = flatIndex.get(`${moduleId}/${lessonId}`)
   if (i === undefined) return {}
-  return {
-    prev: i > 0 ? allLessons[i - 1] : undefined,
-    next: i < allLessons.length - 1 ? allLessons[i + 1] : undefined,
-    current: allLessons[i],
-  }
+  const current = allLessons[i]
+  const prev = i > 0 ? allLessons[i - 1] : undefined
+  const next = i < allLessons.length - 1 ? allLessons[i + 1] : undefined
+  const sameTrack = (f?: FlatLesson) => (f && f.module.track === current.module.track ? f : undefined)
+  return { prev: sameTrack(prev), next: sameTrack(next), current }
 }
 
 // ---------------------------------------------------------------------------

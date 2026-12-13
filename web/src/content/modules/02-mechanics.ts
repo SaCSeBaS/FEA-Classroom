@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const mechanics: Module = {
   id: 'mechanics',
+  track: 'reference',
   number: 2,
   icon: 'mechanics',
   title: { es: 'Mecánica de sólidos', en: 'Solid mechanics' },

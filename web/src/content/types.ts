@@ -10,6 +10,11 @@
  *  3. Rendering stays visually consistent across 60+ lessons.
  */
 
+import type { LabId } from './labs'
+import type { CourseDiagramId } from './course/diagram-ids'
+
+export type { LabId, CourseDiagramId }
+
 export type Lang = 'en' | 'es'
 
 /** A value authored in both course languages. */
@@ -123,6 +128,88 @@ export interface CodeBlock {
   caption?: Localized<InlineString>
 }
 
+
+// ---------------------------------------------------------------------------
+// Course-path blocks: video, interactive lab, quiz, SOLIDWORKS steps
+// ---------------------------------------------------------------------------
+
+/**
+ * A third-party video, embedded (never re-hosted). The `summary` is required:
+ * the course must never put information *only* in a video, so the text says
+ * what to watch for and what to take away.
+ */
+export interface VideoRef {
+  provider: 'youtube'
+  /** The 11-character YouTube id. */
+  id: string
+  /** The title exactly as published on YouTube — plain text, not translated. */
+  title: string
+  /** Channel name, credited next to the player. */
+  channel: string
+  /** Spoken language of the video. */
+  lang: Lang
+  /** Optional start offset, in seconds. */
+  start?: number
+  /** What to watch for / what to take away. Never claims details the text can't back. */
+  summary: Localized<InlineString>
+}
+
+export interface VideoBlock {
+  kind: 'video'
+  video: VideoRef
+  caption?: Localized<InlineString>
+}
+
+/** An interactive calculator from `src/features/labs`, embedded in a lesson. */
+export interface LabBlock {
+  kind: 'lab'
+  lab: LabId
+  /** Initial input values, keyed by the lab's own input names. */
+  preset?: Record<string, number>
+  caption?: Localized<InlineString>
+}
+
+/** Embeds a quiz from `src/content/quizzes` by id. */
+export interface QuizBlock {
+  kind: 'quiz'
+  quiz: string
+}
+
+/**
+ * SOLIDWORKS licence tiers. SimulationXpress ships with every SOLIDWORKS seat;
+ * Standard / Professional / Premium are the Simulation add-in packages.
+ */
+export type SwTier = 'xpress' | 'standard' | 'professional' | 'premium'
+
+/** One step of a SOLIDWORKS procedure. */
+export interface SwStep {
+  /** What to do, in the reader's language. */
+  title: Localized<InlineString>
+  text?: Localized<InlineString>
+  /**
+   * Menu / command path as it appears in the SOLIDWORKS *interface*, one
+   * segment per item. `es` = Spanish UI, `en` = English UI. The block lets the
+   * student pick the interface language independently of the site language.
+   */
+  path?: Localized<string[]>
+  /** Tiers this step applies to. Omit = every tier that can run the procedure. */
+  tiers?: SwTier[]
+  /**
+   * Older-release overrides: when the selected release year is <= `until`,
+   * use this path/note instead. Only for documented differences.
+   */
+  variants?: { until: number; path?: Localized<string[]>; note?: Localized<InlineString> }[]
+  note?: Localized<InlineString>
+}
+
+export interface SwStepsBlock {
+  kind: 'sw-steps'
+  title?: Localized<InlineString>
+  /** Tiers that can run this procedure at all. Omit = all four. */
+  tiers?: SwTier[]
+  steps: SwStep[]
+}
+
 export type Block =
   | ParagraphBlock
   | HeadingBlock
@@ -133,6 +220,10 @@ export type Block =
   | FigureBlock
   | StepsBlock
   | CodeBlock
+  | VideoBlock
+  | LabBlock
+  | QuizBlock
+  | SwStepsBlock
 
 // ---------------------------------------------------------------------------
 // Diagrams
@@ -143,7 +234,9 @@ export type Block =
  * hand-authored theme-aware SVG — it inherits `currentColor`, so it inverts
  * correctly in dark mode and stays crisp at any width.
  */
-export type DiagramId =
+export type DiagramId = ReferenceDiagramId | CourseDiagramId
+
+export type ReferenceDiagramId =
   | 'discretization'
   | 'fea-workflow'
   | 'cae-design-cycle'
@@ -218,6 +311,14 @@ export interface Lesson {
   keyTerms?: string[]
   /** Exercise ids that practise this lesson. */
   exercises?: string[]
+  /** Motivating question shown before the body ("pregunta motivadora"). */
+  hook?: Localized<InlineString>
+  /** What the student should already know, shown before the body. */
+  prerequisites?: Localized<InlineString>[]
+  /** Quick-review bullet points shown after the body ("síntesis"). */
+  recap?: Localized<InlineString>[]
+  /** Reference-track lessons to go deeper. */
+  deepen?: { moduleId: string; lessonId: string }[]
 }
 
 export type ModuleIcon =
@@ -234,16 +335,34 @@ export type ModuleIcon =
   | 'fatigue'
   | 'fluid'
   | 'validation'
+  | 'cad'
+  | 'layers'
+  | 'load'
+
+/**
+ * `course`: the 8-module guided path — the course itself.
+ * `reference`: the 13 in-depth topic modules, kept as advanced reference.
+ */
+export type Track = 'course' | 'reference'
+
+/** Course competencies (report §02): understand, model, simulate, verify, decide. */
+export type Competency = 'C1' | 'C2' | 'C3' | 'C4' | 'C5'
 
 export interface Module {
   /** Slug used in the URL. */
   id: string
-  /** 1-based display order. */
+  track: Track
+  /** 1-based display order *within its track*. */
   number: number
   title: Localized
   summary: Localized
   icon: ModuleIcon
   lessons: Lesson[]
+  /** Achievement criterion ("criterio de logro") — course track. */
+  criterion?: Localized<InlineString>
+  competencies?: Competency[]
+  /** The module's video — course track. */
+  video?: VideoRef
 }
 
 // ---------------------------------------------------------------------------
@@ -287,6 +406,46 @@ export interface Exercise {
   answer?: Localized<InlineString>
   answerTex?: string
   minutes?: number
+}
+
+// ---------------------------------------------------------------------------
+// Quizzes
+// ---------------------------------------------------------------------------
+
+export interface QuizOption {
+  text: Localized<InlineString>
+  correct?: boolean
+  /** Why this option is right or wrong — shown once chosen. Required. */
+  feedback: Localized<InlineString>
+}
+
+export type QuizQuestion =
+  | {
+      kind: 'single'
+      /** Unique within the quiz. */
+      id: string
+      prompt: Localized<InlineString>
+      /** Exactly one option has `correct: true`. */
+      options: QuizOption[]
+    }
+  | {
+      kind: 'numeric'
+      id: string
+      prompt: Localized<InlineString>
+      answer: number
+      /** Accepted relative error, e.g. 0.02 = ±2 %. */
+      tolerance: number
+      /** KaTeX unit shown after the input, e.g. `\\mathrm{mm}`. */
+      unit?: string
+      explanation: Localized<InlineString>
+    }
+
+export interface Quiz {
+  id: string
+  /** Course module this quiz assesses. */
+  moduleId: string
+  title: Localized
+  questions: QuizQuestion[]
 }
 
 // ---------------------------------------------------------------------------
@@ -394,7 +553,7 @@ export interface EquationEntry {
 /** One retrievable unit of course text, consumed by search and the tutor. */
 export interface SearchDoc {
   id: string
-  type: 'lesson' | 'exercise' | 'equation' | 'glossary' | 'resource' | 'analysis'
+  type: 'lesson' | 'exercise' | 'equation' | 'glossary' | 'resource' | 'analysis' | 'lab' | 'benchmark'
   title: string
   /** Breadcrumb, e.g. `Módulo 3 · Formulación matemática`. */
   context: string

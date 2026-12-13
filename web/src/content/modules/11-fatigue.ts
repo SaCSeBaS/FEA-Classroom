@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const fatigue: Module = {
   id: 'fatigue',
+  track: 'reference',
   number: 11,
   icon: 'fatigue',
   title: { es: 'Fatiga y durabilidad', en: 'Fatigue and durability' },

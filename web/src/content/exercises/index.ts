@@ -1,4 +1,12 @@
 import type { Exercise } from '../types'
+import { introExercises } from './c01-intro'
+import { reviewExercises } from './c02-review'
+import { discretizationExercises } from './c03-discretization'
+import { bar1dExercises } from './c04-bar-1d'
+import { assemblyExercises } from './c05-assembly'
+import { firstSimulationExercises } from './c06-first-simulation'
+import { idealizationExercises } from './c07-idealization'
+import { materialsLoadsExercises } from './c08-materials-loads'
 import { foundationsExercises } from './01-foundations'
 import { mechanicsExercises } from './02-mechanics'
 import { formulationExercises } from './03-formulation'
@@ -19,6 +27,14 @@ import { validationExercises } from './13-validation'
  * than one lesson.
  */
 export const exercises: Exercise[] = [
+  ...introExercises,
+  ...reviewExercises,
+  ...discretizationExercises,
+  ...bar1dExercises,
+  ...assemblyExercises,
+  ...firstSimulationExercises,
+  ...idealizationExercises,
+  ...materialsLoadsExercises,
   ...foundationsExercises,
   ...mechanicsExercises,
   ...formulationExercises,

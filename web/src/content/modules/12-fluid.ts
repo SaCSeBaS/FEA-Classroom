@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const fluid: Module = {
   id: 'fluid',
+  track: 'reference',
   number: 12,
   icon: 'fluid',
   title: { es: 'Dinámica de fluidos computacional (CFD)', en: 'Computational Fluid Dynamics (CFD)' },

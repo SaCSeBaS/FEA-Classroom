@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const formulation: Module = {
   id: 'formulation',
+  track: 'reference',
   number: 3,
   icon: 'math',
   title: { es: 'Formulación matemática del MEF', en: 'Mathematical Formulation of FEM' },

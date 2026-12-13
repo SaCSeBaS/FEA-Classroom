@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const dynamics: Module = {
   id: 'dynamics',
+  track: 'reference',
   number: 7,
   icon: 'dynamics',
   title: { es: 'Dinámica y análisis modal', en: 'Dynamics and modal analysis' },

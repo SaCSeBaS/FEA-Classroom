@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const statics: Module = {
   id: 'statics',
+  track: 'reference',
   number: 6,
   icon: 'static',
   title: { es: 'Análisis estático estructural', en: 'Static structural analysis' },

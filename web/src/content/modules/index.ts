@@ -1,4 +1,5 @@
 import type { Module } from '../types'
+import { courseModules } from '../course'
 import { foundations } from './01-foundations'
 import { mechanics } from './02-mechanics'
 import { formulation } from './03-formulation'
@@ -14,13 +15,12 @@ import { fluid } from './12-fluid'
 import { validation } from './13-validation'
 
 /**
- * The course, in teaching order.
+ * The reference track: thirteen in-depth topic modules, in teaching order.
  *
  * `number` on each module must match its position here — the UI trusts this
- * array for ordering, and the flat lesson list that drives prev/next, overall
- * progress and the tutor's retrieval index is derived from it.
+ * array for ordering within the track.
  */
-export const modules: Module[] = [
+export const referenceModules: Module[] = [
   foundations,
   mechanics,
   formulation,
@@ -35,3 +35,12 @@ export const modules: Module[] = [
   fluid,
   validation,
 ]
+
+export { courseModules }
+
+/**
+ * Every module, course track first. The flat lesson list that drives prev/next
+ * (within a track), overall progress, search and the tutor's retrieval index is
+ * derived from this.
+ */
+export const modules: Module[] = [...courseModules, ...referenceModules]

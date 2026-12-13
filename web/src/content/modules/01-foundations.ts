@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const foundations: Module = {
   id: 'foundations',
+  track: 'reference',
   number: 1,
   icon: 'foundations',
   title: { es: 'Fundamentos', en: 'Foundations' },

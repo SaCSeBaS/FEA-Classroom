@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const meshing: Module = {
   id: 'meshing',
+  track: 'reference',
   number: 5,
   icon: 'mesh',
   title: { es: 'Mallado', en: 'Meshing' },

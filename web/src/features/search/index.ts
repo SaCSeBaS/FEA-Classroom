@@ -6,6 +6,7 @@ import {
   exercises,
   glossary,
   lessonHref,
+  moduleLabel as labelFor,
   modules,
   resources,
 } from '@/content'
@@ -23,10 +24,13 @@ export function buildSearchDocs(lang: Lang): SearchDoc[] {
 
   // --- lessons -------------------------------------------------------------
   for (const module of modules) {
-    const moduleLabel = `${lang === 'es' ? 'Módulo' : 'Module'} ${module.number} · ${module.title[lang]}`
+    const moduleLabel = `${labelFor(module, lang)} · ${module.title[lang]}`
     for (const lesson of module.lessons) {
       const parts: string[] = [lesson.title[lang], lesson.summary[lang]]
       for (const o of lesson.objectives) parts.push(o[lang])
+      if (lesson.hook) parts.push(lesson.hook[lang])
+      for (const p of lesson.prerequisites ?? []) parts.push(p[lang])
+      for (const r of lesson.recap ?? []) parts.push(r[lang])
 
       for (const block of lesson.blocks) {
         switch (block.kind) {
@@ -62,6 +66,27 @@ export function buildSearchDocs(lang: Lang): SearchDoc[] {
             break
           case 'code':
             if (block.caption) parts.push(block.caption[lang])
+            break
+          case 'video':
+            parts.push(block.video.title, block.video.summary[lang])
+            if (block.caption) parts.push(block.caption[lang])
+            break
+          case 'lab':
+            if (block.caption) parts.push(block.caption[lang])
+            break
+          case 'sw-steps':
+            if (block.title) parts.push(block.title[lang])
+            for (const st of block.steps) {
+              parts.push(st.title[lang])
+              if (st.text) parts.push(st.text[lang])
+              // Both interface languages: a student searching the English menu
+              // name should land here even when reading in Spanish.
+              if (st.path) parts.push(st.path.es.join(' '), st.path.en.join(' '))
+              if (st.note) parts.push(st.note[lang])
+            }
+            break
+          case 'quiz':
+            // Deliberately not indexed: search must not surface quiz answers.
             break
         }
       }

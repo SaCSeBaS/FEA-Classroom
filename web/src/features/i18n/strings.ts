@@ -1,10 +1,21 @@
 import type { Localized } from '@/content/types'
+import { courseUi } from '@/features/course/strings'
+import { labsUi } from '@/features/labs/strings'
+import { quizUi } from '@/features/quiz/strings'
+import { verificationUi } from '@/features/verification/strings'
+import { swUi } from '@/components/content/swStrings'
 
 /**
  * UI chrome strings. Course *content* is not here — it lives beside the content
  * itself as `Localized` fields, so a lesson and its translation never drift apart.
  */
 export const ui = {
+  ...courseUi,
+  ...labsUi,
+  ...quizUi,
+  ...verificationUi,
+  ...swUi,
+
   // --- app ---------------------------------------------------------------
   'app.name': { en: 'FEA Classroom', es: 'Aula FEA' },
   'app.title': {
@@ -24,6 +35,9 @@ export const ui = {
   'nav.equations': { en: 'Formulary', es: 'Formulario' },
   'nav.library': { en: 'Library', es: 'Biblioteca' },
   'nav.glossary': { en: 'Glossary', es: 'Glosario' },
+  'nav.labs': { en: 'Labs', es: 'Laboratorio' },
+  'nav.verification': { en: 'Verification', es: 'Verificación' },
+  'nav.evaluation': { en: 'Assessment', es: 'Evaluación' },
   'nav.tutor': { en: 'AI Tutor', es: 'Tutor IA' },
   'nav.settings': { en: 'Settings', es: 'Ajustes' },
   'nav.menu': { en: 'Menu', es: 'Menú' },
@@ -311,6 +325,8 @@ export const ui = {
   'search.type.glossary': { en: 'Term', es: 'Término' },
   'search.type.resource': { en: 'Resource', es: 'Recurso' },
   'search.type.analysis': { en: 'Analysis', es: 'Análisis' },
+  'search.type.lab': { en: 'Lab', es: 'Laboratorio' },
+  'search.type.benchmark': { en: 'Benchmark', es: 'Problema de referencia' },
   'search.openHint': { en: 'to open', es: 'para abrir' },
   'search.navHint': { en: 'to navigate', es: 'para navegar' },
 

@@ -13,6 +13,10 @@ import { thermalDiagrams } from './thermal'
 import { fatigueDiagrams } from './fatigue'
 import { fluidDiagrams } from './fluid'
 import { validationDiagrams } from './validation'
+import { courseADiagrams } from './course-a'
+import { courseBDiagrams } from './course-b'
+import { courseCDiagrams } from './course-c'
+import { courseDDiagrams } from './course-d'
 
 export type DiagramRegistry = Partial<Record<DiagramId, ComponentType>>
 
@@ -30,6 +34,10 @@ const registry: DiagramRegistry = {
   ...fatigueDiagrams,
   ...fluidDiagrams,
   ...validationDiagrams,
+  ...courseADiagrams,
+  ...courseBDiagrams,
+  ...courseCDiagrams,
+  ...courseDDiagrams,
 }
 
 /**

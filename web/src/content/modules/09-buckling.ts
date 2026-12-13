@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const buckling: Module = {
   id: 'buckling',
+  track: 'reference',
   number: 9,
   icon: 'buckling',
   title: { es: 'Pandeo y estabilidad', en: 'Buckling and stability' },

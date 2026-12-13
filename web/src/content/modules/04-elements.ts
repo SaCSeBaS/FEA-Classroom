@@ -2,6 +2,7 @@ import type { Module } from '../types'
 
 export const elements: Module = {
   id: 'elements',
+  track: 'reference',
   number: 4,
   icon: 'element',
   title: { es: 'Tipos de elementos', en: 'Element types' },

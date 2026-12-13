@@ -45,9 +45,61 @@ export type IconName =
   | 'play'
   | 'list'
   | 'target'
+  | 'flask'
+  | 'clipboard-check'
+  | 'shield-check'
+  | 'video'
   | ModuleIcon
 
 const paths: Record<IconName, ReactElement> = {
+  flask: (
+    <>
+      <path d="M9 3h6" />
+      <path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3" />
+      <path d="M7 15h10" />
+    </>
+  ),
+  'clipboard-check': (
+    <>
+      <path d="M9 4H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" />
+      <rect x="9" y="2.5" width="6" height="3.5" rx="1" />
+      <path d="m9 14 2 2 4-4.5" />
+    </>
+  ),
+  'shield-check': (
+    <>
+      <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z" />
+      <path d="m9 12 2 2 4-4.5" />
+    </>
+  ),
+  video: (
+    <>
+      <rect x="3" y="6" width="13" height="12" rx="2" />
+      <path d="m16 10 5-3v10l-5-3" />
+    </>
+  ),
+  cad: (
+    <>
+      <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z" />
+      <path d="m4 7.5 8 4.5 8-4.5" />
+      <path d="M12 12v9" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 3 9 5-9 5-9-5Z" />
+      <path d="m3 13 9 5 9-5" />
+    </>
+  ),
+  load: (
+    <>
+      <path d="M12 3v9" />
+      <path d="m8.5 8.5 3.5 3.5 3.5-3.5" />
+      <path d="M3 15h18" />
+      <path d="M5 15v3M9 15v3M13 15v3M17 15v3" />
+      <path d="M3 21h18" />
+    </>
+  ),
   // --- chrome ------------------------------------------------------------
   menu: (
     <>
