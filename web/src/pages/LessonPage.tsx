@@ -361,14 +361,14 @@ export default function LessonPage() {
           </div>
 
           {/* prev / next */}
-          <nav className="mt-6 grid gap-3 sm:grid-cols-2" aria-label={t('course.lesson.pager')}>
+          <nav className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label={t('course.lesson.pager')}>
             {prev ? (
               <Link
                 to={lessonHref(prev.module.id, prev.lesson.id)}
-                className="card card-hover flex items-center gap-3 p-4"
+                className="card card-hover flex min-w-0 items-center gap-3 p-4"
               >
                 <Icon name="arrow-left" size={18} className="shrink-0 text-ink-400" />
-                <span className="min-w-0">
+                <span className="min-w-0 flex-1">
                   <span className="block text-xs text-ink-500 dark:text-ink-400">
                     {t('action.previous')}
                     {prev.module.id !== module.id && ` · ${moduleLabel(prev.module, lang)}`}
@@ -383,7 +383,7 @@ export default function LessonPage() {
             {next ? (
               <Link
                 to={lessonHref(next.module.id, next.lesson.id)}
-                className="card card-hover flex items-center gap-3 p-4 text-right sm:col-start-2"
+                className="card card-hover flex min-w-0 items-center gap-3 p-4 text-right sm:col-start-2"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs text-ink-500 dark:text-ink-400">
