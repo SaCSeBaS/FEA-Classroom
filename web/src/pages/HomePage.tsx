@@ -35,6 +35,8 @@ export default function HomePage() {
 
   const resume = last ? allLessons.find((f) => f.module.id === last.moduleId && f.lesson.id === last.lessonId) : undefined
   const firstLesson = courseLessons[0]
+  // Where the guided course picks up: the first course lesson not yet done.
+  const nextCourse = courseLessons.find((f) => !isLessonDone(f.module.id, f.lesson.id)) ?? firstLesson
   // Progress on the home page is progress through the guided course; reference
   // lessons are counted separately so they don't inflate it.
   const doneCourse = courseLessons.filter((f) => isLessonDone(f.module.id, f.lesson.id)).length
@@ -102,14 +104,11 @@ export default function HomePage() {
               <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">
                 <span className="sr-only">{t('course.home.resumeLabel')}: </span>
                 {moduleLabel(resume.module, lang)} · {L(resume.lesson.title)}
-                {resume.module.track === 'course' && firstLesson && (
+                {resume.module.track === 'reference' && nextCourse && (
                   <>
                     {' · '}
-                    <Link
-                      to={lessonHref(firstLesson.module.id, firstLesson.lesson.id)}
-                      className="link"
-                    >
-                      {t('action.start')}
+                    <Link to={lessonHref(nextCourse.module.id, nextCourse.lesson.id)} className="link">
+                      {t('course.index.continue')}
                     </Link>
                   </>
                 )}
@@ -148,7 +147,7 @@ export default function HomePage() {
             )}
             {doneReference > 0 && (
               <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">
-                + {t('course.home.referenceDone', { n: doneReference })}
+                {t('course.home.referenceDone', { n: doneReference })}
               </p>
             )}
           </div>
@@ -171,7 +170,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ol className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {courseModules.map((module) => {
               const done = moduleDoneCount(
                 module.id,

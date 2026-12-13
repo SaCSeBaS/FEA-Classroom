@@ -32,7 +32,7 @@ export const courseUi = {
   'course.module.lessonsCount': { es: '{n} sesiones', en: '{n} lessons' },
   'course.module.lessonsCountOne': { es: '1 sesión', en: '1 lesson' },
   'course.module.minutesTotal': { es: '{n} min en total', en: '{n} min in total' },
-  'course.module.progress': { es: '{done} de {total} sesiones completadas', en: '{done} of {total} lessons completed' },
+  'course.module.progress': { es: 'Completadas: {done} de {total}', en: 'Completed: {done} of {total}' },
   'course.module.open': { es: 'Abrir el módulo', en: 'Open the module' },
   'course.module.start': { es: 'Empezar', en: 'Start' },
   'course.module.resume': { es: 'Continuar', en: 'Continue' },
@@ -146,8 +146,8 @@ export const courseUi = {
     en: 'Eight modules in order: from the idea of FEM and a hand-solved bar to your first SOLIDWORKS simulation, with idealization, materials and loads.',
   },
   'course.home.referenceDone': {
-    es: '{n} sesiones de la referencia avanzada',
-    en: '{n} advanced-reference lessons',
+    es: 'Referencia avanzada: {n} completadas',
+    en: 'Advanced reference: {n} completed',
   },
   'course.home.resumeLabel': { es: 'Última sesión abierta', en: 'Last lesson opened' },
 

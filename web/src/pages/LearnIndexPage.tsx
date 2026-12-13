@@ -82,7 +82,7 @@ function CourseIndex() {
           <h2 id="course-modules" className="text-lg font-semibold tracking-tight">
             {t('course.index.courseHeading')}
           </h2>
-          <ol className="mt-5 grid gap-4 md:grid-cols-2">
+          <ol className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
             {courseModules.map((module) => (
               <li key={module.id}>
                 <CourseModuleCard module={module} />
@@ -220,7 +220,7 @@ function ReferenceSection() {
         {t('course.reference.intro')}
       </p>
 
-      <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {referenceModules.map((m) => {
           const done = moduleDoneCount(
             m.id,
@@ -304,14 +304,14 @@ function ModulePage({ module }: { module: Module }) {
       </PageHeader>
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
-          <div className="min-w-0 space-y-10">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,48rem)_18rem] lg:justify-between">
+          <div className="min-w-0 max-w-3xl space-y-10">
             {isCourse && module.video && (
               <section aria-labelledby="module-video">
                 <h2 id="module-video" className="text-lg font-semibold tracking-tight">
                   {t('course.module.videoHeading')}
                 </h2>
-                <div className="mt-4 max-w-3xl">
+                <div className="mt-4">
                   <VideoEmbed video={module.video} />
                 </div>
               </section>
@@ -320,7 +320,7 @@ function ModulePage({ module }: { module: Module }) {
             {module.criterion && (
               <section
                 aria-labelledby="module-criterion"
-                className="max-w-3xl rounded-xl border border-accent-200 bg-accent-50/60 p-5 dark:border-accent-900 dark:bg-accent-950/30"
+                className="rounded-xl border border-accent-200 bg-accent-50/60 p-5 dark:border-accent-900 dark:bg-accent-950/30"
               >
                 <h2
                   id="module-criterion"
@@ -423,7 +423,7 @@ function LessonList({ module }: { module: Module }) {
   const { isLessonDone } = useProgress()
 
   return (
-    <ol className="mt-5 grid gap-3 md:grid-cols-2">
+    <ol className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
       {module.lessons.map((lesson, i) => {
         const complete = isLessonDone(module.id, lesson.id)
         return (

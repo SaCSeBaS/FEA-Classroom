@@ -371,6 +371,7 @@ export default function LessonPage() {
                 <span className="min-w-0">
                   <span className="block text-xs text-ink-500 dark:text-ink-400">
                     {t('action.previous')}
+                    {prev.module.id !== module.id && ` · ${moduleLabel(prev.module, lang)}`}
                   </span>
                   <span className="block truncate text-sm font-medium">{L(prev.lesson.title)}</span>
                 </span>
@@ -387,6 +388,7 @@ export default function LessonPage() {
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs text-ink-500 dark:text-ink-400">
                     {t('action.next')}
+                    {next.module.id !== module.id && ` · ${moduleLabel(next.module, lang)}`}
                   </span>
                   <span className="block truncate text-sm font-medium">{L(next.lesson.title)}</span>
                 </span>
