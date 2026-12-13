@@ -64,11 +64,11 @@ function IdealizationLadder() {
 
   const lines = (x: number, rows: [string, string][], strong: [string, string]) => (
     <g>
-      <Label x={x + w / 2} y={top + 128} className={C.solid} size={9} bold>
+      <Label x={x + w / 2} y={top + 128} className={C.solid} size={8} bold>
         {d(strong[0], strong[1])}
       </Label>
       {rows.map(([es, en], i) => (
-        <Label key={i} x={x + w / 2} y={top + 146 + i * 15} className={C.muted} size={8.5}>
+        <Label key={i} x={x + w / 2} y={top + 146 + i * 15} className={C.muted} size={8}>
           {d(es, en)}
         </Label>
       ))}
@@ -190,7 +190,7 @@ function IdealizationLadder() {
         xs[2],
         [
           ['6 GDL/nodo (u, θ)', '6 DOF/node (u, θ)'],
-          ['pared delgada: t/L ≲ 1/10', 'thin wall: t/L ≲ 1/10'],
+          ['delgada: t/L ≲ 1/10', 'thin: t/L ≲ 1/10'],
           ['2D + espesor', '2D + thickness'],
         ],
         ['membrana + flexión', 'membrane + bending'],
@@ -235,10 +235,10 @@ function IdealizationLadder() {
         xs[3],
         [
           ['3 GDL/nodo (u)', '3 DOF/node (u)'],
-          ['macizo, uniones, detalle', 'chunky, joints, detail'],
+          ['macizo, detalles', 'chunky, details'],
           ['3D', '3D'],
         ],
-        ['estado 3D completo', 'full 3D state'],
+        ['estado 3D', 'full 3D state'],
       )}
     </Svg>
   )
@@ -332,14 +332,14 @@ function Midsurface() {
         <Node key={i} x={x} y={y} r={3} />
       ))}
       <DimArrow x1={150 + dx} y1={38} x2={160 + dx} y2={38} className={C.warm} />
-      <Label x={155 + dx} y={28} className={C.warm} size={11} italic bold>
+      <Label x={166 + dx} y={38} className={C.warm} size={11} italic bold anchor="start">
         t
       </Label>
       <Label x={100 + dx} y={156} className={C.accent} size={9.5} bold>
         {d('superficie media + espesor t', 'mid-surface + thickness t')}
       </Label>
       <Label x={100 + dx} y={170} className={C.muted} size={9.5}>
-        {d('el espesor es un dato, no geometría', 'thickness is data, not geometry')}
+        {d('t es un dato, no geometría', 't is data, not geometry')}
       </Label>
     </Svg>
   )
