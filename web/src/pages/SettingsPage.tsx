@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import Icon from '@/components/ui/Icon'
 import PageHeader from '@/components/ui/PageHeader'
 import { useI18n, langLabel } from '@/features/i18n'
@@ -6,8 +7,19 @@ import { useTheme, type ThemePref } from '@/features/theme'
 import { useProgress } from '@/features/progress'
 import { readOwnKey, writeOwnKey } from '@/features/tutor/api'
 import { useInstall } from '@/features/install'
-import { exercises, totalLessons } from '@/content'
+import {
+  allLessons,
+  courseLessons,
+  exercises,
+  getModule,
+  moduleLabel,
+  quizzes,
+  totalCourseLessons,
+} from '@/content'
 import type { Lang } from '@/content/types'
+import { useQuizResults } from '@/features/quiz/results'
+import { clearMilestone, useMilestone } from '@/features/quiz/milestone'
+import { formatDate, formatScore } from '@/features/quiz/format'
 
 export default function SettingsPage() {
   const { t, lang, setLang } = useI18n()
@@ -43,6 +55,8 @@ export default function SettingsPage() {
         <ApiKeySection />
         <InstallSection />
         <ProgressSection />
+        <QuizResultsSection />
+        <MilestoneSection />
       </div>
     </>
   )
@@ -58,7 +72,7 @@ function Section({
 }: {
   title: string
   description?: string
-  icon: 'languages' | 'sun' | 'key' | 'download' | 'target'
+  icon: 'languages' | 'sun' | 'key' | 'download' | 'target' | 'clipboard-check' | 'list'
   children: ReactNode
 }) {
   return (
@@ -210,52 +224,162 @@ function InstallSection() {
 
 function ProgressSection() {
   const { t } = useI18n()
-  const { doneLessonCount, doneExerciseCount, reset } = useProgress()
-  const [confirming, setConfirming] = useState(false)
+  const { isLessonDone, doneExerciseCount, reset } = useProgress()
+  const courseDone = courseLessons.filter((f) => isLessonDone(f.module.id, f.lesson.id)).length
+  const reference = allLessons.filter((f) => f.module.track === 'reference')
+  const referenceDone = reference.filter((f) => isLessonDone(f.module.id, f.lesson.id)).length
 
   return (
     <Section title={t('set.progress')} description={t('set.progressDesc')} icon="target">
       <p className="text-sm text-ink-700 dark:text-ink-300">
-        {t('home.lessonsDone', { done: doneLessonCount, total: totalLessons })}
+        {t('quiz.set.courseLessons', { done: courseDone, total: totalCourseLessons })}
         {' · '}
         {t('home.exercisesDone', { done: doneExerciseCount, total: exercises.length })}
       </p>
+      {reference.length > 0 && (
+        <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
+          {t('quiz.set.referenceLessons', { done: referenceDone, total: reference.length })}
+        </p>
+      )}
 
-      <div className="mt-4">
-        {confirming ? (
-          <div className="rounded-lg border border-rose-300 bg-rose-50 p-3 dark:border-rose-800 dark:bg-rose-950/30">
-            <p className="text-sm text-ink-700 dark:text-ink-300">{t('set.resetConfirm')}</p>
-            <div className="mt-3 flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  reset()
-                  setConfirming(false)
-                }}
-                className="btn bg-rose-600 px-3 py-1.5 text-white hover:bg-rose-700"
-              >
-                {t('action.reset')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirming(false)}
-                className="btn-ghost px-3 py-1.5"
-              >
-                {t('action.dismiss')}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setConfirming(true)}
-            className="btn-secondary text-rose-700 dark:text-rose-400"
-          >
-            <Icon name="trash" size={15} />
-            {t('set.resetProgress')}
-          </button>
-        )}
-      </div>
+      <ConfirmReset
+        className="mt-4"
+        label={t('set.resetProgress')}
+        confirm={t('set.resetConfirm')}
+        onReset={reset}
+      />
     </Section>
+  )
+}
+
+function QuizResultsSection() {
+  const { t, L, lang } = useI18n()
+  const { data, statusFor, clearAll } = useQuizResults()
+  const saved = quizzes.filter((q) => data.quizzes[q.id])
+  const hasAnything = Object.keys(data.quizzes).length > 0
+
+  return (
+    <Section title={t('quiz.set.quizTitle')} description={t('quiz.set.quizDesc')} icon="clipboard-check">
+      {saved.length === 0 ? (
+        <p className="text-sm text-ink-600 dark:text-ink-400">{t('quiz.set.noResults')}</p>
+      ) : (
+        <ul className="divide-y divide-ink-200 text-sm dark:divide-ink-800">
+          {saved.map((q) => {
+            const status = statusFor(q)
+            const module = getModule(q.moduleId)
+            return (
+              <li key={q.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
+                <Link to={`/evaluation#${q.moduleId}`} className="link min-w-0">
+                  {module ? `${moduleLabel(module, lang)} · ` : ''}
+                  {L(q.title)}
+                </Link>
+                <span className="text-xs tabular-nums text-ink-600 dark:text-ink-400">
+                  {status.last ? (
+                    <>
+                      {t('quiz.last')} {formatScore(status.last)}
+                      {status.best && ` · ${t('quiz.best')} ${formatScore(status.best)}`}
+                      {` · ${formatDate(status.last.at, lang)}`}
+                    </>
+                  ) : (
+                    t('quiz.eval.inProgress', { answered: status.answered, total: status.total })
+                  )}
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+
+      {hasAnything && (
+        <ConfirmReset
+          className="mt-4"
+          label={t('quiz.set.resetQuizzes')}
+          confirm={t('quiz.set.resetQuizzesConfirm')}
+          onReset={clearAll}
+        />
+      )}
+    </Section>
+  )
+}
+
+function MilestoneSection() {
+  const { t } = useI18n()
+  const m = useMilestone()
+  const hasAnything = m.data.checked.length > 0 || Object.keys(m.data.rubric).length > 0
+
+  return (
+    <Section title={t('quiz.set.milestoneTitle')} description={t('quiz.set.milestoneDesc')} icon="list">
+      <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-ink-700 dark:text-ink-300">
+        <span>
+          {t('quiz.set.milestoneSummary', {
+            done: m.done,
+            total: m.total,
+            score: Math.round(m.rubricTotal * 10) / 10,
+          })}
+        </span>
+        <Link to="/evaluation#milestone" className="link text-xs">
+          {t('quiz.set.open')}
+        </Link>
+      </p>
+
+      {hasAnything && (
+        <ConfirmReset
+          className="mt-4"
+          label={t('quiz.set.resetMilestone')}
+          confirm={t('quiz.set.resetMilestoneConfirm')}
+          onReset={clearMilestone}
+        />
+      )}
+    </Section>
+  )
+}
+
+/** A destructive button that asks once before acting. */
+function ConfirmReset({
+  label,
+  confirm,
+  onReset,
+  className = '',
+}: {
+  label: string
+  confirm: string
+  onReset: () => void
+  className?: string
+}) {
+  const { t } = useI18n()
+  const [confirming, setConfirming] = useState(false)
+
+  return (
+    <div className={className}>
+      {confirming ? (
+        <div className="rounded-lg border border-rose-300 bg-rose-50 p-3 dark:border-rose-800 dark:bg-rose-950/30">
+          <p className="text-sm text-ink-700 dark:text-ink-300">{confirm}</p>
+          <div className="mt-3 flex gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                onReset()
+                setConfirming(false)
+              }}
+              className="btn bg-rose-600 px-3 py-1.5 text-white hover:bg-rose-700"
+            >
+              {t('action.reset')}
+            </button>
+            <button type="button" onClick={() => setConfirming(false)} className="btn-ghost px-3 py-1.5">
+              {t('action.dismiss')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setConfirming(true)}
+          className="btn-secondary text-rose-700 dark:text-rose-400"
+        >
+          <Icon name="trash" size={15} />
+          {label}
+        </button>
+      )}
+    </div>
   )
 }
