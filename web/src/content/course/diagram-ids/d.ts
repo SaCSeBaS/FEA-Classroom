@@ -1,2 +1,8 @@
-/** Diagram ids for course modules 7–8 (idealization, materials-loads). Replace `never` with a union of string literals, e.g. `'c3-spring-chain' | 'c3-mesh-1d'`. */
-export type CourseDDiagramId = never
+/** Diagram ids for course modules 7–8 (idealization, materials-loads). */
+export type CourseDDiagramId =
+  | 'c7-idealization-ladder'
+  | 'c7-midsurface'
+  | 'c7-symmetry'
+  | 'c8-load-distribution'
+  | 'c8-support-bounds'
+  | 'c8-orthotropy'
