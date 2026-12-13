@@ -137,8 +137,11 @@ function CourseModuleCard({ module }: { module: Module }) {
       <p className="mt-3 text-pretty text-sm text-ink-600 dark:text-ink-400">{L(module.summary)}</p>
 
       {module.criterion && (
-        <div className="mt-4 rounded-lg border-l-4 border-accent-500 bg-ink-50/80 px-3.5 py-2.5 dark:border-accent-400 dark:bg-ink-950/40">
-          <p className="text-xs font-semibold text-ink-900 dark:text-ink-100">{t('course.module.criterion')}</p>
+        <div className="mt-4 rounded-lg border border-ink-200 bg-ink-50/80 px-3.5 py-2.5 dark:border-ink-800 dark:bg-ink-950/40">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-ink-900 dark:text-ink-100">
+            <Icon name="target" size={13} className="text-accent-600 dark:text-accent-400" />
+            {t('course.module.criterion')}
+          </p>
           <p className="mt-1 text-pretty text-sm leading-6 text-ink-700 dark:text-ink-300">
             <InlineText text={L(module.criterion)} />
           </p>
