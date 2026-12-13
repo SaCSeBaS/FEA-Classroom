@@ -10,8 +10,9 @@
     "typecheck": "tsc --noEmit",
     "check:content": "tsx scripts/check-content.ts",
     "check:render": "tsx scripts/check-render.tsx",
+    "check:labs": "tsx scripts/check-labs.ts",
     "diagrams": "tsx scripts/diagram-sheet.tsx",
-    "check": "npm run typecheck && npm run check:content && npm run check:render"
+    "check": "npm run typecheck && npm run check:content && npm run check:render && npm run check:labs"
   },
   "dependencies": {
     "katex": "^0.16.11",
