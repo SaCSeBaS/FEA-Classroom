@@ -12,7 +12,8 @@
     "check:render": "tsx scripts/check-render.tsx",
     "check:labs": "tsx scripts/check-labs.ts",
     "diagrams": "tsx scripts/diagram-sheet.tsx",
-    "check": "npm run typecheck && npm run check:content && npm run check:render && npm run check:labs"
+    "check": "npm run typecheck && npm run check:content && npm run check:render && npm run check:labs && npm run check:verification",
+    "check:verification": "tsx scripts/check-verification.ts"
   },
   "dependencies": {
     "katex": "^0.16.11",

@@ -12,6 +12,7 @@ import {
 } from '@/content'
 import { stripInline } from '@/components/content/InlineText'
 import { verificationItems } from '@/content/verification'
+import { labMeta } from '@/features/labs/meta'
 
 /**
  * Flattens the whole course into retrievable documents for one language.
@@ -182,6 +183,22 @@ export function buildSearchDocs(lang: Lang): SearchDoc[] {
       context: r.authors.join(', '),
       body: `${r.title} ${r.authors.join(' ')} ${r.description[lang]} ${r.publisher ?? ''}`,
       href: `/library#${r.id}`,
+      lang,
+    })
+  }
+
+  // --- interactive labs ----------------------------------------------------
+  for (const lab of labMeta) {
+    docs.push({
+      id: `lab:${lab.id}`,
+      type: 'lab',
+      title: stripInline(lab.title[lang]),
+      context:
+        lang === 'es'
+          ? `Laboratorio · ${lab.kind === 'fem' ? 'solución MEF' : 'calculadora analítica'}`
+          : `Lab · ${lab.kind === 'fem' ? 'FEM solve' : 'analytical calculator'}`,
+      body: stripInline(`${lab.title[lang]} ${lab.summary[lang]} ${lab.keywords.join(' ')}`),
+      href: `/labs/${lab.id}`,
       lang,
     })
   }

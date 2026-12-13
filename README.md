@@ -2,7 +2,12 @@
 
 An installable, offline-capable virtual classroom for a single course: **Simulation & Finite Element Analysis**. Fully bilingual (Spanish / English), dark mode, responsive, and static apart from the AI tutor.
 
-- **Lessons** — thirteen modules taking a student from "what is simulation?" to validating a nonlinear model.
+- **Course** — an 8-module guided path for a first finite element course with SOLIDWORKS Simulation: introduction, fundamentals refresher, discretization, 1D bar, matrix assembly, first SOLIDWORKS simulation, idealization, materials and loads. Each module has a third-party YouTube video (click-to-load, privacy-enhanced, always backed by text), an achievement criterion, lessons, exercises and a quiz.
+- **Advanced reference** — the original thirteen in-depth modules, from "what is simulation?" to validating a nonlinear model, linked from the course lessons for going deeper.
+- **Labs** — nine interactive calculators and small in-browser FEM solves (axial bar, cantilever, springs, 2D truss, mesh convergence, plate with a hole, boundary conditions, Euler buckling, thermal/failure criteria).
+- **Verification** — reference problems with closed-form solutions, published NAFEMS benchmarks, a convergence calculator, a result-acceptance checklist and "diagnose it yourself" deliberate-error cases.
+- **Assessment** — a quiz per course module with explanatory feedback on every answer, the end-of-course milestone checklist and a weighted rubric. Results stay in the browser; no account.
+- **SOLIDWORKS steps** — procedures that switch by licence tier (SimulationXpress → Premium), release year and *interface* language (ES/EN menu names), independent of the site language.
 - **Exercises** — worked solutions that reveal step by step, and proposed problems with graduated hints.
 - **Formulary** — every equation in the course, with symbols, SI units, and a link back to the lesson that derives it.
 - **Analysis types** — side-by-side comparison of each simulation analysis, plus a "which analysis do I need?" guide.
@@ -61,9 +66,11 @@ Get a free Gemini key at <https://aistudio.google.com/app/apikey>.
 | `npm run dev` | `web/` | Dev server with HMR |
 | `npm run build` | `web/` | Typecheck + production build to `dist/` |
 | `npm run preview` | `web/` | Serve the production build (needed to test the service worker) |
-| `npm run check` | `web/` | **Typecheck + content integrity + render smoke test** |
+| `npm run check` | `web/` | **Typecheck + content integrity + render smoke test + labs + verification** |
 | `npm run check:content` | `web/` | Cross-reference and content integrity (see below) |
-| `npm run check:render` | `web/` | Renders every diagram, lesson and exercise in Node |
+| `npm run check:render` | `web/` | Renders every diagram, lesson, exercise, quiz and the assessment page in Node |
+| `npm run check:labs` | `web/` | Tests every lab's computation against hand-calculated values |
+| `npm run check:verification` | `web/` | Integrity of the verification page's problems, benchmarks and error cases |
 | `npm run diagrams` | `web/` | Contact sheet of all figures → `diagram-sheet.html` |
 | `npm run dev` | `api/` | Tutor proxy with watch-reload |
 | `npm run build` | `api/` | Compile to `dist/` |
@@ -71,8 +78,8 @@ Get a free Gemini key at <https://aistudio.google.com/app/apikey>.
 
 ### Content quality gates
 
-`tsc` checks the *shape* of the course. Two extra scripts check the things that
-actually rot in a 69-lesson, heavily cross-referenced curriculum:
+`tsc` checks the *shape* of the course. Extra scripts check the things that
+actually rot in a 100-plus-lesson, heavily cross-referenced curriculum:
 
 **`npm run check:content`** verifies that every internal link resolves to a real
 lesson, that `keyTerms` and `exercises` references exist, that equation /
@@ -80,10 +87,19 @@ exercise / glossary ids are globally unique (duplicates would silently
 misdirect the formulary's deep links), that every `figure` names a registered
 diagram, that every string is written in *both* languages with no stubs, that
 all KaTeX parses, that table rows match their headers, and that the library's
-licensing rule holds — no `reference` entry may carry a download link.
+licensing rule holds — no `reference` entry may carry a download link. It also
+checks the course track: every course module has an achievement criterion and a
+video (valid YouTube id, channel credit, a text summary), module numbers match
+their position within each track, lab blocks name a real lab and only its
+allowed preset inputs, every quiz option has explanatory feedback with exactly
+one correct answer, and `sw-steps` menu paths exist in both interface languages.
 
-**`npm run check:render`** renders all 55 diagrams, 69 lessons and 64 exercise
-statements to static HTML. The diagrams are hand-drawn SVG, so an out-of-bounds
+**`npm run check:labs`** runs over two hundred assertions against values worked
+out by hand — the cantilever base case must give 0.800 mm and 60 MPa, trusses
+are checked by the method of joints, singular systems must be detected.
+
+**`npm run check:render`** renders every diagram, lesson, exercise statement and
+quiz, plus the assessment page, to static HTML. The diagrams are hand-drawn SVG, so an out-of-bounds
 index in one of them would blank a whole lesson at runtime; `tsc` cannot see
 that, and this does.
 
@@ -170,9 +186,20 @@ Lessons are **structured blocks** rather than markdown. That costs some verbosit
 2. Tutor retrieval chunks inherit module/lesson/URL metadata for free.
 3. Rendering stays visually consistent across sixty-plus lessons.
 
+### Two tracks
+
+Every `Module` has a `track`. **`course`** modules live in `content/course/` and form the guided path (`courseModules`); **`reference`** modules live in `content/modules/`. Prev/next never crosses tracks, and `moduleLabel()` gives "Módulo 3" or "Referencia 3". Course modules also carry `criterion` (achievement criterion), `competencies` (C1–C5) and `video`.
+
 ### Adding a lesson
 
-Add a `Lesson` to the relevant file in `content/modules/`. It appears immediately in the module index, the course-wide prev/next chain, search and tutor retrieval — no registration step.
+Add a `Lesson` to the relevant module file. It appears immediately in the module index, the prev/next chain of its track, search and tutor retrieval — no registration step. Course lessons follow the report's sequence: `hook` (motivating question) → `objectives` → `prerequisites` → explanation with figures → worked example → SOLIDWORKS → verification → common mistake (`warning` callout) → challenge (`tip` callout) → `recap`, with `deepen` links into the reference track.
+
+### Course-path blocks
+
+- **`video`** — `{ kind: 'video', video }` with a `VideoRef` (YouTube id, original title, channel, spoken language, optional `start`, and a required `summary` of what to watch for). Never put information only in a video.
+- **`lab`** — `{ kind: 'lab', lab: 'cantilever', preset: { F: 100, L: 200, … } }`. Lab ids and each lab's allowed preset inputs (N–mm–MPa) are in `content/labs.ts`; implementations in `features/labs/`.
+- **`quiz`** — `{ kind: 'quiz', quiz: 'c4-quiz' }`. Quizzes live in `content/quizzes/`, one per course module; every option needs `feedback`.
+- **`sw-steps`** — SOLIDWORKS procedures. `path` is the menu path as it appears in the SOLIDWORKS interface, `{ es: [...], en: [...] }`; `tiers` limits a step or block to licence tiers; `variants` holds documented older-release differences only.
 
 ### Adding an equation to the formulary
 

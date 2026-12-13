@@ -36,8 +36,12 @@ interface I18nValue {
 
 const I18nContext = createContext<I18nValue | null>(null)
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(readInitialLang)
+/**
+ * `initialLang` pins the starting language — for server-side rendering in the
+ * check and review scripts, where there is no browser to read it from.
+ */
+export function I18nProvider({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(() => initialLang ?? readInitialLang())
 
   useEffect(() => {
     document.documentElement.lang = lang

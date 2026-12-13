@@ -53,17 +53,9 @@ const ordered = [...usage.values()].sort(
 )
 
 function render(id: DiagramId, lang: Lang): string {
-  // The i18n provider falls back to navigator.language when nothing is stored.
-  // Node 24 exposes `navigator` as a getter-only global, so plain assignment
-  // throws — redefine the property instead.
-  Object.defineProperty(globalThis, 'navigator', {
-    value: { language: lang === 'es' ? 'es-PE' : 'en-GB' },
-    configurable: true,
-    writable: true,
-  })
   try {
     return renderToStaticMarkup(
-      h(StaticRouter, { location: '/' }, h(I18nProvider, null, h(Diagram, { id }))) as never,
+      h(StaticRouter, { location: '/' }, h(I18nProvider, { initialLang: lang, children: h(Diagram, { id }) })) as never,
     )
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)
