@@ -49,6 +49,8 @@ export type IconName =
   | 'clipboard-check'
   | 'shield-check'
   | 'video'
+  | 'history'
+  | 'plus'
   | ModuleIcon
 
 const paths: Record<IconName, ReactElement> = {
@@ -271,6 +273,19 @@ const paths: Record<IconName, ReactElement> = {
       <path d="m10 13 9-9" />
       <path d="m16 7 2 2" />
       <path d="m13 10 2.5 2.5" />
+    </>
+  ),
+  history: (
+    <>
+      <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8.2" />
+      <path d="M3 3.5v4.7h4.7" />
+      <path d="M12 7.5v4.8l3.2 2" />
+    </>
+  ),
+  plus: (
+    <>
+      <path d="M12 5v14" />
+      <path d="M5 12h14" />
     </>
   ),
   clock: (

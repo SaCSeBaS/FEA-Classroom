@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { asIsoDate, createLocalStore, isRecord } from './localStore'
+import { asIsoDate, createLocalStore, isRecord } from '@/lib/localStore'
 import {
   essentialItemIds,
   milestoneItemIds,

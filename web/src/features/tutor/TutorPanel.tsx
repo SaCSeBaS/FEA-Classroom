@@ -1,9 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Icon from '@/components/ui/Icon'
 import { useI18n } from '@/features/i18n'
 import { useTutor } from './TutorProvider'
 import TutorChat from './TutorChat'
+import TutorHistory from './TutorHistory'
+import { useTutorHistory } from './history'
 
 /**
  * The tutor as a slide-over, available on every page. The full-page view at
@@ -12,8 +14,15 @@ import TutorChat from './TutorChat'
  */
 export default function TutorPanel() {
   const { t } = useI18n()
-  const { open, setOpen, reset, messages } = useTutor()
+  const { open, setOpen, newChat, messages } = useTutor()
+  const { chats } = useTutorHistory()
   const { pathname } = useLocation()
+  const [showHistory, setShowHistory] = useState(false)
+
+  // Reopening the panel lands on the chat, not on the list left open last time.
+  useEffect(() => {
+    if (!open) setShowHistory(false)
+  }, [open])
 
   // The dedicated page already shows the chat; the panel would be a duplicate.
   const onTutorPage = pathname === '/tutor'
@@ -50,18 +59,45 @@ export default function TutorPanel() {
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
             <Icon name="sparkles" size={16} />
           </span>
-          <h2 className="flex-1 truncate text-sm font-semibold">{t('tutor.title')}</h2>
+          <h2 className="flex-1 truncate text-sm font-semibold">
+            {showHistory ? t('tutor.history') : t('tutor.title')}
+          </h2>
 
-          {messages.length > 0 && (
+          {showHistory ? (
             <button
               type="button"
-              onClick={reset}
+              onClick={() => setShowHistory(false)}
               className="btn-ghost px-2"
-              aria-label={t('tutor.clearChat')}
-              title={t('tutor.clearChat')}
+              aria-label={t('tutor.backToChat')}
+              title={t('tutor.backToChat')}
             >
-              <Icon name="refresh" size={16} />
+              <Icon name="arrow-left" size={16} />
             </button>
+          ) : (
+            <>
+              {chats.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowHistory(true)}
+                  className="btn-ghost px-2"
+                  aria-label={t('tutor.showHistory')}
+                  title={t('tutor.showHistory')}
+                >
+                  <Icon name="history" size={16} />
+                </button>
+              )}
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={newChat}
+                  className="btn-ghost px-2"
+                  aria-label={t('tutor.clearChat')}
+                  title={t('tutor.clearChat')}
+                >
+                  <Icon name="plus" size={16} />
+                </button>
+              )}
+            </>
           )}
           <button
             type="button"
@@ -73,7 +109,7 @@ export default function TutorPanel() {
           </button>
         </header>
 
-        <TutorChat compact />
+        {showHistory ? <TutorHistory onPick={() => setShowHistory(false)} /> : <TutorChat compact />}
       </aside>
     </div>
   )

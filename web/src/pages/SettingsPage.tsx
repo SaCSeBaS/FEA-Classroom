@@ -6,6 +6,8 @@ import { useI18n, langLabel } from '@/features/i18n'
 import { useTheme, type ThemePref } from '@/features/theme'
 import { useProgress } from '@/features/progress'
 import { readOwnKey, writeOwnKey } from '@/features/tutor/api'
+import { useTutor } from '@/features/tutor/TutorProvider'
+import { useTutorHistory } from '@/features/tutor/history'
 import { useInstall } from '@/features/install'
 import {
   allLessons,
@@ -57,6 +59,7 @@ export default function SettingsPage() {
         <ProgressSection />
         <QuizResultsSection />
         <MilestoneSection />
+        <TutorHistorySection />
       </div>
     </>
   )
@@ -72,7 +75,7 @@ function Section({
 }: {
   title: string
   description?: string
-  icon: 'languages' | 'sun' | 'key' | 'download' | 'target' | 'clipboard-check' | 'list'
+  icon: 'languages' | 'sun' | 'key' | 'download' | 'target' | 'clipboard-check' | 'list' | 'sparkles'
   children: ReactNode
 }) {
   return (
@@ -328,6 +331,32 @@ function MilestoneSection() {
           label={t('quiz.set.resetMilestone')}
           confirm={t('quiz.set.resetMilestoneConfirm')}
           onReset={clearMilestone}
+        />
+      )}
+    </Section>
+  )
+}
+
+function TutorHistorySection() {
+  const { t } = useI18n()
+  const { chats } = useTutorHistory()
+  const { clearHistory } = useTutor()
+
+  return (
+    <Section title={t('tutor.set.title')} description={t('tutor.set.desc')} icon="sparkles">
+      <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-ink-700 dark:text-ink-300">
+        <span>{t('tutor.set.count', { n: chats.length })}</span>
+        <Link to="/tutor" className="link text-xs">
+          {t('tutor.openPanel')}
+        </Link>
+      </p>
+
+      {chats.length > 0 && (
+        <ConfirmReset
+          className="mt-4"
+          label={t('tutor.set.reset')}
+          confirm={t('tutor.set.resetConfirm')}
+          onReset={clearHistory}
         />
       )}
     </Section>

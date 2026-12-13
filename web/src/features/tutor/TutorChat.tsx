@@ -204,7 +204,7 @@ export default function TutorChat({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* --- composer --- */}
-      <div className="pb-safe shrink-0 border-t border-ink-200 bg-white px-4 py-3 dark:border-ink-800 dark:bg-ink-900">
+      <div className="shrink-0 border-t border-ink-200 bg-white px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 dark:border-ink-800 dark:bg-ink-900">
         <div className={compact ? '' : 'mx-auto max-w-3xl'}>
           {pageContext && (
             <p className="mb-2 flex items-center gap-1.5 text-xs text-ink-500 dark:text-ink-400">

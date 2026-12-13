@@ -12,13 +12,27 @@ import { useI18n } from '@/features/i18n'
 import { buildSystemInstruction, normalizeTurns, type PageContext } from './prompt'
 import { buildRetrievalQuery, retrieve, type RetrievedChunk } from './retrieval'
 import { readOwnKey, streamTutorReply, TutorError, warmUp } from './api'
+import {
+  clearTutorHistory,
+  deleteChat,
+  getChat,
+  newChatId,
+  readActiveChatId,
+  saveChat,
+  useTutorHistory,
+  writeActiveChatId,
+  type TutorSource,
+} from './history'
 
 export interface TutorMessage {
   id: string
   role: 'user' | 'model'
   text: string
-  /** Course material the answer drew on - rendered as source links. */
-  sources?: RetrievedChunk[]
+  /**
+   * Course material the answer drew on - rendered as source links. Fresh
+   * answers carry the full retrieved chunks; saved ones keep only the links.
+   */
+  sources?: (RetrievedChunk | TutorSource)[]
 }
 
 type ErrorKind = TutorError['kind'] | null
@@ -35,7 +49,14 @@ interface TutorValue {
   pageContext: PageContext | null
   send: (text: string) => void
   stop: () => void
-  reset: () => void
+  /** The saved conversation shown in the chat, or null for a new one. */
+  activeId: string | null
+  /** Starts an empty conversation; the current one stays in the history. */
+  newChat: () => void
+  /** Reopens a saved conversation. */
+  openChat: (id: string) => void
+  removeChat: (id: string) => void
+  clearHistory: () => void
   /** Opens the panel pre-filled with a question about the current page. */
   askAbout: (prompt: string) => void
   setPageContext: (ctx: PageContext | null) => void
@@ -43,8 +64,11 @@ interface TutorValue {
 
 const TutorContext = createContext<TutorValue | null>(null)
 
-let counter = 0
-const nextId = () => `m${++counter}`
+// Random, not a counter: ids must stay unique against saved conversations.
+const nextId = () => `m-${newChatId()}`
+
+/** While a reply streams, save at most this often. */
+const SAVE_EVERY_MS = 1000
 
 /** How long the proxy may take before we tell the student it's waking up. */
 const WAKE_NOTICE_MS = 2500
@@ -52,7 +76,14 @@ const WAKE_NOTICE_MS = 2500
 export function TutorProvider({ children }: { children: ReactNode }) {
   const { lang } = useI18n()
   const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState<TutorMessage[]>([])
+  // A reload in the same tab brings back the conversation that was open.
+  const [activeId, setActiveId] = useState<string | null>(() => {
+    const id = readActiveChatId()
+    return id && getChat(id) ? id : null
+  })
+  const [messages, setMessages] = useState<TutorMessage[]>(() =>
+    activeId ? (getChat(activeId)?.messages ?? []) : [],
+  )
   const [streaming, setStreaming] = useState(false)
   const [waking, setWaking] = useState(false)
   const [error, setError] = useState<ErrorKind>(null)
@@ -62,6 +93,46 @@ export function TutorProvider({ children }: { children: ReactNode }) {
   const abortRef = useRef<AbortController | null>(null)
   const messagesRef = useRef<TutorMessage[]>([])
   messagesRef.current = messages
+  const activeIdRef = useRef(activeId)
+  activeIdRef.current = activeId
+  const saveTimer = useRef<number | undefined>(undefined)
+  const history = useTutorHistory()
+
+  const cancelSave = useCallback(() => {
+    window.clearTimeout(saveTimer.current)
+    saveTimer.current = undefined
+  }, [])
+
+  // If the open conversation was deleted elsewhere (Settings, another tab),
+  // don't resurrect it on the next save: start a new one instead. Reads the
+  // store directly, so it never acts on a value older than the last save.
+  useEffect(() => {
+    if (activeId && messagesRef.current.length > 0 && !getChat(activeId) && !abortRef.current) {
+      cancelSave()
+      setActiveId(null)
+      setMessages([])
+      setError(null)
+    }
+  }, [history, activeId, cancelSave])
+
+  // Save as the conversation changes: right away when idle, throttled while a
+  // reply streams in.
+  useEffect(() => {
+    if (!activeId || messages.length === 0) return
+    if (!streaming) {
+      cancelSave()
+      saveChat(activeId, messages)
+      return
+    }
+    if (saveTimer.current === undefined) {
+      saveTimer.current = window.setTimeout(() => {
+        saveTimer.current = undefined
+        if (activeIdRef.current === activeId) saveChat(activeId, messagesRef.current)
+      }, SAVE_EVERY_MS)
+    }
+  }, [activeId, messages, streaming, cancelSave])
+
+  useEffect(() => writeActiveChatId(activeId), [activeId])
 
   // Wake the sleeping free-tier service while the student reads, so the first
   // message doesn't eat the cold start. Skipped when using an own key.
@@ -88,11 +159,56 @@ export function TutorProvider({ children }: { children: ReactNode }) {
     setWaking(false)
   }, [])
 
-  const reset = useCallback(() => {
+  /** Stops any reply and saves where the current conversation got to. */
+  const leaveCurrent = useCallback(() => {
     stop()
+    cancelSave()
+    const id = activeIdRef.current
+    if (id && messagesRef.current.length > 0) saveChat(id, messagesRef.current)
+  }, [stop, cancelSave])
+
+  const newChat = useCallback(() => {
+    leaveCurrent()
+    setActiveId(null)
     setMessages([])
     setError(null)
-  }, [stop])
+  }, [leaveCurrent])
+
+  const openChat = useCallback(
+    (id: string) => {
+      if (id === activeIdRef.current) return
+      const chat = getChat(id)
+      if (!chat) return
+      leaveCurrent()
+      setActiveId(id)
+      setMessages(chat.messages)
+      setError(null)
+    },
+    [leaveCurrent],
+  )
+
+  const removeChat = useCallback(
+    (id: string) => {
+      if (id === activeIdRef.current) {
+        stop()
+        cancelSave()
+        setActiveId(null)
+        setMessages([])
+        setError(null)
+      }
+      deleteChat(id)
+    },
+    [stop, cancelSave],
+  )
+
+  const clearHistory = useCallback(() => {
+    stop()
+    cancelSave()
+    setActiveId(null)
+    setMessages([])
+    setError(null)
+    clearTutorHistory()
+  }, [stop, cancelSave])
 
   const send = useCallback(
     (text: string) => {
@@ -101,6 +217,11 @@ export function TutorProvider({ children }: { children: ReactNode }) {
 
       setError(null)
       setUsingOwnKey(Boolean(readOwnKey()))
+      if (!activeIdRef.current) {
+        const id = newChatId()
+        activeIdRef.current = id
+        setActiveId(id)
+      }
 
       const userMessage: TutorMessage = { id: nextId(), role: 'user', text: question }
       const replyId = nextId()
@@ -187,11 +308,31 @@ export function TutorProvider({ children }: { children: ReactNode }) {
       pageContext,
       send,
       stop,
-      reset,
+      activeId,
+      newChat,
+      openChat,
+      removeChat,
+      clearHistory,
       askAbout,
       setPageContext,
     }),
-    [open, messages, streaming, waking, error, usingOwnKey, pageContext, send, stop, reset, askAbout],
+    [
+      open,
+      messages,
+      streaming,
+      waking,
+      error,
+      usingOwnKey,
+      pageContext,
+      send,
+      stop,
+      activeId,
+      newChat,
+      openChat,
+      removeChat,
+      clearHistory,
+      askAbout,
+    ],
   )
 
   return <TutorContext.Provider value={value}>{children}</TutorContext.Provider>

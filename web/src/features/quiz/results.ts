@@ -6,7 +6,7 @@ import {
   asString,
   createLocalStore,
   isRecord,
-} from './localStore'
+} from '@/lib/localStore'
 
 /**
  * Quiz results, kept only in this browser (report §14: no compulsory account).

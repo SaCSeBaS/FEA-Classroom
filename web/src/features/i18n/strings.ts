@@ -269,6 +269,29 @@ export const ui = {
     es: 'La IA puede equivocarse. Verifica los resultados importantes con las sesiones.',
   },
   'tutor.usingOwnKey': { en: 'Using your own key', es: 'Usando tu propia clave' },
+  'tutor.history': { en: 'Conversations', es: 'Conversaciones' },
+  'tutor.showHistory': { en: 'Show saved conversations', es: 'Ver conversaciones guardadas' },
+  'tutor.backToChat': { en: 'Back to the chat', es: 'Volver al chat' },
+  'tutor.historyEmpty': {
+    en: 'No saved conversations yet. Each conversation is saved here as you go.',
+    es: 'Aún no hay conversaciones guardadas. Cada conversación se guarda aquí mientras avanzas.',
+  },
+  'tutor.historyNote': {
+    en: 'Saved only in this browser, on this device.',
+    es: 'Guardadas solo en este navegador, en este dispositivo.',
+  },
+  'tutor.deleteChat': { en: 'Delete conversation', es: 'Eliminar conversación' },
+  'tutor.set.title': { en: 'Tutor conversations', es: 'Conversaciones con el tutor' },
+  'tutor.set.desc': {
+    en: 'Your conversations with the AI tutor are saved in this browser only, up to the 50 most recent.',
+    es: 'Tus conversaciones con el tutor IA se guardan solo en este navegador, hasta las 50 más recientes.',
+  },
+  'tutor.set.count': { en: 'Saved conversations: {n}', es: 'Conversaciones guardadas: {n}' },
+  'tutor.set.reset': { en: 'Delete all conversations', es: 'Eliminar todas las conversaciones' },
+  'tutor.set.resetConfirm': {
+    en: 'Delete every saved tutor conversation from this browser? This can’t be undone.',
+    es: '¿Eliminar todas las conversaciones guardadas con el tutor en este navegador? No se puede deshacer.',
+  },
 
   // --- settings ----------------------------------------------------------
   'set.title': { en: 'Settings', es: 'Ajustes' },
