@@ -81,8 +81,8 @@ export const idealization: Module = {
         {
           kind: 'p',
           text: {
-            es: 'El video está en inglés; YouTube ofrece subtítulos, incluida la traducción automática al español. Mientras lo ves, anota tres cosas: qué geometría se usa para el modelo de lámina, de dónde sale el espesor y cómo se sujetan los bordes. Las respuestas que necesitas para este módulo están en el texto; el video es un apoyo.',
-            en: 'The video is in English and YouTube offers subtitles. While you watch, note three things: which geometry is used for the shell model, where the thickness comes from, and how the edges are held. Everything you need for this module is in the text; the video is a support.',
+            es: 'El video está en inglés; si YouTube muestra subtítulos para él, puedes activarlos y pedir la traducción automática al español. Mientras lo ves, anota tres cosas: qué geometría se usa para el modelo de lámina, de dónde sale el espesor y cómo se sujetan los bordes. Las respuestas que necesitas para este módulo están en el texto; el video es un apoyo.',
+            en: 'The video is in English; if YouTube shows captions for it, you can turn them on. While you watch, note three things: which geometry is used for the shell model, where the thickness comes from, and how the edges are held. Everything you need for this module is in the text; the video is a support.',
           },
         },
         {
@@ -129,7 +129,7 @@ export const idealization: Module = {
       recap: [
         { es: 'Todo modelo es una idealización; lo que se evalúa es que la justifiques.', en: 'Every model is an idealization; what is assessed is that you justify it.' },
         { es: 'La idealización depende de la pregunta: rigidez global y reacciones no piden lo mismo que la tensión en una soldadura.', en: 'The idealization depends on the question: global stiffness and reactions do not need the same as the stress at a weld.' },
-        { es: 'El video está en inglés con subtítulos; el contenido necesario está en el texto.', en: 'The video is in English with subtitles; the content you need is in the text.' },
+        { es: 'El video está en inglés; todo el contenido necesario está en el texto.', en: 'The video is in English; everything you need is in the text.' },
       ],
     },
 

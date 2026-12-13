@@ -105,12 +105,12 @@ export const courseUi = {
   'course.video.newTab': { es: '(se abre en una pestaña nueva)', en: '(opens in a new tab)' },
   'course.video.watchFor': { es: 'Qué observar', en: 'What to watch for' },
   'course.video.langOther.en': {
-    es: 'Video en inglés · subtítulos disponibles',
-    en: 'Video in English · captions available',
+    es: 'Video en inglés · activa los subtítulos en YouTube si los necesitas',
+    en: 'Video in English · turn on YouTube captions if you need them',
   },
   'course.video.langOther.es': {
-    es: 'Video en español · subtítulos disponibles',
-    en: 'Video in Spanish · captions available',
+    es: 'Video en español · activa los subtítulos en YouTube si los necesitas',
+    en: 'Video in Spanish · turn on YouTube captions if you need them',
   },
   'course.video.privacy': {
     es: 'Nada se carga desde YouTube hasta que pulsas reproducir.',

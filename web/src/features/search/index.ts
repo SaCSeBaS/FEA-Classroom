@@ -11,6 +11,7 @@ import {
   resources,
 } from '@/content'
 import { stripInline } from '@/components/content/InlineText'
+import { verificationItems } from '@/content/verification'
 
 /**
  * Flattens the whole course into retrievable documents for one language.
@@ -181,6 +182,28 @@ export function buildSearchDocs(lang: Lang): SearchDoc[] {
       context: r.authors.join(', '),
       body: `${r.title} ${r.authors.join(' ')} ${r.description[lang]} ${r.publisher ?? ''}`,
       href: `/library#${r.id}`,
+      lang,
+    })
+  }
+
+  // --- verification: reference problems, benchmarks, error cases -----------
+  for (const v of verificationItems) {
+    if (v.kind === 'section') continue
+    const kindLabel: Record<string, [string, string]> = {
+      benchmark: ['Problema de referencia', 'Reference problem'],
+      standard: ['Benchmark publicado', 'Published benchmark'],
+      'error-case': ['Error deliberado', 'Deliberate error'],
+      acceptance: ['Protocolo de aceptación', 'Acceptance protocol'],
+      stage: ['Cómo documentar una práctica', 'Documenting a practice'],
+    }
+    const [es, en] = kindLabel[v.kind] ?? ['Verificación', 'Verification']
+    docs.push({
+      id: `verification:${v.id}`,
+      type: 'benchmark',
+      title: stripInline(v.title[lang]),
+      context: `${lang === 'es' ? 'Verificación' : 'Verification'} · ${lang === 'es' ? es : en}`,
+      body: stripInline(`${v.title[lang]} ${v.summary?.[lang] ?? ''}`),
+      href: v.href,
       lang,
     })
   }
