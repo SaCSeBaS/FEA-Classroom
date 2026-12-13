@@ -17,3 +17,20 @@ export const LAB_IDS = [
 ] as const
 
 export type LabId = (typeof LAB_IDS)[number]
+
+/**
+ * Input names each lab accepts in a lesson's `preset`, with the unit the value
+ * is given in. The labs must honour exactly these keys; `check:content`
+ * rejects any other key. Units are the course's consistent N–mm–MPa system.
+ */
+export const LAB_PRESET_KEYS = {
+  'axial-bar': { E: 'MPa', A: 'mm²', L: 'mm', F: 'N' },
+  cantilever: { F: 'N', L: 'mm', b: 'mm', h: 'mm', E: 'MPa' },
+  'spring-system': { n: 'springs (1–5)', k1: 'N/mm', k2: 'N/mm', k3: 'N/mm', k4: 'N/mm', k5: 'N/mm', F: 'N' },
+  'truss-2d': { E: 'MPa', A: 'mm²', P: 'N' },
+  'mesh-convergence': { n: 'elements', order: '1 = linear, 2 = quadratic' },
+  'plate-hole': { W: 'mm', d: 'mm', t: 'mm', F: 'N' },
+  'boundary-conditions': {},
+  'euler-buckling': { L: 'mm', E: 'MPa', I: 'mm⁴', K: 'effective-length factor' },
+  'thermal-1d': {},
+} as const satisfies Record<LabId, Record<string, string>>

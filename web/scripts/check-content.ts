@@ -19,7 +19,7 @@ import { glossary } from '../src/content/glossary/index.js'
 import { resources } from '../src/content/library/index.js'
 import { analysisTypes } from '../src/content/analysis/index.js'
 import { quizzes } from '../src/content/quizzes/index.js'
-import { LAB_IDS } from '../src/content/labs.js'
+import { LAB_IDS, LAB_PRESET_KEYS } from '../src/content/labs.js'
 import type { Block, Lesson, Localized, VideoRef } from '../src/content/types.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -251,6 +251,8 @@ function checkBlock(block: Block, where: string) {
       checkLocalized(block.caption, `${where} caption`)
       for (const [k, v] of Object.entries(block.preset ?? {})) {
         if (!Number.isFinite(v)) fail(`${where}: preset "${k}" is not a finite number`)
+        const allowed: Record<string, string> | undefined = (LAB_PRESET_KEYS as Record<string, Record<string, string>>)[block.lab]
+        if (allowed && !(k in allowed)) fail(`${where}: lab "${block.lab}" has no preset input "${k}"`)
       }
       break
     case 'quiz':
